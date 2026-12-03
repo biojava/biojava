@@ -25,6 +25,8 @@ import javax.vecmath.Matrix3d;
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Point3d;
 
+import org.biojava.nbio.structure.jama.Matrix;
+import org.biojava.nbio.structure.jama.SingularValueDecomposition;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -472,6 +474,29 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		return 1;
 	}
 
+	/**
+	 * Sets {@link #rotmat} to the Kabsch rotation for the current inner
+	 * product matrix, from its SVD S = U W V<sup>T</sup>: R = U D V<sup>T</sup>,
+	 * with D = diag(1, 1, det(U V<sup>T</sup>)) so that R is not a reflection.
+	 */
+	private void kabschRotation() {
+		Matrix s = new Matrix(new double[][] {
+				{ Sxx, Sxy, Sxz },
+				{ Syx, Syy, Syz },
+				{ Szx, Szy, Szz } });
+		SingularValueDecomposition svd = s.svd();
+		Matrix u = svd.getU();
+		Matrix v = svd.getV();
+		if (u.times(v.transpose()).det() < 0) {
+			for (int i = 0; i < 3; i++)
+				u.set(i, 2, -u.get(i, 2));
+		}
+		Matrix r = u.times(v.transpose());
+		rotmat.m00 = r.get(0, 0); rotmat.m01 = r.get(0, 1); rotmat.m02 = r.get(0, 2);
+		rotmat.m10 = r.get(1, 0); rotmat.m11 = r.get(1, 1); rotmat.m12 = r.get(1, 2);
+		rotmat.m20 = r.get(2, 0); rotmat.m21 = r.get(2, 1); rotmat.m22 = r.get(2, 2);
+	}
+
 	private int calcRotationMatrix() {
 		double a11 = SxxpSyy + Szz - mxEigenV;
 		double a12 = SyzmSzy;
@@ -535,11 +560,14 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 
 					if (qsqr < evec_prec) {
 						/*
-						 * if qsqr is still too small, return the identity
-						 * matrix.
+						 * All adjoint columns vanish: the largest eigenvalue
+						 * is degenerate, e.g. when the centred points are
+						 * collinear (always for two points). Fall back to the
+						 * Kabsch rotation, as Biopython's QCP does. The
+						 * original qcprot.c returned the identity here, which
+						 * is not optimal.
 						 */
-						rotmat.setIdentity();
-
+						kabschRotation();
 						return 0;
 					}
 				}

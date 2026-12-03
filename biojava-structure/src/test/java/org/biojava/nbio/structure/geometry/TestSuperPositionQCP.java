@@ -20,7 +20,6 @@
  */
 package org.biojava.nbio.structure.geometry;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -173,7 +172,6 @@ public class TestSuperPositionQCP {
 
 	}
 
-	@Ignore("test for https://github.com/biojava/biojava/issues/914")
 	@Test
 	public void shouldHandleTwoFoldSymmetry() {
 		Matrix4d operator = new Matrix4d(-1, 0, 0, 0,
@@ -353,5 +351,41 @@ public class TestSuperPositionQCP {
 
 		qcp.weightedSuperpose(fixed, moved, weights);
 		assertTrue(expected.epsilonEquals(qcp.superpose(fixed, moved), 1e-12));
+	}
+
+	/**
+	 * Centred collinear points (always the case for two points) make the
+	 * largest eigenvalue degenerate. QCP must still find an optimal
+	 * superposition, as good as the one from {@link SuperPositionQuat}.
+	 */
+	@Test
+	public void testCollinearPointsAreSuperposedOptimally() {
+		Random rnd = new Random(11);
+		for (int n = 2; n <= 5; n++) {
+			for (int t = 0; t < 50; t++) {
+				Vector3d d1 = new Vector3d(rnd.nextGaussian(), rnd.nextGaussian(), rnd.nextGaussian());
+				Vector3d d2 = new Vector3d(rnd.nextGaussian(), rnd.nextGaussian(), rnd.nextGaussian());
+				Point3d[] fixed = new Point3d[n];
+				Point3d[] moved = new Point3d[n];
+				for (int i = 0; i < n; i++) {
+					double u = 4 * rnd.nextGaussian(), v = 4 * rnd.nextGaussian();
+					fixed[i] = new Point3d(10 + u * d1.x, u * d1.y, u * d1.z);
+					moved[i] = new Point3d(-5 + v * d2.x, v * d2.y, 3 + v * d2.z);
+				}
+				double qcp = achievedRmsd(fixed, moved, new SuperPositionQCP(false).superpose(fixed, moved));
+				double quat = achievedRmsd(fixed, moved, new SuperPositionQuat(false).superpose(fixed, moved));
+				assertEquals("n=" + n, quat, qcp, 1e-5);
+			}
+		}
+	}
+
+	private static double achievedRmsd(Point3d[] fixed, Point3d[] moved, Matrix4d m) {
+		double s = 0;
+		for (int i = 0; i < fixed.length; i++) {
+			Point3d p = new Point3d(moved[i]);
+			m.transform(p);
+			s += p.distanceSquared(fixed[i]);
+		}
+		return Math.sqrt(s / fixed.length);
 	}
 }
