@@ -442,9 +442,9 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		}
 
 		if (i == 50) {
-			logger.warn(String.format("More than %d iterations needed!", i));
+			logger.warn("More than {} iterations needed!", i);
 		} else {
-			logger.info(String.format("%d iterations needed!", i));
+			logger.debug("{} iterations needed!", i);
 		}
 
 		/*
@@ -536,7 +536,8 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		q3 /= normq;
 		q4 /= normq;
 
-		logger.debug("q: " + q1 + " " + q2 + " " + q3 + " " + q4);
+		if (logger.isDebugEnabled())
+			logger.debug("q: {} {} {} {}", q1, q2, q3, q4);
 
 		double a2 = q1 * q1;
 		double x2 = q2 * q2;
