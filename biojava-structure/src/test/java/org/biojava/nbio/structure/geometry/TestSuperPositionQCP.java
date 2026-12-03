@@ -216,4 +216,33 @@ public class TestSuperPositionQCP {
 		assertTrue("setCentered(true) ignored by QCP",
 				qcp.superpose(fixed, moved).epsilonEquals(quatCentered, 1e-6));
 	}
+
+	/**
+	 * An unweighted call after a weighted call on the same instance must not
+	 * reuse the weights of the earlier call.
+	 */
+	@Test
+	public void testUnweightedCallAfterWeightedCall() {
+		Random rnd = new Random(11);
+		int n = 30;
+		Point3d[] fixed = new Point3d[n];
+		Point3d[] moved = new Point3d[n];
+		double[] weights = new double[n];
+		for (int i = 0; i < n; i++) {
+			fixed[i] = new Point3d(10 * rnd.nextGaussian(), 10 * rnd.nextGaussian(), 10 * rnd.nextGaussian());
+			moved[i] = new Point3d(fixed[i].x + rnd.nextGaussian(), fixed[i].y + rnd.nextGaussian(),
+					fixed[i].z + rnd.nextGaussian());
+			weights[i] = rnd.nextDouble();
+		}
+
+		double expectedRmsd = new SuperPositionQCP(false).getRmsd(fixed, moved);
+		Matrix4d expected = new Matrix4d(new SuperPositionQCP(false).superpose(fixed, moved));
+
+		SuperPositionQCP qcp = new SuperPositionQCP(false);
+		qcp.getWeightedRmsd(fixed, moved, weights);
+		assertEquals(expectedRmsd, qcp.getRmsd(fixed, moved), 1e-12);
+
+		qcp.weightedSuperpose(fixed, moved, weights);
+		assertTrue(expected.epsilonEquals(qcp.superpose(fixed, moved), 1e-12));
+	}
 }

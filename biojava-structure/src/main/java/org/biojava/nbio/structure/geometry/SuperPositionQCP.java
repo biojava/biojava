@@ -176,6 +176,7 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	private void set(Point3d[] x, Point3d[] y) {
 		this.x = x;
 		this.y = y;
+		this.weight = null;
 		rmsdCalculated = false;
 		transformationCalculated = false;
 	}
