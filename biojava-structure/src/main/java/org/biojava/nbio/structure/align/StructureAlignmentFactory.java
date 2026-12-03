@@ -26,6 +26,7 @@ import org.biojava.nbio.structure.align.ce.CeMain;
 import org.biojava.nbio.structure.align.fatcat.FatCatFlexible;
 import org.biojava.nbio.structure.align.fatcat.FatCatRigid;
 import org.biojava.nbio.structure.align.seq.SmithWaterman3Daligner;
+import org.biojava.nbio.structure.align.tmalign.TmAlign;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -54,6 +55,8 @@ public class StructureAlignmentFactory {
 		algorithms.add( fatcatFlexible );
 
 		algorithms.add( new SmithWaterman3Daligner()) ;
+
+		algorithms.add( new TmAlign() );
 		//algorithms.add( new BioJavaStructureAlignment());
 	}
 
