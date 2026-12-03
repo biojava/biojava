@@ -79,6 +79,8 @@ public class TestStockholmParser {
 		var rna = structure.getRNAProfile();
 		Assert.assertEquals(2, rna.getSize());
 		Assert.assertEquals(4, rna.getLength());
+		Assert.assertEquals("first/1-2", rna.getAlignedSequence(1).getOriginalSequence().getAccession().getID());
+		Assert.assertEquals(Integer.valueOf(2), rna.getAlignedSequence(1).getOriginalSequence().getBioEnd());
 		for (var row : rna) {
 			if ("first/1-2".equals(row.getOriginalSequence().getAccession().getID())) {
 				Assert.assertEquals("AC", row.getOriginalSequence().getSequenceAsString());
@@ -89,6 +91,13 @@ public class TestStockholmParser {
 				Assert.assertEquals("-GU-", row.getSequenceAsString());
 			}
 		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testAllGapProfileRow() throws Exception {
+		StockholmStructure structure = new StockholmStructure();
+		structure.appendToSequence("first", ".-");
+		structure.getRNAProfile();
 	}
 
 	@Test(expected = IllegalArgumentException.class)

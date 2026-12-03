@@ -36,6 +36,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -110,7 +111,7 @@ public class StockholmStructure {
 	public StockholmStructure() {
 		fileAnnotation = new StockholmFileAnnotation();
 		consAnnotation = new StockholmConsensusAnnotation();
-		sequences = new HashMap<>();
+		sequences = new LinkedHashMap<>();
 		seqsAnnotation = new HashMap<>();
 		resAnnotation = new HashMap<>();
 	}
@@ -299,7 +300,7 @@ public class StockholmStructure {
 	 *
 	 * @return the aligned protein sequences
 	 * @throws CompoundNotFoundException if a row contains an invalid amino acid
-	 * @throws IllegalArgumentException if the alignment is empty or rows differ in length
+	 * @throws IllegalArgumentException if the alignment is empty, a row consists only of gaps, or rows differ in length
 	 * @since 7.4.1
 	 */
 	public Profile<ProteinSequence, AminoAcidCompound> getProteinProfile() throws CompoundNotFoundException {
@@ -312,7 +313,7 @@ public class StockholmStructure {
 	 *
 	 * @return the aligned RNA sequences
 	 * @throws CompoundNotFoundException if a row contains an invalid nucleotide
-	 * @throws IllegalArgumentException if the alignment is empty or rows differ in length
+	 * @throws IllegalArgumentException if the alignment is empty, a row consists only of gaps, or rows differ in length
 	 * @since 7.4.1
 	 */
 	public Profile<RNASequence, NucleotideCompound> getRNAProfile() throws CompoundNotFoundException {
@@ -340,10 +341,15 @@ public class StockholmStructure {
 					residues.append(symbol);
 				}
 			}
+			if (residues.length() == 0) {
+				throw new IllegalArgumentException("Alignment row contains only gaps: " + row.getKey());
+			}
 			S sequence = factory.create(residues.toString());
 			String[] details = splitSeqName(row.getKey());
 			sequence.setAccession(new AccessionID(row.getKey()));
 			sequence.setDescription(details[0]);
+			sequence.setBioBegin(details[1] == null ? null : Integer.valueOf(details[1]));
+			sequence.setBioEnd(details[2] == null ? null : Integer.valueOf(details[2]));
 			aligned.add(new SimpleAlignedSequence<>(sequence, steps));
 		}
 		return new SimpleProfile<>(aligned);
