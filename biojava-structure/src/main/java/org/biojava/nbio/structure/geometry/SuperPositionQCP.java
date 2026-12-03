@@ -316,18 +316,13 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		double x1, x2, y1, y2, z1, z2;
 		double g1 = 0.0, g2 = 0.0;
 
-		Sxx = 0;
-		Sxy = 0;
-		Sxz = 0;
-		Syx = 0;
-		Syy = 0;
-		Syz = 0;
-		Szx = 0;
-		Szy = 0;
-		Szz = 0;
+		// accumulate in locals, not in the fields
+		double Sxx = 0, Sxy = 0, Sxz = 0;
+		double Syx = 0, Syy = 0, Syz = 0;
+		double Szx = 0, Szy = 0, Szz = 0;
 
 		if (weight != null) {
-			wsum = 0;
+			double wsum = 0;
 			for (int i = 0; i < coords1.length; i++) {
 				double w = weight[i];
 				wsum += w;
@@ -360,6 +355,7 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 				Szy += (z1 * y2);
 				Szz += (z1 * z2);
 			}
+			this.wsum = wsum;
 		} else {
 			for (int i = 0; i < coords1.length; i++) {
 				x1 = coords1[i].x - c1x;
@@ -388,6 +384,15 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 			wsum = coords1.length;
 		}
 
+		this.Sxx = Sxx;
+		this.Sxy = Sxy;
+		this.Sxz = Sxz;
+		this.Syx = Syx;
+		this.Syy = Syy;
+		this.Syz = Syz;
+		this.Szx = Szx;
+		this.Szy = Szy;
+		this.Szz = Szz;
 		e0 = (g1 + g2) * 0.5;
 	}
 
