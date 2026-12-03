@@ -1282,6 +1282,22 @@ public class Calc {
 	 * @return The TM-Score
 	 * @throws StructureException
 	 */
+	/**
+	 * The TM-score distance scale d0 for a structure of the given length, as
+	 * defined by TM-score and TM-align: {@code 1.24*cbrt(L-15)-1.8}, and 0.5
+	 * for L &lt;= 21 (where the formula would give a value below 0.5, or a
+	 * negative one for L &lt; 15).
+	 *
+	 * @param length the normalization length L
+	 * @return d0 in Angstroms
+	 * @since 7.4.1
+	 */
+	public static double getTMScoreD0(int length) {
+		if (length <= 21)
+			return 0.5;
+		return Math.max(0.5, 1.24 * Math.cbrt(length - 15.) - 1.8);
+	}
+
 	public static double getTMScore(Atom[] atomSet1, Atom[] atomSet2, int len1, int len2) throws StructureException {
 		return getTMScore(atomSet1, atomSet2, len1, len2,true);
 	}
@@ -1336,7 +1352,7 @@ public class Calc {
 
 		int Laln = atomSet1.length;
 
-		double d0 = 1.24 * Math.cbrt(Lnorm - 15.) - 1.8;
+		double d0 = getTMScoreD0(Lnorm);
 		double d0sq = d0 * d0;
 
 		double sum = 0;
