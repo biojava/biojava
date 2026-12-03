@@ -379,6 +379,23 @@ public class TestSuperPositionQCP {
 		}
 	}
 
+	/**
+	 * A single point: the RMSD is 0 and the superposition is a pure
+	 * translation, not NaN.
+	 */
+	@Test
+	public void testSinglePoint() {
+		Point3d[] fixed = { new Point3d(10.92, -2.963, 0.07) };
+		Point3d[] moved = { new Point3d(-5.474, 67.332, 10.289) };
+		SuperPositionQCP qcp = new SuperPositionQCP(false);
+		assertEquals(0.0, qcp.getRmsd(fixed, moved), 0.0);
+		Matrix4d m = qcp.superpose(fixed, moved);
+		Matrix4d expected = new Matrix4d();
+		expected.setIdentity();
+		expected.setTranslation(new Vector3d(10.92 + 5.474, -2.963 - 67.332, 0.07 - 10.289));
+		assertTrue(m.toString(), expected.epsilonEquals(m, 1e-12));
+	}
+
 	private static double achievedRmsd(Point3d[] fixed, Point3d[] moved, Matrix4d m) {
 		double s = 0;
 		for (int i = 0; i < fixed.length; i++) {

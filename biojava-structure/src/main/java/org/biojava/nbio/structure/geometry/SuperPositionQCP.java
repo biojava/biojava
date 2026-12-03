@@ -442,6 +442,16 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 
 		mxEigenV = e0;
 
+		if (e0 == 0) {
+			/*
+			 * All centred points are at the origin (e.g. a single point):
+			 * the RMSD is 0 and any rotation is optimal. Newton would divide
+			 * 0 by 0 here.
+			 */
+			rmsd = 0;
+			return 1;
+		}
+
 		final int maxIterations = 50;
 		boolean converged = false;
 		int i;
@@ -567,7 +577,10 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 						 * original qcprot.c returned the identity here, which
 						 * is not optimal.
 						 */
-						kabschRotation();
+						if (e0 == 0)
+							rotmat.setIdentity(); // no points away from the centroid
+						else
+							kabschRotation();
 						return 0;
 					}
 				}
