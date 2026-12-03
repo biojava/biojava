@@ -875,8 +875,10 @@ public class AlignmentTools {
 		if (afpChain.getNrEQR() == 0) return;
 
 		// create new arrays for the subset of atoms in the alignment.
-		Atom[] ca1aligned = new Atom[afpChain.getOptLength()];
-		Atom[] ca2aligned = new Atom[afpChain.getOptLength()];
+		// Size them by the pairs actually present in optAln: optLength can be
+		// stale, e.g. for alignments rebuilt from old XML files.
+		Atom[] ca1aligned = new Atom[afpChain.getNrEQR()];
+		Atom[] ca2aligned = new Atom[afpChain.getNrEQR()];
 
 		fillAlignedAtomArrays(afpChain, ca1, ca2, ca1aligned, ca2aligned);
 
@@ -1362,11 +1364,17 @@ public class AlignmentTools {
 
 	/**
 	 * Fill the aligned Atom arrays with the equivalent residues in the afpChain.
+	 * <p>
+	 * The output arrays are filled from index 0 with one entry per aligned
+	 * pair in optAln, i.e. {@link AFPChain#getNrEQR()} entries, so they
+	 * should be allocated with that length. {@link AFPChain#getOptLength()}
+	 * can be inconsistent with optAln (e.g. alignments loaded from old XML
+	 * files), in which case extra entries are left null.
 	 * @param afpChain
 	 * @param ca1
 	 * @param ca2
-	 * @param ca1aligned
-	 * @param ca2aligned
+	 * @param ca1aligned output: atoms of ca1 in the alignment
+	 * @param ca2aligned output: clones of the aligned atoms of ca2
 	 */
 	public static void fillAlignedAtomArrays(AFPChain afpChain, Atom[] ca1,
 			Atom[] ca2, Atom[] ca1aligned, Atom[] ca2aligned) {
@@ -1390,10 +1398,7 @@ public class AlignmentTools {
 
 		// this can happen when we load an old XML serialization which did not support modern ChemComp representation of modified residues.
 		if (pos != afpChain.getOptLength()){
-			logger.warn("AFPChainScorer getTMScore: Problems reconstructing alignment! nr of loaded atoms is " + pos + " but should be " + afpChain.getOptLength());
-			// we need to resize the array, because we allocated too many atoms earlier on.
-			ca1aligned = (Atom[]) resizeArray(ca1aligned, pos);
-			ca2aligned = (Atom[]) resizeArray(ca2aligned, pos);
+			logger.warn("fillAlignedAtomArrays: Problems reconstructing alignment! nr of loaded atoms is " + pos + " but optLength is " + afpChain.getOptLength());
 		}
 
 	}

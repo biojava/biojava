@@ -78,6 +78,26 @@ public class AlignmentToolsTest {
 		}
 	}
 
+	/**
+	 * When the stored optLength is larger than the number of aligned pairs in
+	 * optAln (e.g. an AFPChain rebuilt from an old XML file), the alignment is
+	 * still superposed using the pairs that are actually present.
+	 */
+	@Test
+	public void testUpdateSuperpositionInconsistentOptLength() throws StructureException {
+		Atom[] ca1 = atoms(COORDS);
+		Atom[] ca2 = atoms(COORDS);
+		Matrix4d m = transform(new AxisAngle4d(0.2, 0.9, 0.1, 1.1), new Vector3d(5, -3, 2));
+		Calc.transform(ca2, m);
+
+		AFPChain afpChain = twoBlockChain(8, 8);
+		afpChain.setOptLength(10); // stale: optAln holds only 8 pairs
+
+		AlignmentTools.updateSuperposition(afpChain, ca1, ca2);
+
+		assertEquals(0.0, afpChain.getTotalRmsdOpt(), 1e-6);
+	}
+
 	private static AFPChain twoBlockChain(int len1, int len2) {
 		AFPChain afpChain = new AFPChain("test");
 		afpChain.setCa1Length(len1);
