@@ -218,6 +218,41 @@ public class TestSuperPositionQCP {
 	}
 
 	/**
+	 * The double[][] entry points must give exactly the results of the
+	 * Point3d[] ones on the first n points.
+	 */
+	@Test
+	public void testDoubleArraysMatchPoint3d() {
+		Random rnd = new Random(3);
+		int len = 40;
+		double[][] fixed = new double[len][3];
+		double[][] moved = new double[len][3];
+		for (int i = 0; i < len; i++)
+			for (int k = 0; k < 3; k++) {
+				fixed[i][k] = 50 + 10 * rnd.nextGaussian();
+				moved[i][k] = -20 + 10 * rnd.nextGaussian();
+			}
+		for (boolean centered : new boolean[] { false, true }) {
+			for (int n : new int[] { 3, 4, 7, 20, len }) {
+				Point3d[] pf = new Point3d[n];
+				Point3d[] pm = new Point3d[n];
+				for (int i = 0; i < n; i++) {
+					pf[i] = new Point3d(fixed[i]);
+					pm[i] = new Point3d(moved[i]);
+				}
+				SuperPositionQCP ref = new SuperPositionQCP(centered);
+				double rmsd = ref.getRmsd(pf, pm);
+				Matrix4d m = new Matrix4d(ref.superpose(pf, pm));
+
+				SuperPositionQCP qcp = new SuperPositionQCP(centered);
+				assertEquals(rmsd, qcp.getRmsd(fixed, moved, n), 0.0);
+				assertEquals(m, qcp.superposeAfterRmsd());
+				assertEquals(m, qcp.superpose(fixed, moved, n));
+			}
+		}
+	}
+
+	/**
 	 * superposeAfterRmsd() must give the same transformation each time it is
 	 * called, and the same as superpose().
 	 */

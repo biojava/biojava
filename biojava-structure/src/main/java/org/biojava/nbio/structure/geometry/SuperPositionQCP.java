@@ -597,6 +597,135 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	}
 
 	/**
+	 * RMSD of the first n points of two coordinate arrays after optimal
+	 * superposition. Unlike {@link #getRmsd(Point3d[], Point3d[])}, this
+	 * needs no Point3d objects, which matters when it is called many times
+	 * on small point sets.
+	 *
+	 * @param fixed
+	 *            coordinates fixed[i][0..2] of the reference points
+	 * @param moved
+	 *            coordinates moved[i][0..2] of the points to superpose
+	 * @param n
+	 *            number of points to use, from the start of each array
+	 * @return the RMSD
+	 * @since 7.4.1
+	 */
+	public double getRmsd(double[][] fixed, double[][] moved, int n) {
+		setAndCalcRmsd(moved, fixed, n);
+		return rmsd;
+	}
+
+	/**
+	 * Superposition of the first n points of moved onto the first n points of
+	 * fixed. Unlike {@link #superpose(Point3d[], Point3d[])}, this needs no
+	 * Point3d objects, which matters when it is called many times on small
+	 * point sets. To get both the RMSD and the superposition, call
+	 * {@link #getRmsd(double[][], double[][], int)} and then
+	 * {@link #superposeAfterRmsd()}.
+	 *
+	 * @param fixed
+	 *            coordinates fixed[i][0..2] of the reference points
+	 * @param moved
+	 *            coordinates moved[i][0..2] of the points to superpose
+	 * @param n
+	 *            number of points to use, from the start of each array
+	 * @return transformation matrix to superpose moved onto fixed. The same
+	 *         Matrix4d instance is returned by each call.
+	 * @since 7.4.1
+	 */
+	public Matrix4d superpose(double[][] fixed, double[][] moved, int n) {
+		setAndCalcRmsd(moved, fixed, n);
+		getRotationMatrix();
+		if (!centered) {
+			calcTransformation();
+		} else {
+			transformation.set(rotmat);
+		}
+		return transformation;
+	}
+
+	/**
+	 * The double[][] counterpart of {@link #set(Point3d[], Point3d[])}
+	 * followed by {@link #calcRmsd(Point3d[], Point3d[])}, unweighted.
+	 */
+	private void setAndCalcRmsd(double[][] x, double[][] y, int n) {
+		this.x = null;
+		this.y = null;
+		this.weight = null;
+		transformationCalculated = false;
+
+		if (centered) {
+			xcx = xcy = xcz = 0;
+			ycx = ycy = ycz = 0;
+		} else {
+			// same arithmetic as CalcPoint.centroid
+			double sx = 0, sy = 0, sz = 0, tx = 0, ty = 0, tz = 0;
+			for (int i = 0; i < n; i++) {
+				sx += x[i][0];
+				sy += x[i][1];
+				sz += x[i][2];
+				tx += y[i][0];
+				ty += y[i][1];
+				tz += y[i][2];
+			}
+			double s = 1.0 / n;
+			xcx = sx * s;
+			xcy = sy * s;
+			xcz = sz * s;
+			ycx = tx * s;
+			ycy = ty * s;
+			ycz = tz * s;
+		}
+
+		// same as the unweighted innerProduct(y, x, ...)
+		double g1 = 0.0, g2 = 0.0;
+		double Sxx = 0, Sxy = 0, Sxz = 0;
+		double Syx = 0, Syy = 0, Syz = 0;
+		double Szx = 0, Szy = 0, Szz = 0;
+		for (int i = 0; i < n; i++) {
+			double[] a = y[i];
+			double[] b = x[i];
+			double x1 = a[0] - ycx;
+			double y1 = a[1] - ycy;
+			double z1 = a[2] - ycz;
+
+			double x2 = b[0] - xcx;
+			double y2 = b[1] - xcy;
+			double z2 = b[2] - xcz;
+
+			g1 += x1 * x1 + y1 * y1 + z1 * z1;
+			g2 += x2 * x2 + y2 * y2 + z2 * z2;
+
+			Sxx += x1 * x2;
+			Sxy += x1 * y2;
+			Sxz += x1 * z2;
+
+			Syx += y1 * x2;
+			Syy += y1 * y2;
+			Syz += y1 * z2;
+
+			Szx += z1 * x2;
+			Szy += z1 * y2;
+			Szz += z1 * z2;
+		}
+		this.Sxx = Sxx;
+		this.Sxy = Sxy;
+		this.Sxz = Sxz;
+		this.Syx = Syx;
+		this.Syy = Syy;
+		this.Syz = Syz;
+		this.Szx = Szx;
+		this.Szy = Szy;
+		this.Szz = Szz;
+		wsum = n;
+		e0 = (g1 + g2) * 0.5;
+
+		calcRmsd(wsum);
+		rmsdCalculated = true;
+	}
+
+	/**
 	 * @param fixed
 	 * @param moved
 	 * @param weight
