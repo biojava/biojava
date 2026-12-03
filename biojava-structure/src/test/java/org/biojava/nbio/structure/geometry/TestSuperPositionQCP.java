@@ -218,6 +218,33 @@ public class TestSuperPositionQCP {
 	}
 
 	/**
+	 * superposeAfterRmsd() must give the same transformation each time it is
+	 * called, and the same as superpose().
+	 */
+	@Test
+	public void testSuperposeAfterRmsdIsRepeatable() {
+		Random rnd = new Random(5);
+		Point3d[] fixed = new Point3d[25];
+		for (int i = 0; i < fixed.length; i++)
+			fixed[i] = new Point3d(40 + 8 * rnd.nextGaussian(), -15 + 8 * rnd.nextGaussian(),
+					25 + 8 * rnd.nextGaussian());
+		Matrix4d m = new Matrix4d();
+		m.set(new AxisAngle4d(0.3, -0.2, 0.9, 1.2));
+		m.setTranslation(new Vector3d(-7, 11, 4));
+		Point3d[] moved = CalcPoint.clonePoint3dArray(fixed);
+		CalcPoint.transform(m, moved);
+
+		Matrix4d expected = new Matrix4d(new SuperPositionQCP(false).superpose(fixed, moved));
+
+		SuperPositionQCP qcp = new SuperPositionQCP(false);
+		qcp.getRmsd(fixed, moved);
+		Matrix4d first = new Matrix4d(qcp.superposeAfterRmsd());
+		Matrix4d second = new Matrix4d(qcp.superposeAfterRmsd());
+		assertTrue("first:\n" + first + "expected:\n" + expected, first.epsilonEquals(expected, 1e-12));
+		assertTrue("second:\n" + second + "expected:\n" + expected, second.epsilonEquals(expected, 1e-12));
+	}
+
+	/**
 	 * An unweighted call after a weighted call on the same instance must not
 	 * reuse the weights of the earlier call.
 	 */

@@ -24,7 +24,6 @@ package org.biojava.nbio.structure.geometry;
 import javax.vecmath.Matrix3d;
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Point3d;
-import javax.vecmath.Vector3d;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -120,8 +119,9 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	private double[] weight;
 	private double wsum;
 
-	private Point3d xtrans;
-	private Point3d ytrans;
+	// centroids of x (moved) and y (fixed); zero when centered
+	private double xcx, xcy, xcz;
+	private double ycx, ycy, ycz;
 
 	private double e0;
 	private Matrix3d rotmat = new Matrix3d();
@@ -254,16 +254,20 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	 */
 	private void calcRmsd(Point3d[] x, Point3d[] y) {
 		if (centered) {
+			xcx = xcy = xcz = 0;
+			ycx = ycy = ycz = 0;
 			innerProduct(y, x, 0, 0, 0, 0, 0, 0);
 		} else {
 			// centre on the fly: the arrays are neither copied nor modified
-			xtrans = centroid(x);
-			logger.debug("x centroid: {}", xtrans);
-			ytrans = centroid(y);
-			logger.debug("y centroid: {}", ytrans);
-			innerProduct(y, x, ytrans.x, ytrans.y, ytrans.z, xtrans.x, xtrans.y, xtrans.z);
-			xtrans.negate();
-			ytrans.negate();
+			Point3d xc = centroid(x);
+			Point3d yc = centroid(y);
+			innerProduct(y, x, yc.x, yc.y, yc.z, xc.x, xc.y, xc.z);
+			xcx = xc.x;
+			xcy = xc.y;
+			xcz = xc.z;
+			ycx = yc.x;
+			ycy = yc.y;
+			ycz = yc.z;
 		}
 		calcRmsd(wsum);
 	}
@@ -282,33 +286,15 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 
 	/**
 	 * Superposition coords2 onto coords1 -- in other words, coords2 is rotated,
-	 * coords1 is held fixed
+	 * coords1 is held fixed. The transformation maps p to R*(p - cx) + cy,
+	 * i.e. its translation is cy - R*cx. With centered input both centroids
+	 * are zero.
 	 */
 	private void calcTransformation() {
-
-		// transformation.set(rotmat,new Vector3d(0,0,0), 1);
 		transformation.set(rotmat);
-		// long t2 = System.nanoTime();
-		// System.out.println("create transformation: " + (t2-t1));
-		// System.out.println("m3d -> m4d");
-		// System.out.println(transformation);
-
-		// combine with x -> origin translation
-		Matrix4d trans = new Matrix4d();
-		trans.setIdentity();
-		trans.setTranslation(new Vector3d(xtrans));
-		transformation.mul(transformation, trans);
-		// System.out.println("setting xtrans");
-		// System.out.println(transformation);
-
-		// combine with origin -> y translation
-		ytrans.negate();
-		Matrix4d transInverse = new Matrix4d();
-		transInverse.setIdentity();
-		transInverse.setTranslation(new Vector3d(ytrans));
-		transformation.mul(transInverse, transformation);
-		// System.out.println("setting ytrans");
-		// System.out.println(transformation);
+		transformation.m03 = ycx - (rotmat.m00 * xcx + rotmat.m01 * xcy + rotmat.m02 * xcz);
+		transformation.m13 = ycy - (rotmat.m10 * xcx + rotmat.m11 * xcy + rotmat.m12 * xcz);
+		transformation.m23 = ycz - (rotmat.m20 * xcx + rotmat.m21 * xcy + rotmat.m22 * xcz);
 	}
 
 	/**
