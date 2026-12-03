@@ -935,8 +935,8 @@ public class AlignmentTools {
 			Matrix4d transb = SuperPositions.superpose(Calc.atomsToPoints(ca1block),
 					Calc.atomsToPoints(ca2block));
 
-			blockMxs[k] = Matrices.getRotationJAMA(trans);
-			blockShifts[k] = Calc.getTranslationVector(trans);
+			blockMxs[k] = Matrices.getRotationJAMA(transb);
+			blockShifts[k] = Calc.getTranslationVector(transb);
 
 			Calc.transform(ca2block, transb);
 
