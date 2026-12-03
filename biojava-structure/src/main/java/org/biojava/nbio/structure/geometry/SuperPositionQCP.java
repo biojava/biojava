@@ -440,8 +440,10 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 
 		mxEigenV = e0;
 
+		final int maxIterations = 50;
+		boolean converged = false;
 		int i;
-		for (i = 1; i < 51; ++i) {
+		for (i = 1; i <= maxIterations; ++i) {
 			double oldg = mxEigenV;
 			double x2 = mxEigenV * mxEigenV;
 			double b = (x2 + c2) * mxEigenV;
@@ -449,14 +451,16 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 			double delta = ((a * mxEigenV + c0) / (2.0 * x2 * mxEigenV + b + a));
 			mxEigenV -= delta;
 
-			if (Math.abs(mxEigenV - oldg) < Math.abs(eval_prec * mxEigenV))
+			if (Math.abs(mxEigenV - oldg) < Math.abs(eval_prec * mxEigenV)) {
+				converged = true;
 				break;
+			}
 		}
 
-		if (i == 50) {
-			logger.warn("More than {} iterations needed!", i);
-		} else {
+		if (converged) {
 			logger.debug("{} iterations needed!", i);
+		} else {
+			logger.warn("Eigenvalue did not converge in {} iterations", maxIterations);
 		}
 
 		/*

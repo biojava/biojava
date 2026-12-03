@@ -29,7 +29,15 @@ import javax.vecmath.AxisAngle4d;
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Point3d;
 import javax.vecmath.Vector3d;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.LogEvent;
+import org.apache.logging.log4j.core.appender.AbstractAppender;
+import org.apache.logging.log4j.core.config.Property;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -215,6 +223,45 @@ public class TestSuperPositionQCP {
 		qcp.setCentered(true);
 		assertTrue("setCentered(true) ignored by QCP",
 				qcp.superpose(fixed, moved).epsilonEquals(quatCentered, 1e-6));
+	}
+
+	/**
+	 * When the eigenvalue iteration does not converge, a warning must be
+	 * logged. With an eigenvalue precision of 0 it can never converge.
+	 */
+	@Test
+	public void testWarnsWhenEigenvalueDoesNotConverge() {
+		List<String> warnings = new ArrayList<>();
+		AbstractAppender appender = new AbstractAppender("capture", null, null, true, Property.EMPTY_ARRAY) {
+			@Override
+			public void append(LogEvent event) {
+				if (event.getLevel().isMoreSpecificThan(Level.WARN))
+					warnings.add(event.getMessage().getFormattedMessage());
+			}
+		};
+		appender.start();
+		org.apache.logging.log4j.core.Logger logger = (org.apache.logging.log4j.core.Logger) LogManager
+				.getLogger(SuperPositionQCP.class);
+		logger.addAppender(appender);
+		try {
+			Random rnd = new Random(1);
+			Point3d[] fixed = new Point3d[10];
+			Point3d[] moved = new Point3d[10];
+			for (int i = 0; i < fixed.length; i++) {
+				fixed[i] = new Point3d(10 * rnd.nextGaussian(), 10 * rnd.nextGaussian(), 10 * rnd.nextGaussian());
+				moved[i] = new Point3d(10 * rnd.nextGaussian(), 10 * rnd.nextGaussian(), 10 * rnd.nextGaussian());
+			}
+			new SuperPositionQCP(false, 1e-6, 0).getRmsd(fixed, moved);
+			assertEquals(1, warnings.size());
+
+			// with the default precision it converges, and does not warn
+			warnings.clear();
+			new SuperPositionQCP(false).getRmsd(fixed, moved);
+			assertEquals(0, warnings.size());
+		} finally {
+			logger.removeAppender(appender);
+			appender.stop();
+		}
 	}
 
 	/**
