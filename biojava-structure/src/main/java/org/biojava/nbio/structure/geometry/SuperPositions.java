@@ -20,6 +20,8 @@
  */
 package org.biojava.nbio.structure.geometry;
 
+import java.util.function.Function;
+
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Point3d;
 
@@ -27,7 +29,10 @@ import javax.vecmath.Point3d;
  * SuperPositions is a Class that provides static helper methods and an easy
  * access to the whole family of {@link SuperPosition} algorithms.
  * <p>
- * It defines a static SuperPosition object and uses it for calculation.
+ * By default each call uses a new {@link SuperPositionQuat}, so the methods
+ * are thread-safe. If a different algorithm is set with
+ * {@link #setDefaultSuperPosition(SuperPositionAbstract)}, that single
+ * instance is shared and calls using it are serialized.
  *
  * @author Aleix Lafita
  * @since 5.0.0
@@ -35,8 +40,8 @@ import javax.vecmath.Point3d;
  */
 public class SuperPositions {
 
-	private static SuperPositionAbstract superposer = new SuperPositionQuat(
-			false);
+	/** User-provided algorithm instance, or null to use the default. */
+	private static volatile SuperPositionAbstract superposer = null;
 
 	/** Prevent instantiation */
 	private SuperPositions(){}
@@ -46,8 +51,7 @@ public class SuperPositions {
 	 * the default static SuperPosition algorithm contained in this Class.
 	 */
 	public static Matrix4d superpose(Point3d[] fixed, Point3d[] moved) {
-		superposer.setCentered(false);
-		return superposer.superpose(fixed, moved);
+		return run(false, sp -> sp.superpose(fixed, moved));
 	}
 
 	/**
@@ -56,8 +60,7 @@ public class SuperPositions {
 	 * assuming that the point arrays are centered at the origin.
 	 */
 	public static Matrix4d superposeAtOrigin(Point3d[] fixed, Point3d[] moved) {
-		superposer.setCentered(true);
-		return superposer.superpose(fixed, moved);
+		return run(true, sp -> sp.superpose(fixed, moved));
 	}
 
 	/**
@@ -67,8 +70,7 @@ public class SuperPositions {
 	 */
 	public static Matrix4d superposeAndTransform(Point3d[] fixed,
 			Point3d[] moved) {
-		superposer.setCentered(false);
-		return superposer.superposeAndTransform(fixed, moved);
+		return run(false, sp -> sp.superposeAndTransform(fixed, moved));
 	}
 
 	/**
@@ -78,8 +80,7 @@ public class SuperPositions {
 	 */
 	public static Matrix4d superposeAndTransformAtOrigin(Point3d[] fixed,
 			Point3d[] moved) {
-		superposer.setCentered(true);
-		return superposer.superposeAndTransform(fixed, moved);
+		return run(true, sp -> sp.superposeAndTransform(fixed, moved));
 	}
 
 	/**
@@ -87,8 +88,7 @@ public class SuperPositions {
 	 * default static SuperPosition algorithm contained in this Class.
 	 */
 	public static double getRmsd(Point3d[] fixed, Point3d[] moved) {
-		superposer.setCentered(false);
-		return superposer.getRmsd(fixed, moved);
+		return run(false, sp -> sp.getRmsd(fixed, moved));
 	}
 
 	/**
@@ -97,11 +97,26 @@ public class SuperPositions {
 	 * that the point arrays are centered at the origin.
 	 */
 	public static double getRmsdAtOrigin(Point3d[] fixed, Point3d[] moved) {
-		superposer.setCentered(true);
-		return superposer.getRmsd(fixed, moved);
+		return run(true, sp -> sp.getRmsd(fixed, moved));
 	}
 
+	/**
+	 * Set the algorithm used by the static methods of this class. The given
+	 * instance is shared by all callers, so calls are serialized on it. Pass
+	 * null to go back to the default (a new {@link SuperPositionQuat} per
+	 * call).
+	 */
 	public static void setDefaultSuperPosition(SuperPositionAbstract defaultAlgorithm) {
 		superposer = defaultAlgorithm;
+	}
+
+	private static <T> T run(boolean centered, Function<SuperPositionAbstract, T> op) {
+		SuperPositionAbstract sp = superposer;
+		if (sp == null)
+			return op.apply(new SuperPositionQuat(centered));
+		synchronized (sp) {
+			sp.setCentered(centered);
+			return op.apply(sp);
+		}
 	}
 }
