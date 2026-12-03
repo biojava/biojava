@@ -120,8 +120,6 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	private double[] weight;
 	private double wsum;
 
-	private Point3d[] xref;
-	private Point3d[] yref;
 	private Point3d xtrans;
 	private Point3d ytrans;
 
@@ -256,23 +254,30 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	 */
 	private void calcRmsd(Point3d[] x, Point3d[] y) {
 		if (centered) {
-			innerProduct(y, x);
+			innerProduct(y, x, 0, 0, 0, 0, 0, 0);
 		} else {
-			// translate to origin
-			xref = CalcPoint.clonePoint3dArray(x);
-			xtrans = CalcPoint.centroid(xref);
+			// centre on the fly: the arrays are neither copied nor modified
+			xtrans = centroid(x);
 			logger.debug("x centroid: {}", xtrans);
-			xtrans.negate();
-			CalcPoint.translate(new Vector3d(xtrans), xref);
-
-			yref = CalcPoint.clonePoint3dArray(y);
-			ytrans = CalcPoint.centroid(yref);
+			ytrans = centroid(y);
 			logger.debug("y centroid: {}", ytrans);
+			innerProduct(y, x, ytrans.x, ytrans.y, ytrans.z, xtrans.x, xtrans.y, xtrans.z);
+			xtrans.negate();
 			ytrans.negate();
-			CalcPoint.translate(new Vector3d(ytrans), yref);
-			innerProduct(yref, xref);
 		}
 		calcRmsd(wsum);
+	}
+
+	/** Same arithmetic as {@link CalcPoint#centroid(Point3d[])} */
+	private static Point3d centroid(Point3d[] x) {
+		double cx = 0, cy = 0, cz = 0;
+		for (Point3d p : x) {
+			cx += p.x;
+			cy += p.y;
+			cz += p.z;
+		}
+		double s = 1.0 / x.length;
+		return new Point3d(cx * s, cy * s, cz * s);
 	}
 
 	/**
@@ -307,17 +312,21 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	}
 
 	/**
-	 * Calculates the inner product between two coordinate sets x and y
-	 * (optionally weighted, if weights set through
-	 * {@link #set(Point3d[], Point3d[], double[])}). It also calculates an
-	 * upper bound of the most positive root of the key matrix.
-	 * http://theobald.brandeis.edu/qcp/qcprot.c
+	 * Calculates the inner product between two coordinate sets, after
+	 * subtracting the given centroids from them (optionally weighted, if
+	 * weights set through {@link #set(Point3d[], Point3d[], double[])}). It
+	 * also calculates an upper bound of the most positive root of the key
+	 * matrix. http://theobald.brandeis.edu/qcp/qcprot.c
 	 *
 	 * @param coords1
 	 * @param coords2
-	 * @return
+	 * @param c1x
+	 *            centroid of coords1 (x, y, z), subtracted from each point
+	 * @param c2x
+	 *            centroid of coords2 (x, y, z), subtracted from each point
 	 */
-	private void innerProduct(Point3d[] coords1, Point3d[] coords2) {
+	private void innerProduct(Point3d[] coords1, Point3d[] coords2, double c1x, double c1y, double c1z,
+			double c2x, double c2y, double c2z) {
 		double x1, x2, y1, y2, z1, z2;
 		double g1 = 0.0, g2 = 0.0;
 
@@ -334,20 +343,24 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		if (weight != null) {
 			wsum = 0;
 			for (int i = 0; i < coords1.length; i++) {
+				double w = weight[i];
+				wsum += w;
 
-				wsum += weight[i];
+				double ax = coords1[i].x - c1x;
+				double ay = coords1[i].y - c1y;
+				double az = coords1[i].z - c1z;
 
-				x1 = weight[i] * coords1[i].x;
-				y1 = weight[i] * coords1[i].y;
-				z1 = weight[i] * coords1[i].z;
+				x1 = w * ax;
+				y1 = w * ay;
+				z1 = w * az;
 
-				g1 += x1 * coords1[i].x + y1 * coords1[i].y + z1 * coords1[i].z;
+				g1 += x1 * ax + y1 * ay + z1 * az;
 
-				x2 = coords2[i].x;
-				y2 = coords2[i].y;
-				z2 = coords2[i].z;
+				x2 = coords2[i].x - c2x;
+				y2 = coords2[i].y - c2y;
+				z2 = coords2[i].z - c2z;
 
-				g2 += weight[i] * (x2 * x2 + y2 * y2 + z2 * z2);
+				g2 += w * (x2 * x2 + y2 * y2 + z2 * z2);
 
 				Sxx += (x1 * x2);
 				Sxy += (x1 * y2);
@@ -363,20 +376,28 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 			}
 		} else {
 			for (int i = 0; i < coords1.length; i++) {
-				g1 += coords1[i].x * coords1[i].x + coords1[i].y * coords1[i].y + coords1[i].z * coords1[i].z;
-				g2 += coords2[i].x * coords2[i].x + coords2[i].y * coords2[i].y + coords2[i].z * coords2[i].z;
+				x1 = coords1[i].x - c1x;
+				y1 = coords1[i].y - c1y;
+				z1 = coords1[i].z - c1z;
 
-				Sxx += coords1[i].x * coords2[i].x;
-				Sxy += coords1[i].x * coords2[i].y;
-				Sxz += coords1[i].x * coords2[i].z;
+				x2 = coords2[i].x - c2x;
+				y2 = coords2[i].y - c2y;
+				z2 = coords2[i].z - c2z;
 
-				Syx += coords1[i].y * coords2[i].x;
-				Syy += coords1[i].y * coords2[i].y;
-				Syz += coords1[i].y * coords2[i].z;
+				g1 += x1 * x1 + y1 * y1 + z1 * z1;
+				g2 += x2 * x2 + y2 * y2 + z2 * z2;
 
-				Szx += coords1[i].z * coords2[i].x;
-				Szy += coords1[i].z * coords2[i].y;
-				Szz += coords1[i].z * coords2[i].z;
+				Sxx += x1 * x2;
+				Sxy += x1 * y2;
+				Sxz += x1 * z2;
+
+				Syx += y1 * x2;
+				Syy += y1 * y2;
+				Syz += y1 * z2;
+
+				Szx += z1 * x2;
+				Szy += z1 * y2;
+				Szz += z1 * z2;
 			}
 			wsum = coords1.length;
 		}
