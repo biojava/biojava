@@ -415,6 +415,40 @@ public class TestSuperPositionQCP {
 		assertEquals(m.toString(), 0.0, achievedRmsd(fixed, moved, m), 1e-12);
 	}
 
+	/**
+	 * Symmetry detection superposes the repeats of an exact 2-fold onto each
+	 * other in both directions (A,B onto B,A). The inner product matrix is
+	 * then symmetric, the optimal quaternion has a zero component and its
+	 * adjoint column is pure rounding noise. QCP must not pick it.
+	 */
+	@Test
+	public void testSwappedRepeatsOfTwoFold() {
+		Random rnd = new Random(5);
+		int n = 50;
+		Matrix4d twoFold = new Matrix4d();
+		twoFold.set(new AxisAngle4d(0.3, -0.8, 0.5, Math.PI));
+		twoFold.setTranslation(new Vector3d(40, -10, 25));
+		Point3d[] fixed = new Point3d[2 * n];
+		Point3d[] moved = new Point3d[2 * n];
+		double x = 30, y = -5, z = 12;
+		for (int i = 0; i < n; i++) {
+			x += 2.2 * rnd.nextGaussian();
+			y += 2.2 * rnd.nextGaussian();
+			z += 2.2 * rnd.nextGaussian();
+			Point3d a = new Point3d(x, y, z);
+			Point3d b = new Point3d(a);
+			twoFold.transform(b);
+			b.add(new Point3d(rnd.nextGaussian(), rnd.nextGaussian(), rnd.nextGaussian()));
+			fixed[i] = a;
+			moved[i] = b;
+			fixed[n + i] = new Point3d(b);
+			moved[n + i] = new Point3d(a);
+		}
+		double qcp = achievedRmsd(fixed, moved, new SuperPositionQCP(false).superpose(fixed, moved));
+		double quat = achievedRmsd(fixed, moved, new SuperPositionQuat(false).superpose(fixed, moved));
+		assertEquals(quat, qcp, 1e-9);
+	}
+
 	private static double achievedRmsd(Point3d[] fixed, Point3d[] moved, Matrix4d m) {
 		double s = 0;
 		for (int i = 0; i < fixed.length; i++) {

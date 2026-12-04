@@ -154,7 +154,8 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	 *            true if the point arrays are centered at the origin (faster),
 	 *            false otherwise
 	 * @param evec_prec
-	 *            required eigenvector precision
+	 *            required eigenvector precision, relative to the largest
+	 *            eigenvalue
 	 * @param eval_prec
 	 *            required eigenvalue precision
 	 */
@@ -544,6 +545,17 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		double q3 = a21 * a3244_4234 - a22 * a3144_4134 + a24 * a3142_4132;
 		double q4 = -a21 * a3243_4233 + a22 * a3143_4133 - a23 * a3142_4132;
 
+		/*
+		 * The columns of the adjoint scale like mxEigenV^3, so compare their
+		 * squared norm with evec_prec relative to mxEigenV^6. An absolute
+		 * threshold (as in the original qcprot.c) cannot tell a valid column
+		 * from rounding noise once coordinates are large: when a component of
+		 * the optimal quaternion is exactly 0 (e.g. an exact 2-fold, as in
+		 * symmetry detection), its column is pure noise but can still be above
+		 * any fixed threshold.
+		 */
+		double minQsqr = mxEigenV * mxEigenV * mxEigenV;
+		minQsqr *= minQsqr * evec_prec;
 		double qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4;
 
 		/*
@@ -552,14 +564,14 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 		 * commented block will never be activated. To be absolutely safe this
 		 * should be uncommented, but it is most likely unnecessary.
 		 */
-		if (qsqr < evec_prec) {
+		if (qsqr <= minQsqr) {
 			q1 = a12 * a3344_4334 - a13 * a3244_4234 + a14 * a3243_4233;
 			q2 = -a11 * a3344_4334 + a13 * a3144_4134 - a14 * a3143_4133;
 			q3 = a11 * a3244_4234 - a12 * a3144_4134 + a14 * a3142_4132;
 			q4 = -a11 * a3243_4233 + a12 * a3143_4133 - a13 * a3142_4132;
 			qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4;
 
-			if (qsqr < evec_prec) {
+			if (qsqr <= minQsqr) {
 				double a1324_1423 = a13 * a24 - a14 * a23, a1224_1422 = a12 * a24 - a14 * a22;
 				double a1223_1322 = a12 * a23 - a13 * a22, a1124_1421 = a11 * a24 - a14 * a21;
 				double a1123_1321 = a11 * a23 - a13 * a21, a1122_1221 = a11 * a22 - a12 * a21;
@@ -570,14 +582,14 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 				q4 = -a41 * a1223_1322 + a42 * a1123_1321 - a43 * a1122_1221;
 				qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4;
 
-				if (qsqr < evec_prec) {
+				if (qsqr <= minQsqr) {
 					q1 = a32 * a1324_1423 - a33 * a1224_1422 + a34 * a1223_1322;
 					q2 = -a31 * a1324_1423 + a33 * a1124_1421 - a34 * a1123_1321;
 					q3 = a31 * a1224_1422 - a32 * a1124_1421 + a34 * a1122_1221;
 					q4 = -a31 * a1223_1322 + a32 * a1123_1321 - a33 * a1122_1221;
 					qsqr = q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4;
 
-					if (qsqr < evec_prec) {
+					if (qsqr <= minQsqr) {
 						/*
 						 * All adjoint columns vanish: the largest eigenvalue
 						 * is degenerate, e.g. when the centred points are
