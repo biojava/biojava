@@ -396,6 +396,25 @@ public class TestSuperPositionQCP {
 		assertTrue(m.toString(), expected.epsilonEquals(m, 1e-12));
 	}
 
+	/**
+	 * Identical collinear points: Newton starts exactly on a double root of
+	 * the characteristic polynomial. The RMSD must be 0, not NaN, and the
+	 * superposition must be exact (any rotation about the line is).
+	 */
+	@Test
+	public void testIdenticalCollinearPoints() {
+		Point3d[] fixed = new Point3d[20];
+		Point3d[] moved = new Point3d[20];
+		for (int i = 0; i < fixed.length; i++) {
+			fixed[i] = new Point3d(i, 0, 0);
+			moved[i] = new Point3d(i, 0, 0);
+		}
+		SuperPositionQCP qcp = new SuperPositionQCP(false);
+		assertEquals(0.0, qcp.getRmsd(fixed, moved), 1e-12);
+		Matrix4d m = qcp.superpose(fixed, moved);
+		assertEquals(m.toString(), 0.0, achievedRmsd(fixed, moved, m), 1e-12);
+	}
+
 	private static double achievedRmsd(Point3d[] fixed, Point3d[] moved, Matrix4d m) {
 		double s = 0;
 		for (int i = 0; i < fixed.length; i++) {

@@ -460,7 +460,16 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 			double x2 = mxEigenV * mxEigenV;
 			double b = (x2 + c2) * mxEigenV;
 			double a = b + c1;
-			double delta = ((a * mxEigenV + c0) / (2.0 * x2 * mxEigenV + b + a));
+			double fprime = 2.0 * x2 * mxEigenV + b + a;
+			if (fprime == 0) {
+				/*
+				 * Exactly at a double root, e.g. identical collinear points:
+				 * the polynomial is 0 too, and Newton would divide 0 by 0.
+				 */
+				converged = true;
+				break;
+			}
+			double delta = (a * mxEigenV + c0) / fprime;
 			mxEigenV -= delta;
 
 			if (Math.abs(mxEigenV - oldg) < Math.abs(eval_prec * mxEigenV)) {
