@@ -41,6 +41,9 @@ import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.StructureIO;
 import org.biojava.nbio.structure.StructureImpl;
 import org.biojava.nbio.structure.StructureTools;
+import org.biojava.nbio.structure.align.StructureAlignmentFactory;
+import org.biojava.nbio.structure.align.ce.CeMain;
+import org.biojava.nbio.structure.align.model.AFPChain;
 import org.junit.Test;
 
 /**
@@ -425,6 +428,62 @@ public class TestSubunitCluster {
 		SubunitCluster sc4 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("D")), "D", null, structure));
 
 		sc1.mergeStructure(sc4, params);
+	}
+
+	/**
+	 * With {@link SubunitClustererParameters#setUseEntityIdForStructureComparison(boolean)},
+	 * the clusterer merges the subunits of each entity before aligning anything,
+	 * so subunits of different entities are aligned once per pair of clusters,
+	 * not once per subunit.
+	 */
+	@Test
+	public void testClustererAlignsOnlyClustersOfDifferentEntities() throws StructureException {
+		Structure structure = new StructureImpl();
+		EntityInfo entity1 = new EntityInfo();
+		entity1.setMolId(1);
+		EntityInfo entity2 = new EntityInfo();
+		entity2.setMolId(2);
+		structure.addEntityInfo(entity1);
+		structure.addEntityInfo(entity2);
+		double[][] trace1 = randomWalk(40, new Random(1));
+		double[][] trace2 = randomWalk(40, new Random(2));
+		// chains of the two entities alternate
+		String[] ids = { "A", "D", "B", "E", "C", "F" };
+		List<Subunit> subunits = new ArrayList<>();
+		for (int i = 0; i < ids.length; i++) {
+			addChain(structure, i % 2 == 0 ? entity1 : entity2, ids[i], i % 2 == 0 ? trace1 : trace2, 0);
+			subunits.add(new Subunit(getAtomArray(structure.getChain(ids[i])), ids[i], null, structure));
+		}
+
+		StructureAlignmentFactory.addAlgorithm(new CountingCe());
+		SubunitClustererParameters params = entityComparisonParameters();
+		params.setClustererMethod(SubunitClustererMethod.STRUCTURE);
+		params.setSuperpositionAlgorithm(CountingCe.NAME);
+		CountingCe.calls = 0;
+
+		List<SubunitCluster> clusters = SubunitClusterer.cluster(subunits, params).getClusters();
+
+		assertEquals(2, clusters.size());
+		assertEquals(3, clusters.get(0).size());
+		assertEquals(3, clusters.get(1).size());
+		assertEquals(1, CountingCe.calls);
+	}
+
+	/** CE that counts its alignments. */
+	public static class CountingCe extends CeMain {
+		static final String NAME = "CountingCE";
+		static int calls;
+
+		@Override
+		public AFPChain align(Atom[] ca1, Atom[] ca2, Object param) throws StructureException {
+			calls++;
+			return super.align(ca1, ca2, param);
+		}
+
+		@Override
+		public String getAlgorithmName() {
+			return NAME;
+		}
 	}
 
 	private SubunitClustererParameters entityComparisonParameters() {

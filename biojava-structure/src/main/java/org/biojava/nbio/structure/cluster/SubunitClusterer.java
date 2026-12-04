@@ -91,18 +91,13 @@ public class SubunitClusterer {
 
 		if (params.getClustererMethod() == SubunitClustererMethod.STRUCTURE ||
 				params.getClustererMethod() == SubunitClustererMethod.SEQUENCE_STRUCTURE) {
-			// Now merge clusters by STRUCTURE
-			for (int c1 = 0; c1 < clusters.size(); c1++) {
-				for (int c2 = clusters.size() - 1; c2 > c1; c2--) {
-					try {
-						if (clusters.get(c1).mergeStructure(clusters.get(c2), params)) {
-							clusters.remove(c2);
-						}
-					} catch (StructureException e) {
-						logger.info("Could not merge by Structure. {}", e.getMessage());
-					}
-				}
+			if (params.isUseEntityIdForStructureComparison()) {
+				// Merge the subunits of each entity first, without structure alignments,
+				// so that subunits of different entities are aligned once per cluster
+				mergeStructure(clusters, params, true);
 			}
+			// Now merge clusters by STRUCTURE
+			mergeStructure(clusters, params, false);
 		}
 
 		if (params.isInternalSymmetry()) {
@@ -117,18 +112,30 @@ public class SubunitClusterer {
 
 			// After internal symmetry merge again by structural similarity
 			// Use case: C8 propeller with 3 chains with 3+3+2 repeats each
-			for (int c1 = 0; c1 < clusters.size(); c1++) {
-				for (int c2 = clusters.size() - 1; c2 > c1; c2--) {
-					try {
-						if (clusters.get(c1).mergeStructure(clusters.get(c2), params))
-							clusters.remove(c2);
-					} catch (StructureException e) {
-						logger.info("Could not merge by Structure. {}", e.getMessage());
-					}
-				}
-			}
+			mergeStructure(clusters, params, false);
 		}
 
 		return new Stoichiometry(clusters);
+	}
+
+	/**
+	 * Merges clusters by structure, in place.
+	 *
+	 * @param sameEntityOnly whether to only compare clusters of the same entity
+	 */
+	private static void mergeStructure(List<SubunitCluster> clusters, SubunitClustererParameters params,
+			boolean sameEntityOnly) {
+		for (int c1 = 0; c1 < clusters.size(); c1++) {
+			for (int c2 = clusters.size() - 1; c2 > c1; c2--) {
+				if (sameEntityOnly && !clusters.get(c1).isIdenticalByEntityIdTo(clusters.get(c2)))
+					continue;
+				try {
+					if (clusters.get(c1).mergeStructure(clusters.get(c2), params))
+						clusters.remove(c2);
+				} catch (StructureException e) {
+					logger.info("Could not merge by Structure. {}", e.getMessage());
+				}
+			}
+		}
 	}
 }
