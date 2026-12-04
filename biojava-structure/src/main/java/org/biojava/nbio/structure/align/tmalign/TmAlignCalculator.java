@@ -42,7 +42,6 @@
 package org.biojava.nbio.structure.align.tmalign;
 
 import javax.vecmath.Matrix4d;
-import javax.vecmath.Point3d;
 
 import org.biojava.nbio.structure.geometry.SuperPositionQCP;
 
@@ -174,7 +173,7 @@ public final class TmAlignCalculator {
 			}
 			return;
 		}
-		Matrix4d m = qcp.superpose(toPoints(y, n), toPoints(x, n));
+		Matrix4d m = qcp.superpose(y, x, n);
 		for (int i = 0; i < 3; i++) {
 			t[i] = m.getElement(i, 3);
 			for (int j = 0; j < 3; j++)
@@ -186,14 +185,7 @@ public final class TmAlignCalculator {
 	private double rmsd(double[][] x, double[][] y, int n) {
 		if (n < 1)
 			return Double.NaN;
-		return qcp.getRmsd(toPoints(y, n), toPoints(x, n));
-	}
-
-	private static Point3d[] toPoints(double[][] x, int n) {
-		Point3d[] p = new Point3d[n];
-		for (int i = 0; i < n; i++)
-			p[i] = new Point3d(x[i]);
-		return p;
+		return qcp.getRmsd(y, x, n);
 	}
 
 	private static void copy3(double[] from, double[] to) {
