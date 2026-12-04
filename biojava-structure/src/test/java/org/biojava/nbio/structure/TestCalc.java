@@ -303,6 +303,42 @@ public class TestCalc {
 		assertEquals(4, atom2.getZ(), 0.00001);
 	}
 
+	/**
+	 * d0 follows TM-score/TM-align: 0.5 for L &lt;= 21, 1.24*cbrt(L-15)-1.8 above.
+	 */
+	@Test
+	public void testGetTMScoreD0() {
+		for (int len = 1; len <= 21; len++) {
+			assertEquals("d0 for L=" + len, 0.5, Calc.getTMScoreD0(len), 1e-12);
+		}
+		assertEquals(1.24 * Math.cbrt(22 - 15.) - 1.8, Calc.getTMScoreD0(22), 1e-12);
+		assertEquals(1.24 * Math.cbrt(100 - 15.) - 1.8, Calc.getTMScoreD0(100), 1e-12);
+	}
+
+	/**
+	 * Short chains must use d0=0.5, otherwise the score is inflated (L=15..21)
+	 * or meaningless (L&lt;15, where the unclamped formula gives a negative d0).
+	 */
+	@Test
+	public void testGetTMScoreShortChains() throws StructureException {
+		// a single aligned pair 1A apart
+		Atom[] set1 = { getAtom(0, 0, 0) };
+		Atom[] set2 = { getAtom(1, 0, 0) };
+
+		for (int len : new int[] {10, 16, 20}) {
+			// d0 = 0.5: 1/(1+1/0.25) = 0.2 for the pair, normalized by len
+			double expected = 0.2 / len;
+			assertEquals("TM-score for L=" + len, expected,
+					Calc.getTMScore(set1, set2, len, len), 1e-12);
+		}
+
+		// long chains are unaffected
+		int len = 100;
+		double d0 = 1.24 * Math.cbrt(len - 15.) - 1.8;
+		assertEquals(1. / (1 + 1 / (d0 * d0)) / len,
+				Calc.getTMScore(set1, set2, len, len), 1e-12);
+	}
+
 	private static Atom getAtom(String name, double x, double y, double z) {
 		Atom a = new AtomImpl();
 		a.setX(x);

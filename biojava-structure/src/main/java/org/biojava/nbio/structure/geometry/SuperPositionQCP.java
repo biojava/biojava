@@ -135,7 +135,6 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	private double Syy, Sxx, SyzpSzy;
 	private boolean rmsdCalculated = false;
 	private boolean transformationCalculated = false;
-	private boolean centered = false;
 
 	/**
 	 * Default constructor for the quaternion based superposition algorithm.

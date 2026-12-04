@@ -184,4 +184,36 @@ public class TestSuperPositionQCP {
 		assertEquals(-1.0, m.m00 + m.m11 + m.m22, 0.001);
 		assertEquals(0.0, CalcPoint.rmsd(original, transformed), 0.001);
 	}
+
+	/**
+	 * The centered flag must be honored, both from the constructor and from
+	 * setCentered: with centered=true the points are taken as they are (no
+	 * translation), as the other SuperPosition implementations do.
+	 */
+	@Test
+	public void testCenteredFlagIsHonored() {
+		Random rnd = new Random(7);
+		Point3d[] fixed = new Point3d[20];
+		for (int i = 0; i < fixed.length; i++)
+			fixed[i] = new Point3d(30 + 5 * rnd.nextGaussian(),
+					-20 + 5 * rnd.nextGaussian(), 10 + 5 * rnd.nextGaussian());
+		Matrix4d m = new Matrix4d();
+		m.set(new AxisAngle4d(0.1, 0.7, 0.4, 0.9));
+		m.setTranslation(new Vector3d(6, 2, -9));
+		Point3d[] moved = CalcPoint.clonePoint3dArray(fixed);
+		CalcPoint.transform(m, moved);
+
+		Matrix4d quatCentered = new SuperPositionQuat(true).superpose(fixed, moved);
+		Matrix4d quatUncentered = new SuperPositionQuat(false).superpose(fixed, moved);
+
+		Matrix4d qcpCentered = new SuperPositionQCP(true).superpose(fixed, moved);
+		assertTrue("QCP(true) differs from Quat(true):\n" + qcpCentered + quatCentered,
+				qcpCentered.epsilonEquals(quatCentered, 1e-6));
+
+		SuperPositionQCP qcp = new SuperPositionQCP(false);
+		assertTrue(qcp.superpose(fixed, moved).epsilonEquals(quatUncentered, 1e-6));
+		qcp.setCentered(true);
+		assertTrue("setCentered(true) ignored by QCP",
+				qcp.superpose(fixed, moved).epsilonEquals(quatCentered, 1e-6));
+	}
 }

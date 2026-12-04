@@ -533,7 +533,8 @@ public class BasePairParameters implements Serializable {
 	public Matrix4d basePairReferenceFrame(Pair<Group> pair) {
 		Integer type1 = BASE_MAP.get(pair.getFirst().getPDBName());
 		Integer type2 = BASE_MAP.get(pair.getSecond().getPDBName());
-		SuperPosition sp = new SuperPositionQCP(true);
+		// atom coordinates are not centered at the origin
+		SuperPosition sp = new SuperPositionQCP(false);
 		if (type1 == null || type2 == null) return null;
 		PDBFileReader pdbFileReader = new PDBFileReader();
 		Structure s1, s2;
