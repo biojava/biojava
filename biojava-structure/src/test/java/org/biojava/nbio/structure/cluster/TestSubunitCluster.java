@@ -25,6 +25,7 @@ import static org.junit.Assert.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 import org.biojava.nbio.structure.AminoAcidImpl;
@@ -367,6 +368,128 @@ public class TestSubunitCluster {
 			list.add(g);
 		}
 		return list;
+	}
+
+	/**
+	 * With {@link SubunitClustererParameters#setUseEntityIdForStructureComparison(boolean)},
+	 * two chains of the same entity are compared by superposing the residues the
+	 * entity matches, without a structure alignment: the alignment algorithm is
+	 * set to one that does not exist, so running it would throw.
+	 */
+	@Test
+	public void testMergeStructureSuperposesSameEntity() throws StructureException {
+		Structure structure = mockStructureWithCoordinates();
+		SubunitClustererParameters params = entityComparisonParameters();
+
+		SubunitCluster sc1 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("A")), "A", null, structure));
+		Atom[] atomsB = getAtomArray(structure.getChain("B"));
+		double[] firstB = atomsB[0].getCoords();
+		SubunitCluster sc2 = new SubunitCluster(new Subunit(atomsB, "B", null, structure));
+
+		assertTrue(sc1.mergeStructure(sc2, params));
+		// the superposition must not move the atoms of the structure
+		assertArrayEquals(firstB, atomsB[0].getCoords(), 0);
+		assertEquals(2, sc1.size());
+		// chain B misses the first residue of the entity
+		assertEquals(39, sc1.length());
+		assertEquals(SubunitClustererMethod.STRUCTURE, sc1.getClustererMethod());
+	}
+
+	/**
+	 * Chains of the same entity whose superposed structures differ are not merged,
+	 * and no structure alignment is tried instead.
+	 */
+	@Test
+	public void testMergeStructureKeepsApartDifferentConformationsOfSameEntity() throws StructureException {
+		Structure structure = mockStructureWithCoordinates();
+		SubunitClustererParameters params = entityComparisonParameters();
+
+		SubunitCluster sc1 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("A")), "A", null, structure));
+		SubunitCluster sc3 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("C")), "C", null, structure));
+
+		assertFalse(sc1.mergeStructure(sc3, params));
+		assertEquals(1, sc1.size());
+		assertEquals(40, sc1.length());
+	}
+
+	/**
+	 * Chains of different entities are still compared with the structure
+	 * alignment algorithm.
+	 */
+	@Test(expected = StructureException.class)
+	public void testMergeStructureAlignsDifferentEntities() throws StructureException {
+		Structure structure = mockStructureWithCoordinates();
+		SubunitClustererParameters params = entityComparisonParameters();
+
+		SubunitCluster sc1 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("A")), "A", null, structure));
+		SubunitCluster sc4 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("D")), "D", null, structure));
+
+		sc1.mergeStructure(sc4, params);
+	}
+
+	private SubunitClustererParameters entityComparisonParameters() {
+		SubunitClustererParameters params = new SubunitClustererParameters();
+		params.setUseEntityIdForStructureComparison(true);
+		params.setSuperpositionAlgorithm("no such algorithm");
+		params.setUseTMScore(true);
+		params.setTMThreshold(0.5);
+		params.setUseRMSD(false);
+		params.setUseStructureCoverage(false);
+		return params;
+	}
+
+	/**
+	 * A mock structure with 40-residue chains: A, B and C belong to entity 1
+	 * and D to entity 2. B is A moved rigidly, without its first residue.
+	 * C is an unrelated random walk. D has A's coordinates.
+	 */
+	private Structure mockStructureWithCoordinates() {
+		Structure structure = new StructureImpl();
+		EntityInfo entity1 = new EntityInfo();
+		entity1.setMolId(1);
+		EntityInfo entity2 = new EntityInfo();
+		entity2.setMolId(2);
+		structure.addEntityInfo(entity1);
+		structure.addEntityInfo(entity2);
+
+		double[][] trace = randomWalk(40, new Random(1));
+		double[][] moved = new double[40][];
+		double c = Math.cos(1.0), s = Math.sin(1.0);
+		for (int i = 0; i < 40; i++) {
+			double[] p = trace[i];
+			moved[i] = new double[] { c * p[0] - s * p[1] + 10, s * p[0] + c * p[1] - 5, p[2] + 3 };
+		}
+
+		addChain(structure, entity1, "A", trace, 0);
+		addChain(structure, entity1, "B", moved, 1);
+		addChain(structure, entity1, "C", randomWalk(40, new Random(2)), 0);
+		addChain(structure, entity2, "D", trace, 0);
+		return structure;
+	}
+
+	private void addChain(Structure structure, EntityInfo entity, String id, double[][] coords, int firstObserved) {
+		Chain chain = new ChainImpl();
+		chain.setId(id);
+		entity.addChain(chain);
+		structure.addChain(chain);
+		List<Group> groups = getGroupList(coords.length, "ALA", chain);
+		for (int i = 0; i < coords.length; i++)
+			groups.get(i).getAtom(StructureTools.CA_ATOM_NAME).setCoords(coords[i]);
+		chain.setAtomGroups(new ArrayList<>(groups.subList(firstObserved, groups.size())));
+		chain.setSeqResGroups(groups);
+		chain.setEntityInfo(entity);
+	}
+
+	private static double[][] randomWalk(int n, Random random) {
+		double[][] trace = new double[n][3];
+		for (int i = 1; i < n; i++) {
+			double x = random.nextGaussian(), y = random.nextGaussian(), z = random.nextGaussian();
+			double scale = 3.8 / Math.sqrt(x * x + y * y + z * z);
+			trace[i][0] = trace[i - 1][0] + x * scale;
+			trace[i][1] = trace[i - 1][1] + y * scale;
+			trace[i][2] = trace[i - 1][2] + z * scale;
+		}
+		return trace;
 	}
 
 	private Atom[] getAtomArray(Chain chain) {
