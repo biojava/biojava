@@ -851,30 +851,32 @@ public class SymmetryTools {
 	}
 
 	/**
-	 * Returns the representative Atom Array of the first model, if the
-	 * structure is NMR, or the Array for each model, if it is a biological
-	 * assembly with multiple models.
+	 * Returns the representative Atom Array of the first model, unless the
+	 * structure is a biological assembly expanded as models (see
+	 * {@link org.biojava.nbio.structure.quaternary.BiologicalAssemblyBuilder#rebuildQuaternaryStructure(Structure, List, boolean, boolean)}
+	 * with multiModel=true), in which case the representative atoms of all
+	 * models are joined.
+	 * <p>
+	 * Other multi-model structures (NMR ensembles, X-ray ensemble refinements)
+	 * hold alternative conformations in their models, so only the first model
+	 * is used.
 	 *
 	 * @param structure
 	 * @return representative Atom[]
 	 */
 	public static Atom[] getRepresentativeAtoms(Structure structure) {
 
-		if (structure.isNmr())
+		if (!structure.isBiologicalAssembly() || structure.nrModels() == 1)
 			return StructureTools.getRepresentativeAtomArray(structure);
 
-		else {
-
-			// Get Atoms of all models
-			List<Atom> atomList = new ArrayList<>();
-			for (int m = 0; m < structure.nrModels(); m++) {
-				for (Chain c : structure.getModel(m))
-					atomList.addAll(Arrays.asList(StructureTools
-							.getRepresentativeAtomArray(c)));
-			}
-			return atomList.toArray(new Atom[0]);
+		// Biological assembly expanded as models: get Atoms of all models
+		List<Atom> atomList = new ArrayList<>();
+		for (int m = 0; m < structure.nrModels(); m++) {
+			for (Chain c : structure.getModel(m))
+				atomList.addAll(Arrays.asList(StructureTools
+						.getRepresentativeAtomArray(c)));
 		}
-
+		return atomList.toArray(new Atom[0]);
 	}
 
 	/**
