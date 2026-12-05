@@ -92,17 +92,6 @@ class GeneSequenceTest {
     }
 
     @Test
-   @Disabled("not complementing - seems to complement twice???")
-    void getNegativeStrandSequence5To3Prime() throws CompoundNotFoundException {
-        ChromosomeSequence shortChrSeq= new ChromosomeSequence("TTTTTTTTTTTTTTT");
-        geneSequence = new GeneSequence(shortChrSeq, new AccessionID("geneId"),5,10, Strand.NEGATIVE);
-        // this must be set to avoid NPE
-        DNASequence seq = geneSequence.getSequence5PrimeTo3Prime();
-        //This should be sequence of A's ( as it's on complemetnary strand)but it is TTTTTTTT
-        System.err.println(  geneSequence.getSequence5PrimeTo3Prime().getSequenceAsString());
-    }
-
-    @Test
     void addRemoveExon() throws Exception {
         geneSequence = new GeneSequence(chromosomeSequence, new AccessionID("mygene"),5,150, Strand.POSITIVE);
         geneSequence.addExon(new AccessionID("a"), 20, 50);
