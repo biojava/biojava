@@ -675,7 +675,7 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	 * @param n
 	 *            number of points to use, from the start of each array
 	 * @return the RMSD
-	 * @since 7.4.1
+	 * @since 7.5.0
 	 */
 	public double getRmsd(double[][] fixed, double[][] moved, int n) {
 		setAndCalcRmsd(moved, fixed, n);
@@ -698,7 +698,7 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	 *            number of points to use, from the start of each array
 	 * @return transformation matrix to superpose moved onto fixed. The same
 	 *         Matrix4d instance is returned by each call.
-	 * @since 7.4.1
+	 * @since 7.5.0
 	 */
 	public Matrix4d superpose(double[][] fixed, double[][] moved, int n) {
 		setAndCalcRmsd(moved, fixed, n);
