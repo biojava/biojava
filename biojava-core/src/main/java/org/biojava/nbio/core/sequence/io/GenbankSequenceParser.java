@@ -312,7 +312,7 @@ public class GenbankSequenceParser<S extends AbstractSequence<C>, C extends Comp
 		Matcher m2 = lp2.matcher(loc);		
 		if (m.matches()) {
 			//remove any preceding or trailing whitespace from the locus name
-			String name = m.group(1).trim().replaceAll(" ","_");		
+			String name = m.group(1).trim().replace(" ","_");		
 			headerParser.setName(name);
 			headerParser.setAccession(name); // default if no accession found			
 			long sequenceLength = Long.valueOf(m.group(2));
