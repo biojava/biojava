@@ -40,6 +40,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: ${{ matrix.java }}
+          cache: 'maven'
       - name: Build and run integration tests
         run: mvn verify --no-transfer-progress
       - name: Upload surefire reports
