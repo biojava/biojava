@@ -641,6 +641,8 @@ public class MultipleMcOptimizer implements Callable<MultipleAlignment> {
 				freePool.get(str).add(resL1);
 
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		checkGaps();
 		return true;
@@ -762,6 +764,8 @@ public class MultipleMcOptimizer implements Callable<MultipleAlignment> {
 				}
 			}
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		if (size - gaps >= Rmin)
 			return true;

@@ -155,7 +155,7 @@ public class BlastClustReader implements Serializable {
 				BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
 			String line = null;
 			while ((line = reader.readLine()) != null) {
-				line = line.replaceAll("_", ".");
+				line = line.replace("_", ".");
 				List<String> cluster = Arrays.asList(line.split(" "));
 				clusters.add(cluster);
 			}

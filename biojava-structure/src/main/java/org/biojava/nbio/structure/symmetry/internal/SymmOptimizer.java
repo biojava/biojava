@@ -505,6 +505,8 @@ public class SymmOptimizer {
 						block.get(su).set(left + 1, block.get(su).get(left));
 						block.get(su).set(left, null);
 						break;
+					default:
+						throw new IllegalStateException("Unexpected direction " + rl);
 					}
 				} else {
 					// Choose randomly a residue in between left and right to
@@ -642,6 +644,8 @@ public class SymmOptimizer {
 			freePool.add(residueL1);
 			Collections.sort(freePool);
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		checkGaps();
 		return true;
@@ -756,6 +760,8 @@ public class SymmOptimizer {
 			length++;
 			moved = true;
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		if (moved)
 			return !checkGaps();
