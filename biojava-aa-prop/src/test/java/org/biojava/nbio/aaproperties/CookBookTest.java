@@ -20,90 +20,78 @@
  */
 package org.biojava.nbio.aaproperties;
 
-import org.biojava.nbio.aaproperties.xml.AminoAcidCompositionTable;
-import org.junit.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import static org.junit.Assert.assertEquals;
 
-import jakarta.xml.bind.JAXBException;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.util.Map;
 
+import org.biojava.nbio.aaproperties.xml.AminoAcidCompositionTable;
+import org.junit.Test;
+
+/**
+ * The examples from the BioJava cookbook, with their expected results.
+ */
 public class CookBookTest {
 
-	// TODO this test doesn't assert anything, i.e. it is not a test! Should fix! - JD 2016-03-07
-
-	private final static Logger logger = LoggerFactory.getLogger(CookBookTest.class);
+	private static final String SEQUENCE = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
+	private static final File AMINO_ACID_COMPOSITION = new File("./src/main/resources/AminoAcidComposition.xml");
 
 	@Test
 	public void shortExample1(){
-		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
-		logger.debug("Molecular Weight: {}", PeptideProperties.getMolecularWeight(sequence));
+		assertEquals(7928.13, PeptideProperties.getMolecularWeight(SEQUENCE), 0.01);
 	}
 
 	@Test
-	public void shortExample2() throws FileNotFoundException, JAXBException{
-		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
-		File aminoAcidCompositionFile = new File("./src/main/resources/AminoAcidComposition.xml");
-		logger.debug("Molecular Weight: {}", PeptideProperties.getMolecularWeight(sequence, aminoAcidCompositionFile));
+	public void shortExample2() throws Exception{
+		// element masses from the XML give a slightly different weight than the built-in residue masses
+		assertEquals(7928.06, PeptideProperties.getMolecularWeight(SEQUENCE, AMINO_ACID_COMPOSITION), 0.01);
 	}
 
 	@Test
 	public void shortExample3() throws Exception{
 		String[] sequences = new String[3];
-		sequences[0] = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
+		sequences[0] = SEQUENCE;
 		sequences[1] = "KMKILELPFASGDLSMLVLLPDEVSDLERIEKTINFEKLTEWTNPNTMEKRRVKVYLPQMKIEEKYNLTS";
 		sequences[2] = "VLMALGMTDLFIPSANLTGISSAESLKISQAVHGAFMELSEDGIEMAGSTGVIEDIKHSPESEQFRADHP";
+		double[] expected = {7928.06, 8286.62, 7416.27};
 
-		File aminoAcidCompositionFile = new File("./src/main/resources/AminoAcidComposition.xml");
-		AminoAcidCompositionTable table = PeptideProperties.obtainAminoAcidCompositionTable(aminoAcidCompositionFile);
+		AminoAcidCompositionTable table = PeptideProperties.obtainAminoAcidCompositionTable(AMINO_ACID_COMPOSITION);
 
-		for(String sequence:sequences){
-		    logger.debug("Molecular Weight: {}", PeptideProperties.getMolecularWeightBasedOnXML(sequence, table));
+		for (int i = 0; i < sequences.length; i++) {
+			assertEquals(expected[i], PeptideProperties.getMolecularWeightBasedOnXML(sequences[i], table), 0.01);
 		}
 	}
 
 	@Test
 	public void shortExample4(){
-		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
-
-		//Enrichment of a specific amino acid type
-		logger.debug("Composition of A: {}", PeptideProperties.getEnrichment(sequence, "A"));
+		//Enrichment of a specific amino acid type: 5 alanines in 70 residues
+		assertEquals(5.0 / 70, PeptideProperties.getEnrichment(SEQUENCE, "A"), 1e-9);
 
 		//Enrichment of a list of amino acid types
-		Map<String, Double> composition = PeptideProperties.getAACompositionString(sequence);
-		for(String aa:composition.keySet()){
-			logger.debug("Composition of {}: {}", aa, composition.get(aa));
-		}
+		Map<String, Double> composition = PeptideProperties.getAACompositionString(SEQUENCE);
+		assertEquals(0.0, composition.get("X"), 1e-9);
+		assertEquals(5.0 / 70, composition.get("A"), 1e-9);
+		assertEquals(1.0, composition.values().stream().mapToDouble(Double::doubleValue).sum(), 1e-9);
 	}
-
 
 	@Test
 	public void shortExample5(){
+		// one W, one Y and two C (one cystine)
 		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTRECMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
 
-		//Absorbance
-		logger.debug("Absorbance (Cys Reduced): {}", PeptideProperties.getAbsorbance(sequence, true));
-		logger.debug("Absorbance (Cys Not Reduced): {}", PeptideProperties.getAbsorbance(sequence, false));
+		//Extinction Coefficient: 5500 (W) + 1490 (Y), plus 125 per cystine when Cys are not reduced
+		assertEquals(6990.0, PeptideProperties.getExtinctionCoefficient(sequence, true), 1e-9);
+		assertEquals(7115.0, PeptideProperties.getExtinctionCoefficient(sequence, false), 1e-9);
 
-		//Extinction Coefficient
-		logger.debug("Extinction Coefficient (Cys Reduced): {}", PeptideProperties.getExtinctionCoefficient(sequence, true));
-		logger.debug("Extinction Coefficient (Cys Not Reduced): {}", PeptideProperties.getExtinctionCoefficient(sequence, false));
+		//Absorbance: extinction coefficient divided by molecular weight
+		double mw = PeptideProperties.getMolecularWeight(sequence);
+		assertEquals(6990.0 / mw, PeptideProperties.getAbsorbance(sequence, true), 1e-9);
+		assertEquals(7115.0 / mw, PeptideProperties.getAbsorbance(sequence, false), 1e-9);
 
-		//Instability Index
-		logger.debug("Instability Index: {}", PeptideProperties.getInstabilityIndex(sequence));
-
-		//Apliphatic Index
-		logger.debug("Apliphatic Index: {}", PeptideProperties.getApliphaticIndex(sequence));
-
-		//Average Hydropathy Value
-		logger.debug("Average Hydropathy Value: {}", PeptideProperties.getAvgHydropathy(sequence));
-
-		//Isoelectric Point
-		logger.debug("Isoelectric Point: {}", PeptideProperties.getIsoelectricPoint(sequence));
-
-		//Net Charge
-		logger.debug("Net Charge at pH 7: {}", PeptideProperties.getNetCharge(sequence));
+		assertEquals(47.7634, PeptideProperties.getInstabilityIndex(sequence), 1e-4);
+		assertEquals(75.4930, PeptideProperties.getApliphaticIndex(sequence), 1e-4);
+		assertEquals(-0.1099, PeptideProperties.getAvgHydropathy(sequence), 1e-4);
+		assertEquals(5.09, PeptideProperties.getIsoelectricPoint(sequence), 0.01);
+		assertEquals(-2.16, PeptideProperties.getNetCharge(sequence), 0.01);
 	}
 }
