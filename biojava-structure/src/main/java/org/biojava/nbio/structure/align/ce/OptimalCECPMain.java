@@ -64,14 +64,17 @@ public class OptimalCECPMain extends CeMain {
 	 */
 	public static final String version = "1.0";
 
-	protected OptimalCECPParameters params;
+	// Kept apart from CeMain.params, which CeMain.align(Atom[],Atom[],Object) overwrites with
+	// whatever parameters it is given. setParameters keeps both pointing to the same object.
+	protected OptimalCECPParameters cpParams;
 
 	/**
 	 *
 	 */
 	public OptimalCECPMain() {
 		super();
-		params = new OptimalCECPParameters();
+		cpParams = new OptimalCECPParameters();
+		super.setParameters(cpParams);
 	}
 
 	@Override
@@ -89,7 +92,7 @@ public class OptimalCECPMain extends CeMain {
 	 */
 	@Override
 	public ConfigStrucAligParams getParameters() {
-		return params;
+		return cpParams;
 	}
 
 	/**
@@ -100,7 +103,8 @@ public class OptimalCECPMain extends CeMain {
 		if (! (params instanceof OptimalCECPParameters )){
 			throw new IllegalArgumentException("provided parameter object is not of type CeParameter");
 		}
-		this.params = (OptimalCECPParameters) params;
+		this.cpParams = (OptimalCECPParameters) params;
+		super.setParameters(params);
 	}
 
 	/**
@@ -445,10 +449,10 @@ public class OptimalCECPMain extends CeMain {
 	public AFPChain align(Atom[] ca1, Atom[] ca2, Object param)
 	throws StructureException
 	{
-		if(params.isTryAllCPs()) {
+		if(cpParams.isTryAllCPs()) {
 			return alignOptimal(ca1,ca2,param,null);
 		} else {
-			int cpPoint = params.getCPPoint();
+			int cpPoint = cpParams.getCPPoint();
 			return alignPermuted(ca1, ca2, param, cpPoint);
 		}
 	}
