@@ -21,7 +21,6 @@
 package demo;
 
 import java.io.InputStream;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.biojava.nbio.core.alignment.matrices.SubstitutionMatrixHelper;

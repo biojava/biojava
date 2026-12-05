@@ -65,7 +65,6 @@ public class StructureSequenceMatcher {
 		ResidueNumber[] rns = matchSequenceToStructure(sequence, wholeStructure);
 		Structure structure = wholeStructure.clone();
 		structure.setChains(new ArrayList<>());
-//		structure.getHetGroups().clear();
 		Chain currentChain = null;
 		for (ResidueNumber rn : rns) {
 			if (rn == null) continue;
@@ -181,19 +180,12 @@ public class StructureSequenceMatcher {
 			Alignments.getPairwiseAlignment(seq, structSeq,
 					PairwiseSequenceAlignerType.GLOBAL, new SimpleGapPenalty(), matrix);
 
-		//System.out.print(pair.toString());
-
 		//3. Convert the alignment back to Atoms
 		AlignedSequence<ProteinSequence,AminoAcidCompound> alignedSeq = pair.getQuery();
 		AlignedSequence<ProteinSequence,AminoAcidCompound> alignedStruct = pair.getTarget();
 
 
 		assert(alignedSeq.getLength() == alignedStruct.getLength());
-
-//		System.out.println(pair.toString(80));
-//		System.out.format("%d/min{%d,%d}\n", pair.getNumIdenticals(),
-//				alignedSeq.getLength()-alignedSeq.getNumGaps(),
-//				alignedStruct.getLength()-alignedStruct.getNumGaps());
 
 		ResidueNumber[] ca = new ResidueNumber[seq.getLength()];
 

@@ -78,8 +78,6 @@ public class OboFileHandler implements OboFileEventListener {
 	public OboFileHandler(Ontology ontology){
 		this.targetOntology = ontology ;
 
-		//Term isa = onto.importTerm(OntoTools.IS_A, null);
-		//Term partof = onto.importTerm(OntoTools.PART_OF, null);;
 	}
 
 	@Override
@@ -151,7 +149,6 @@ public class OboFileHandler implements OboFileEventListener {
 				anno.setProperty(XREF_ANALOG, value);
 			} else if (key.equals(IS_OBSOLETE)) {
 				// ignore obsolete Terms...
-				//logger.info("obsolete: {}", currentTerm);
 				Annotation anno = currentTerm.getAnnotation();
 				anno.setProperty(IS_OBSOLETE, Boolean.TRUE);
 

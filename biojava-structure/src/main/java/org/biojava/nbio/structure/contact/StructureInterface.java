@@ -27,7 +27,6 @@ import org.biojava.nbio.structure.EntityInfo;
 import org.biojava.nbio.structure.Group;
 import org.biojava.nbio.structure.GroupType;
 import org.biojava.nbio.structure.ResidueNumber;
-import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.asa.AsaCalculator;
 import org.biojava.nbio.structure.asa.GroupAsa;
 import org.biojava.nbio.structure.chem.ChemComp;
@@ -469,7 +468,6 @@ public class StructureInterface implements Serializable, Comparable<StructureInt
 
 			if (groupAsa.getAsaU()>minAsaForSurface && groupAsa.getBsa()>0) {
 				if (groupAsa.getBsaToAsaRatio()<bsaToAsaCutoff) {
-					//rim1.add(groupAsa.getGroup());
 				} else {
 					core1.add(groupAsa.getGroup());
 				}
@@ -479,7 +477,6 @@ public class StructureInterface implements Serializable, Comparable<StructureInt
 
 			if (groupAsa.getAsaU()>minAsaForSurface && groupAsa.getBsa()>0) {
 				if (groupAsa.getBsaToAsaRatio()<bsaToAsaCutoff) {
-					//rim2.add(groupAsa.getGroup());
 				} else {
 					core2.add(groupAsa.getGroup());
 				}
@@ -507,7 +504,6 @@ public class StructureInterface implements Serializable, Comparable<StructureInt
 				if (groupAsa.getBsaToAsaRatio()<bsaToAsaCutoff) {
 					rim1.add(groupAsa.getGroup());
 				} else {
-					//core1.add(groupAsa.getGroup());
 				}
 			}
 		}
@@ -517,7 +513,6 @@ public class StructureInterface implements Serializable, Comparable<StructureInt
 				if (groupAsa.getBsaToAsaRatio()<bsaToAsaCutoff) {
 					rim2.add(groupAsa.getGroup());
 				} else {
-					//core2.add(groupAsa.getGroup());
 				}
 			}
 		}
@@ -707,15 +702,6 @@ public class StructureInterface implements Serializable, Comparable<StructureInt
 			return null;
 		}
 		return new Pair<>(chains.getFirst().getEntityInfo(), chains.getSecond().getEntityInfo());
-	}
-
-	private Structure getParentStructure() {
-		Atom[] firstMol = this.molecules.getFirst();
-		if (firstMol.length==0) {
-			logger.warn("No atoms found in first molecule, can't get parent Structure");
-			return null;
-		}
-		return firstMol[0].getGroup().getChain().getStructure();
 	}
 
 	/**

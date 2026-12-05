@@ -102,7 +102,6 @@ public class SiftsMappingProvider {
 
 		parser.parseXmlFile(is);
 
-		//System.out.println(parser.getEntities());
 		return parser.getEntities();
 
 

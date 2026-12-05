@@ -78,7 +78,6 @@ public class SmithWaterman3Daligner extends AbstractStructureAlignment implement
 	private SmithWaterman3DParameters params;
 
 	public static void main(String[] args) throws ConfigurationException {
-		//args = new String[]{"-pdb1","1cdg.A","-pdb2","1tim.A","-pdbFilePath","/tmp/","-show3d","-printFatCat"};
 		UserArgumentProcessor processor = new SmithWatermanUserArgumentProcessor();
 		processor.process(args);
 	}

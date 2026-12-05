@@ -101,7 +101,6 @@ public class TestNucleotides {
 		assertNotNull(g.getChemComp().getPolymerType().name());
 
 		assertTrue("Found an unknown polymertype!", (! g.getChemComp().getPolymerType().equals(PolymerType.unknown)));
-		//System.out.println(g.getChemComp().getPolymerType());
 
 		List<Group> ngr1 = c1.getAtomGroups(GroupType.NUCLEOTIDE);
 		assertEquals(6,ngr1.size());
@@ -130,9 +129,7 @@ public class TestNucleotides {
 	}
 
 	private Structure getStructure(String pdbId) throws IOException, StructureException {
-		//System.out.println("cache: " + ChemCompGroupFactory.getChemCompProvider().getClass().getName());
 
-		//System.out.println("cache: download chem comp:" + cache.getFileParsingParams().isLoadChemCompInfo());
 		return cache.getStructure(pdbId);
 	}
 
@@ -149,8 +146,6 @@ public class TestNucleotides {
 
 
 		Structure s = reader.getStructureById("1REP");
-		//System.out.println(s);
-		//System.out.println(s.toPDB());
 		Chain b = s.getPolyChainByPDB("B");
 
 		assertEquals(22,b.getSeqResGroups().size());
@@ -158,15 +153,11 @@ public class TestNucleotides {
 
 		Group n1 = b.getSeqResGroup(0);
 		Group n2 = b.getAtomGroup(0);
-		//System.out.println(n1);
-		//System.out.println(n2);
-		//System.out.println(n1.getChemComp());
 
 
 		assertNotNull("Could not acces Chem Comp file!" , n1.getChemComp());
 		assertTrue("ChemComp is not DC",n1.getChemComp().getId().equals("DC"));
 		assertNotNull("Could not determine polymer type " , n1.getChemComp().getPolymerType());
-		//System.out.println(n1.getChemComp().getPolymerType());
 		assertTrue(n1.getChemComp().getPolymerType().equals(PolymerType.dna));
 
 		assertNotNull(n1.getPDBName());

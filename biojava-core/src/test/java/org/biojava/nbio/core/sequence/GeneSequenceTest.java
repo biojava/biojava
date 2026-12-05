@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -68,7 +67,7 @@ class GeneSequenceTest {
     @Disabled("gives odd results for intron coords")
     void addIntronsUsingExonsNegativeStrand() throws Exception {
         geneSequence = new GeneSequence(chromosomeSequence,new AccessionID("geneId"), 150,10, Strand.NEGATIVE);
-        ExonSequence e1 = geneSequence.addExon( new AccessionID("c"), 120,100);
+        geneSequence.addExon( new AccessionID("c"), 120,100);
 
         geneSequence.addExon( new AccessionID("b"), 80,33);
         geneSequence.addExon( new AccessionID("a"), 29,10);

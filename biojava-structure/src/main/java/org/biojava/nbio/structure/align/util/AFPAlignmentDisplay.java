@@ -343,7 +343,6 @@ public class AFPAlignmentDisplay
 		int count = 0;
 		for(i = 0; i < alnLength; i ++) {
 
-			//System.out.println(i + " " + count + " " + seq1[i] + " " + seq2[i]);
 			// ignore gaps
 			if(seq1[i] == '-' || seq1[i] == '*' || seq1[i] == '.' ||
 					seq2[i] == '-' || seq2[i] == '*' || seq2[i] == '.' )
@@ -448,7 +447,6 @@ public class AFPAlignmentDisplay
 	 * @return
 	 */
 	public static int getBlockNrForAlignPos(AFPChain afpChain, int aligPos){
-		// moved here from DisplayAFP;
 
 		int blockNum = afpChain.getBlockNum();
 

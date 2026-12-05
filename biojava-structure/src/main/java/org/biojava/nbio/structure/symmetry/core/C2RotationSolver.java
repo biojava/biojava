@@ -69,11 +69,6 @@ public class C2RotationSolver implements QuatSymmetrySolver {
 		trans.negate();
 		List<Point3d[]> traces = subunits.getTraces();
 
-//		Point3d[] x = SuperPosition.clonePoint3dArray(traces.get(0));
-//		SuperPosition.center(x);
-//		Point3d[] y = SuperPosition.clonePoint3dArray(traces.get(1));
-//		SuperPosition.center(y);
-
 		Point3d[] x = CalcPoint.clonePoint3dArray(traces.get(0));
 		CalcPoint.translate(trans, x);
 		Point3d[] y = CalcPoint.clonePoint3dArray(traces.get(1));

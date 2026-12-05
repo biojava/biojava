@@ -74,7 +74,6 @@ public class TestAsaCalc {
 		}
 
 		for (GroupAsa groupAsa: groupAsas) {
-			//System.out.println(groupAsa.getGroup().getPDBName() + " " + groupAsa.getGroup().getResidueNumber() + " " + groupAsa.getAsaU());
 			totResidues+=groupAsa.getAsaU();
 
 			assertTrue(groupAsa.getRelativeAsaU() <= 1.0);
@@ -131,7 +130,6 @@ public class TestAsaCalc {
 		AsaCalculator.Neighbors[] allNbs = asaCalc.findNeighborIndices();
 
 		for (int indexToTest =0; indexToTest < asaCalc.getAtomCoords().length; indexToTest++) {
-			//int indexToTest = 198;
 			int[] nbsSh = allNbsSh[indexToTest].indices;
 			int[] nbs = allNbs[indexToTest].indices;
 
@@ -144,15 +142,6 @@ public class TestAsaCalc {
 					}
 				}
 			}
-
-//		for (int i = 0; i<nbs.length; i++) {
-//			double dist = asaCalc.getAtomCoords()[i].distance(asaCalc.getAtomCoords()[indexToTest]);
-//			if (listOfMatchingIndices.contains(i)) {
-//				System.out.printf("Matching     - indices %d-%d: %5.2f\n", indexToTest, i, dist);
-//			} else {
-//				System.out.printf("Not matching - indices %d-%d: %5.2f\n", indexToTest, i, dist);
-//			}
-//		}
 
 			assertEquals(nbs.length, nbsSh.length);
 

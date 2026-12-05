@@ -60,7 +60,6 @@ public class AFPPostProcessor
 		}
 
 		//redo: merge blocks with similar transformations & remove small blocks
-		//if(blockNum >= 2)     ClustBlock();
 
 		deleteBlock(params,afpChain,ca1,ca2);
 		mergeBlock(params,afpChain,ca1,ca2);
@@ -133,10 +132,8 @@ public class AFPPostProcessor
 
 
 			int[] afpChainList = afpChain.getAfpChainList();
-			//int[] subrange1    = getSubrange(afpChainList, block2Afp[bk + 1] );
 			blockRmsd[bk + 1]  = AFPChainer.calAfpRmsd(blockSize[bk + 1],  afpChainList, block2Afp[bk + 1] , afpChain, ca1, ca2);
 
-			//int[] subrange2    = getSubrange(afpChainList, block2Afp[bk] );
 			blockRmsd[bk]      = AFPChainer.calAfpRmsd(blockSize[bk],      afpChainList, block2Afp[bk], afpChain, ca1, ca2);
 
 			//split a block at the biggest position
@@ -204,7 +201,6 @@ public class AFPPostProcessor
 			}
 			if(blockSize[i] > 1)    continue;
 			len = (e1 - b1) < (e2 - b2)?(e1 - b1):(e2 - b2);
-			//if(i == blockNum - 1) blockNum --;
 			if(len < 2 * fragLen)   {
 				for(j = i; j < blockNum - 1; j ++)      {
 					blockRmsd[j] = blockRmsd[j + 1];
@@ -273,7 +269,6 @@ public class AFPPostProcessor
 				}
 			}
 			minb2 = minb1 + 1; //merge those most similar blocks
-			//maxrmsd = (blockRmsd[minb1] > blockRmsd[minb2])?blockRmsd[minb1]:blockRmsd[minb2];
 			if(minrmsd < badRmsd)   {
 				if(debug)
 					System.out.println(String.format("merge block %d (rmsd %.3f) and %d (rmsd %.3f), total rmsd %.3f\n",

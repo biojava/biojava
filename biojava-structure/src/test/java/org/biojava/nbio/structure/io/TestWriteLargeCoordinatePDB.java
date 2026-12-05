@@ -61,9 +61,6 @@ public class TestWriteLargeCoordinatePDB {
 			}
 		}
 
-		//try (PrintWriter p = new PrintWriter(new FileWriter(new File("/tmp/test.pdb")))) {
-		//	p.print(sPDB.toPDB());
-		//}
 	}
 
 }

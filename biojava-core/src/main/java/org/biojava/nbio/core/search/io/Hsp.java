@@ -116,8 +116,6 @@ public abstract class Hsp <S extends Sequence<C>, C extends Compound> {
 
 		SimpleAlignedSequence<S,C> alignedQuery, alignedHit;
 		// queryFrom e hitTo?
-		int numBefore, numAfter;
-
 		alignedQuery = new SimpleAlignedSequence(getSequence(hspQseq), getAlignmentsSteps(hspQseq));
 		alignedHit = new SimpleAlignedSequence(getSequence(hspHseq), getAlignmentsSteps(hspHseq));
 

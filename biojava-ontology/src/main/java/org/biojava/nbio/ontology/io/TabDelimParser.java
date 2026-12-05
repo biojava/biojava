@@ -119,17 +119,6 @@ public class TabDelimParser {
 
 						// build a tripple
 
-						/*
-
-						int t1 = line.indexOf("\t");
-						int t2 = line.indexOf("\t", t1 + 1);
-
-						String subject  = line.substring(0, t1);
-						String predicate = line.substring(t1 + 1, t2);
-						String object   = line.substring(t2 + 1);
-
-						*/
-
 						StringTokenizer toke = new StringTokenizer(line);
 						String subject = toke.nextToken();
 						String predicate = toke.nextToken();
@@ -139,8 +128,7 @@ public class TabDelimParser {
 						Term objT = resolveTerm(object, onto);
 						Term relT = resolveTerm(predicate, onto);
 
-						Triple trip = resolveTriple(subT, objT, relT, onto);
-						trip = trip==null?null:trip; // prevent unused field error
+						resolveTriple(subT, objT, relT, onto);
 					} catch (StringIndexOutOfBoundsException e) {
 						throw new IOException("Could not parse line: " + line);
 					}

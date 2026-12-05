@@ -462,8 +462,6 @@ public class CathInstallation implements CathDatabase{
 				int startStart = line.indexOf("=",10) + 1;
 				int startStop = line.indexOf(" ",10);
 				int stopStart = line.indexOf("=",startStop) + 1;
-//                Integer start = Integer.parseInt( line.substring(startStart,startStop) );
-//                Integer stop = Integer.parseInt( line.substring(stopStart, line.length()) );
 				segment.setStart( line.substring(startStart,startStop) );
 				segment.setStop( line.substring(stopStart) );
 			} else if ( line.startsWith("SLENGTH") ) {
@@ -500,16 +498,7 @@ public class CathInstallation implements CathDatabase{
 
 			}
 		}
-//        transposeDomainData();
 	}
-
-/*    private void transposeDomainData() {
-		ensureDomainListInstalled();
-		for (String k : domainMap.keySet() ) {
-			cathMap.get(k).getDomain().setResolution(domainMap.get(k).getResolution());
-			cathMap.get(k).getDomain().setSOLID(domainMap.get(k).getSOILD());
-		}
-	}*/
 
 	private CathDomain parseCathListFileLine(String line) {
 		String [] token = line.trim().split("\\s+");
@@ -648,7 +637,6 @@ public class CathInstallation implements CathDatabase{
 				}
 				fragmentMap.put(chainId, fragments);
 			}
-//            if ( domIdx != token.length ); // Problems.
 		}
 	}
 

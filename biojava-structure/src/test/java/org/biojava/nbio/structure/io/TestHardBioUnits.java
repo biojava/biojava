@@ -80,8 +80,6 @@ public class TestHardBioUnits {
 				5 1 D,X,Y,Z,XA,E,AA,BA,CA,DA,EA,YA
 		 */
 
-		//System.out.println(bioAssembly.toPDB());
-
 		assertEquals(1, bioAssembly.nrModels());
 
 		assertEquals(2, bioAssembly.getPolyChains().size());
@@ -127,8 +125,6 @@ public class TestHardBioUnits {
 				4 1 C,S,T,U,V,W,WA,F,FA,GA,HA,IA,JA,ZA
 				5 1 D,X,Y,Z,XA,E,AA,BA,CA,DA,EA,YA
 		 */
-
-		//System.out.println(bioAssembly.toPDB());
 
 		assertEquals(1, bioAssembly.nrModels());
 

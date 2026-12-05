@@ -41,8 +41,6 @@ import org.biojava.nbio.structure.PDBHeader;
 import org.biojava.nbio.structure.Site;
 import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.io.cif.CifStructureConverter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 
 /**
@@ -52,7 +50,6 @@ import org.slf4j.LoggerFactory;
  */
 public class FileConvert {
 
-	private static final Logger logger = LoggerFactory.getLogger(FileConvert.class);
 
 
 
@@ -283,7 +280,6 @@ public class FileConvert {
 			//+ "   " + x+y+z
 			//+ occupancy + tempfactor;
 			//str.append(line + newline);
-			//System.out.println(line);
 		}
 		if ( g.hasAltLoc()){
 			for (Group alt : g.getAltLocs() ) {
@@ -529,7 +525,6 @@ public class FileConvert {
 
 
 					// do for all atoms:
-					//Atom[] atoms  = gr.getAtoms();
 					List<Atom> atoms =  gr.getAtoms();
 					for (int atomnr=0;atomnr<atoms.size();atomnr++){
 						Atom atom = atoms.get(atomnr);
@@ -583,9 +578,6 @@ public class FileConvert {
 		// for length 1 (e.g. K but also C, O) they stay in column 14
 		else if (name.length()==1)
 			fullName = " "+name+"  ";
-
-		//if (fullName.length()!=4)
-		//	logger.warn("Atom name "+fullName+"to be written in PDB format does not have length 4. Formatting will be incorrect");
 
 		return fullName;
 	}

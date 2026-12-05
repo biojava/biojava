@@ -95,8 +95,6 @@ public class BlastXMLParserTest {
 		BlastXMLParser instance = new BlastXMLParser();
 		instance.setFile(file);
 
-		//instance.setQueryReferences(null);
-		//instance.setDatabaseReferences(null);
 		List<Result> result = instance.createObjects(1e-10);
 
 		// test with random manual selected results
@@ -149,7 +147,6 @@ public class BlastXMLParserTest {
 		Hsp expHsp1hit1res1 = expHit1res1.iterator().next();
 
 		// result not testable without all hits and hsp
-		//assertEquals(expRes1, res1);
 
 		// hit test
 		assertEquals(expHit1res1, hit1res1);

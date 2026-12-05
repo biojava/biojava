@@ -61,7 +61,6 @@ public class GFF3FromUniprotBlastHits {
 	public void process(LinkedHashMap<String, ArrayList<String>> hits, LinkedHashMap<String, GeneSequence> geneSequenceHashMap, OutputStream gff3Output) throws Exception {
 		int size = hits.size();
 		int index = 0;
-//		HashMap<String, String> scaffoldsReferencedHashMap = new HashMap<String, String>();
 		for (String accessionid : hits.keySet()) {
 			index++;
 			if (index == 12) {
@@ -101,7 +100,6 @@ public class GFF3FromUniprotBlastHits {
 						logger.info("CDS seq={}", testSequence);
 						logger.info("PRE seq={}", predictedProteinSequence);
 						logger.info("UNI seq={}", hitSequence);
-						//  throw new Exception("Protein Sequence compare error " + id);
 					}
 
 					SequencePair<ProteinSequence, AminoAcidCompound> alignment = Alignments.getPairwiseAlignment(
@@ -109,9 +107,6 @@ public class GFF3FromUniprotBlastHits {
 							PairwiseSequenceAlignerType.LOCAL, new SimpleGapPenalty(),
 							SimpleSubstitutionMatrix.getBlosum62()
 							);
-					// System.out.println();
-					//    System.out.println(alignment.getSummary());
-					//   System.out.println(new Pair().format(alignment));
 					int proteinIndex = 0;
 					int gff3Index = 0;
 					for (int i = 0; i < cdsProteinList.size(); i++) {
@@ -151,11 +146,6 @@ public class GFF3FromUniprotBlastHits {
 							int dnaBeginIndex = cdsSequence.getBioBegin() + (3 * offsetStartIndex);
 							int dnaEndIndex = cdsSequence.getBioEnd() - (3 * offsetEndIndex);
 							String scaffold = geneSequence.getParentChromosomeSequence().getAccession().getID();
-					//        if (scaffoldsReferencedHashMap.containsKey(scaffold) == false) {
-					//            String gff3line = scaffold + "\t" + geneSequence.getSource() + "\t" + "size" + "\t" + "1" + "\t" + geneSequence.getParentChromosomeSequence().getBioEnd() + "\t.\t.\t.\tName=" + scaffold + "\r\n";
-					//            gff3Output.write(gff3line.getBytes());
-					//            scaffoldsReferencedHashMap.put(scaffold, scaffold);
-					//        }
 
 							String line = scaffold + "\t" + geneSequence.getSource() + "_" + "UNIPROT\tmatch\t" + dnaBeginIndex + "\t" + dnaEndIndex + "\t.\t" + transcriptSequence.getStrand().getStringRepresentation() + "\t.\t";
 							if (gff3Index == 0) {
@@ -204,7 +194,6 @@ public class GFF3FromUniprotBlastHits {
 										for (DBReferenceInfo note : cazyList) {
 											notes = notes + " " + note.getId();
 											geneSequence.addNote(note.getId()); // add note/keyword which can be output in fasta header if needed
-											// System.out.println("CAZy=" + note);
 										}
 									}
 
@@ -273,23 +262,6 @@ public class GFF3FromUniprotBlastHits {
 
 
 	public static void main(String[] args) {
-		/*
-			try {
-				LinkedHashMap<String, ChromosomeSequence> dnaSequenceList = GeneFeatureHelper.loadFastaAddGeneFeaturesFromGeneMarkGTF(new File("/Users/Scooter/scripps/dyadic/analysis/454Scaffolds/454Scaffolds.fna"), new File("/Users/Scooter/scripps/dyadic/analysis/454Scaffolds/genemark_hmm.gtf"));
-				LinkedHashMap<String, GeneSequence> geneSequenceList = GeneFeatureHelper.getGeneSequences(dnaSequenceList.values());
-				FileOutputStream fo = new FileOutputStream("/Users/Scooter/scripps/dyadic/analysis/454Scaffolds/genemark_uniprot_match.gff3");
-
-				GFF3FromUniprotBlastHits gff3FromUniprotBlastHits = new GFF3FromUniprotBlastHits();
-				gff3FromUniprotBlastHits.process(new File("/Users/Scooter/scripps/dyadic/analysis/454Scaffolds/c1-454Scaffolds-hits-uniprot_fungi.xml"), 1E-10, geneSequenceList, fo);
-				fo.close();
-
-
-			} catch (Exception e) {
-				logger.error("Exception: ", e);
-
-
-			}
-		*/
 
 			try (FileOutputStream fo = new FileOutputStream("/Users/Scooter/scripps/dyadic/outputGlimmer/genemark_uniprot_match-16.gff3")) {
 				Map<String, ChromosomeSequence> dnaSequenceHashMap = GeneFeatureHelper.loadFastaAddGeneFeaturesFromGlimmerGFF3(new File("/Users/Scooter/scripps/dyadic/analysis/454Scaffolds/454Scaffolds-16.fna"), new File("/Users/Scooter/scripps/dyadic/GlimmerHMM/c1_glimmerhmm-16.gff"));

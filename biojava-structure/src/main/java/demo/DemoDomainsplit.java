@@ -36,7 +36,6 @@ public class DemoDomainsplit {
 
 		DemoDomainsplit split = new DemoDomainsplit();
 
-		//String pdbId = "3gly";
 		String pdbId = "4hhb";
 
 		split.basicLoad(pdbId);

@@ -106,7 +106,6 @@ public class AFPCalculator
 				} //be cautious to use this filter !!
 
 				// here FATCAT does a a jacobi transformation
-				//rmsd = kearsay(fragLen, ca1[p1], ca2[p2], r, t);
 				// we use the BioJava SVD instead...
 
 				//
@@ -261,8 +260,8 @@ public class AFPCalculator
 		int pro2Len = ca2.length;
 
 		afpChain.setAfpIndex(      new int[pro1Len][pro2Len]); //the index of (i,j) pair in AFP list, otherwise -1
-		afpChain.setAfpAftIndex(   new int[pro1Len][pro2Len]);  //the index of AFP (i,j*) nearest to (i,j), j*<j. if a AFP exits for (i,j), it equals to afpIndex
-		afpChain.setAfpBefIndex(   new int[pro1Len][pro2Len]); //the index of AFP (i,j*) nearest to (i,j), j*>j. if a AFP exits for (i,j), it equals to afpIndex
+		afpChain.setAfpAftIndex(   new int[pro1Len][pro2Len]);
+		afpChain.setAfpBefIndex(   new int[pro1Len][pro2Len]);
 
 		int[][] afpIndex       = afpChain.getAfpIndex();
 		int[][] afpAftIndex    = afpChain.getAfpAftIndex();

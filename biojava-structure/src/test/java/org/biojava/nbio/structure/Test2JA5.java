@@ -50,7 +50,6 @@ public class Test2JA5 {
 		Structure s1 = StructureIO.getStructure("2ja5");
 
 		// This is not applicable anymore, we need to parse atoms to have chains to match.
-		// assertTrue(StructureTools.getNrAtoms(s1) == 0);
 
 		// SeqRes contains 14 chains, but since we cannot align Chain N to AtomGroups => 14.
 		// 2ja5 has been remediated on March 2017, now it has 14 chains in seqres matching the 14 chains in atoms (chain N has been removed)

@@ -307,7 +307,6 @@ public class TestMmtfRoundTrip {
 			assertEquals(gOne.getChemComp().getOneLetterCode(), gTwo.getChemComp().getOneLetterCode());
 
 			assertEquals(gOne.getResidueNumber(), gTwo.getResidueNumber());
-			//assertEquals(gOne.getPDBName(), gTwo.getPDBName());
 		}
 
 		// this is to test issue #517: a null pointer happens if the group hasn't been cloned (including the chem comp associated to it)

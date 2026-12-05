@@ -276,7 +276,7 @@ public class GenbankReaderTest {
 		InputStream inputStream = getClass().getResourceAsStream(resource);
 		GenbankSequenceParser<AbstractSequence<Compound>, Compound> genbankParser = new GenbankSequenceParser<>();
 		BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-		String seqString = genbankParser.getSequence(bufferedReader, 0);
+		genbankParser.getSequence(bufferedReader, 0);
 		String compoundSet = genbankParser.getCompoundType().getClass().getSimpleName();
 
 		if (compoundSet.equals("AminoAcidCompoundSet")) {

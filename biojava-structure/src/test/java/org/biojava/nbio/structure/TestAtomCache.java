@@ -97,7 +97,7 @@ public class TestAtomCache {
 		// Colon separators removed in BioJava 4.1.0
 		String name2b = "4hhb:A";
 		try {
-			s = cache.getStructure(name2b);
+			cache.getStructure(name2b);
 			fail("Invalid structure format");
 		} catch(StructureException e) {
 		}
@@ -137,7 +137,7 @@ public class TestAtomCache {
 		try {
 			// This syntax used to work, since the first paren is treated as a separator
 			String name6 = "4hhb(A:10-20,A:30-40)";
-			s =cache.getStructure(name6);
+			cache.getStructure(name6);
 			fail("A chain separator is required after the ID since 4.2.0");
 		} catch(StructureException e) {}
 

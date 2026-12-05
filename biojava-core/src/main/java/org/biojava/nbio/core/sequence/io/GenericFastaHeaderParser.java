@@ -21,17 +21,12 @@
  */
 package org.biojava.nbio.core.sequence.io;
 
-import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 import org.biojava.nbio.core.sequence.AccessionID;
 import org.biojava.nbio.core.sequence.DataSource;
-import org.biojava.nbio.core.sequence.ProteinSequence;
-import org.biojava.nbio.core.sequence.compound.AminoAcidCompound;
 import org.biojava.nbio.core.sequence.io.template.SequenceHeaderParserInterface;
 import org.biojava.nbio.core.sequence.template.AbstractSequence;
 import org.biojava.nbio.core.sequence.template.AbstractSequence.AnnotationType;
 import org.biojava.nbio.core.sequence.template.Compound;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +58,6 @@ import java.util.List;
  */
 public class GenericFastaHeaderParser<S extends AbstractSequence<C>, C extends Compound> implements SequenceHeaderParserInterface<S,C> {
 
-	private final static Logger logger = LoggerFactory.getLogger(GenericFastaHeaderParser.class);
 
 	/**
 	 * Parse out the components where some have a | and others do not
@@ -71,22 +65,15 @@ public class GenericFastaHeaderParser<S extends AbstractSequence<C>, C extends C
 	 * @return
 	 */
 	private String[] getHeaderValues(String header) {
-		String[] data = new String[0];
+		String[] data;
 		List<String> values = new ArrayList<>();
 		StringBuffer sb = new StringBuffer();
 		//commented out 1/11/2012 to resolve an issue where headers do contain a length= at the end that are not recognized
-		//if(header.indexOf("length=") != -1){
-		//    data = new String[1];
-		//    int index = header.indexOf("length=");
-		//    data[0] = header.substring(0, index).trim();
-	//        logger.debug("accession=" + data[0]);
-		//    return data;
-		//} else
 		 if (!header.startsWith("PDB:")) {
 			for (int i = 0; i < header.length(); i++) {
 				if (header.charAt(i) == '|') {
 					values.add(sb.toString());
-					sb.setLength(0);//faster than  = new StringBuffer();
+					sb.setLength(0);
 				} else if (i == header.length() - 1) {
 					sb.append(header.charAt(i));
 					values.add(sb.toString());

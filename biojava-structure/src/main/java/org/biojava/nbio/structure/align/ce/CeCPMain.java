@@ -172,7 +172,6 @@ public class CeCPMain extends CeMain {
 
 		if(debug) {
 			System.out.format("Finding CP point took %s ms\n",System.currentTimeMillis()-startTime);
-			startTime = System.currentTimeMillis();
 		}
 
 		return afpChain;
@@ -428,7 +427,6 @@ public class CeCPMain extends CeMain {
 				}
 			}
 		}
-		//assert(left.size()+right.size() == alignLen);
 		alignLen = 0;
 
 		// Now we don't care about left/right, so just call them "blocks"
@@ -441,8 +439,6 @@ public class CeCPMain extends CeMain {
 			blocks.add(right);
 			alignLen += right.size();
 		}
-		left=null; right = null;
-
 		// Put the blocks back together into arrays for the AFPChain
 		int[][][] newAlign = new int[blocks.size()][][];
 		int[] blockLengths = new int[blocks.size()];
@@ -661,8 +657,6 @@ public class CeCPMain extends CeMain {
 
 		// Stub:
 		// Best-case: assume all residues in the termini are aligned
-		//range.n = ca2len - minCPlength;
-		//range.c = ca2len + minCPlength-1;
 
 		return range;
 	}

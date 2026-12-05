@@ -81,7 +81,6 @@ public class CRC64Checksum implements Checksum {
 	}
 
 	public void update(String s) {
-		// update(s.getBytes(), 0, s.length());
 		int size = s.length();
 		for (int i = 0; i < size; ++i)
 			update(s.charAt(i));

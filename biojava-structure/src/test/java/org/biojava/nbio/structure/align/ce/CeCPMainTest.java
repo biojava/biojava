@@ -23,8 +23,6 @@
  */
 package org.biojava.nbio.structure.align.ce;
 
-//import static org.junit.Assert.*;
-
 import org.biojava.nbio.structure.*;
 import org.biojava.nbio.structure.align.model.AFPChain;
 import org.biojava.nbio.structure.align.util.AtomCache;
@@ -59,7 +57,6 @@ public class CeCPMainTest {
 
 		CECPParameters params = new CECPParameters();
 		params.setMinCPLength(0);
-//		AFPChain newAFP = (AFPChain) filterDuplicateAFPs.invoke(null, afp, new CECalculator(null), ca1, ca2);
 		AFPChain newAFP = CeCPMain.filterDuplicateAFPs(afp, new CECalculator(null), ca1, ca2, params);
 
 		int[][][] align = newAFP.getOptAln();
@@ -421,7 +418,6 @@ public class CeCPMainTest {
 		AFPChain afpChain = algorithm.align(ca1, ca2);
 		CECalculator calculator = algorithm.getCECalculator();
 
-		//               System.out.println(calculator.get);
 		//StructureAlignmentJmol jmol =
 		//StructureAlignmentDisplay.display(afpChain, ca1, ca2);
 		if ( ! (afpChain.getBlockNum() == 1)){

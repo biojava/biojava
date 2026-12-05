@@ -43,16 +43,12 @@ public class FCAlignHelper
 	private int     E1; //end position of protein 1 in alignment
 	private int     E2; //end position of protein 2 in alignment
 	private double  alignScore;
-	private double  identity;
 	private double  similarity;
 	private int[]   sapp;
 	private int[]     sapp0;
 	private int sappPos;
 	private int     last;
 
-	private char[]    seq1;
-	private char[]    seq2;
-	private char[]    aln1;
 	private char[]    aln2;
 	private char[]    mark;
 
@@ -71,7 +67,6 @@ public class FCAlignHelper
 		for(i = 0; i < M; i ++) {
 			for(j = 0; j < N; j ++){
 				sij[i][j] = sij0[i][j];
-				//System.out.println(i+"-"+j+":" +sij[i][j]);
 			}
 		}
 
@@ -96,10 +91,8 @@ public class FCAlignHelper
 		sapp0 = sapp;
 		sappPos = 0;
 		sij = new double[M][N];
-		seq1 = new char[M+1];
-		seq2 = new char[N+1];
-		aln1 = aln2 = mark = null;
-		identity = similarity = 0;
+		aln2 = mark = null;
+		similarity = 0;
 	}
 
 	//trace-back strategy
@@ -166,7 +159,6 @@ public class FCAlignHelper
 			}
 		}
 		alignScore = maxs;
-		//printf("alignment score %f\n", alignScore);
 
 
 		//trace-back
@@ -223,8 +215,6 @@ public class FCAlignHelper
 	//-----------------------------------------------------------------------------
 	private void del(int k)
 	{
-		//if(last < 0)    last = sapp[-1] -= (k);
-		//else            last = *sapp++ = -(k);
 
 		if(last < 0)    last = sapp[sappPos-1]   -=  (k);
 		else            last = sapp[(sappPos++)]  = -(k);
@@ -235,8 +225,6 @@ public class FCAlignHelper
 	private void ins(int k)
 	{
 
-		//if(last > 0)    last = sapp[-1] += k;
-		//else            last = *sapp++ = (k);
 		if(last > 0)    last = sapp[sappPos-1]   +=  k;
 		else            last = sapp[(sappPos++)]  = (k);
 	}
@@ -279,8 +267,6 @@ public class FCAlignHelper
 			op = sapp0[s ++];
 			if (op == 0)    {
 				sco += sij[i - 1][j - 1];
-				//if (debug)
-					//System.err.println(String.format("%d-%d %f\n", i - 1, j - 1, sij[i - 1][j - 1]));
 				i ++;
 				j ++;
 			}

@@ -286,7 +286,6 @@ public class AFPChain implements Serializable, Cloneable {
 	protected void calcSimilarity() {
 		Map<String,Double> idMap = AFPAlignmentDisplay.calcIdSimilarity(alnseq1,alnseq2,alnLength);
 
-		//probability = idMap.get("probability");
 		similarity = idMap.get("similarity");
 		identity   = idMap.get("identity");
 
@@ -354,10 +353,6 @@ public class AFPChain implements Serializable, Cloneable {
 
 	@Override
 	public String toString(){
-
-		//int lA = ca1Length;
-		//int lB = ca2Length;
-		//int distance = lA + lB - 2 * getNrEQR();
 
 		StringBuffer str = new StringBuffer("");
 		str.append("EQR:");
@@ -1332,7 +1327,6 @@ public class AFPChain implements Serializable, Cloneable {
 	public void setDistanceMatrix(Matrix distanceMatrix) {
 		this.distanceMatrix = distanceMatrix;
 
-		//System.out.println("Setting distMatrix "+(distanceMatrix==null?"null":"not null"));
 	}
 
 

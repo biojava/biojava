@@ -27,7 +27,6 @@ import java.util.Collections;
 import java.util.Locale;
 
 //import org.slf4j.Logger;
-//import org.slf4j.LoggerFactory;
 
 /**
  * A crystal cell's parameters.
@@ -38,7 +37,6 @@ import java.util.Locale;
 public class CrystalCell implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	//private static final Logger logger = LoggerFactory.getLogger(CrystalCell.class);
 
 	public static final double MIN_VALID_CELL_SIZE = 10.0; // the minimum admitted for a crystal cell
 
@@ -363,10 +361,6 @@ public class CrystalCell implements Serializable {
 	}
 
 	// another axes convention (from Giacovazzo) eq. 2.31b, not sure what would be the NCODE of this
-//	private Matrix3d getMInv() {
-//		if (Minv!=null) {
-//			return Minv;
-//		}
 //		Minv = new Matrix3d( 1/getAstar(),  -(getCosGammaStar()/getSinGammaStar())/getAstar(), this.a*Math.cos(betaRad),
 //				                        0,                   1/(getBstar()*getSinGammaStar()), this.b*Math.sin(alphaRad),
 //				                        0,                                                  0,                  this.c);
@@ -374,10 +368,6 @@ public class CrystalCell implements Serializable {
 //	}
 
 	// and yet another axes convention (from Giacovazzo) eq. 2.31c, not sure what would be the NCODE of this
-//	private Matrix3d getMInv() {
-//		if (Minv!=null) {
-//			return Minv;
-//		}
 //		Minv = new Matrix3d( alphaRad*Math.sin(gammaRad)*getSinBetaStar(), this.a*Math.cos(gammaRad), this.a*Math.sin(gammaRad)*getCosBetaStar(),
 //				                                                        0,                    this.b,                                          0,
 //				                                                        0, this.c*Math.cos(alphaRad),                   this.c*Math.sin(alphaRad));
@@ -518,14 +508,9 @@ public class CrystalCell implements Serializable {
 		// plus we don't want to have false positives, so we stay conservative
 		double tolerance = vol/100.0;
 		if ((Math.abs(vol - 1.0/m.determinant() )>tolerance)) {
-			//System.err.println("Warning! SCALE matrix from PDB does not match 1/determinat == cell volume: "+
-			//		String.format("vol=%6.3f  1/det=%6.3f",vol,1.0/m.determinant()));
 			return false;
 		}
 		// this would be to check our own matrix, must always match!
-		//if (!deltaComp(vol,1.0/getMTranspose().determinant())) {
-		//	System.err.println("Our calculated SCALE matrix does not match 1/det=cell volume");
-		//}
 
 		return true;
 
@@ -552,8 +537,6 @@ public class CrystalCell implements Serializable {
 		for (int i=0;i<3;i++) {
 			for (int j=0;j<3;j++) {
 				if (!deltaComp(mtranspose.getElement(i, j),scaleMatrix.getElement(i, j))) {
-					//System.out.println("Our value   ("+i+","+j+"): "+getM().getElement(i,j));
-					//System.out.println("Their value ("+i+","+j+"): "+scaleMatrix.getElement(i,j));
 					return false;
 				}
 			}

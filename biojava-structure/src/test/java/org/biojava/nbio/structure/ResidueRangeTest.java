@@ -193,7 +193,6 @@ public class ResidueRangeTest {
 		List<ResidueRange> ranges;
 		ResidueRange range;
 
-		// String pdbId1 = "2eke";
 		rangeStr = "C_1023-1063,C_1064-1084";
 		ranges = ResidueRange.parseMultiple(rangeStr);
 		assertEquals(new ResidueRange("C", new ResidueNumber("C", 1023, null),
@@ -201,7 +200,6 @@ public class ResidueRangeTest {
 		assertEquals(new ResidueRange("C", new ResidueNumber("C", 1064, null),
 				new ResidueNumber("C", 1084, null)), ranges.get(1));
 
-		// String pdbId = "1qdm";
 		rangeStr = "A_3S-37S,A_65S-99S";
 		ranges = ResidueRange.parseMultiple(rangeStr);
 		assertEquals(new ResidueRange("A", new ResidueNumber("A", 3, 'S'),

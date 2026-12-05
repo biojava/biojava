@@ -98,20 +98,6 @@ public final class SequenceUtil {
 	private SequenceUtil() {
 	} // utility class, no instantiation
 
-	/*
-	 * public static void write_PirSeq(OutputStream os, FastaSequence seq)
-	 * throws IOException { BufferedWriter pir_out = new BufferedWriter(new
-	 * OutputStreamWriter(os)); pir_out.write(">P1;" + seq.getId() +
-	 * SysPrefs.newlinechar); pir_out.write(seq.getSequence() +
-	 * SysPrefs.newlinechar); pir_out.close(); }
-	 *
-	 * public static void write_FastaSeq(OutputStream os, FastaSequence seq)
-	 * throws IOException { BufferedWriter fasta_out = new BufferedWriter( new
-	 * OutputStreamWriter(os)); fasta_out.write(">" + seq.getId() +
-	 * SysPrefs.newlinechar); fasta_out.write(seq.getSequence() +
-	 * SysPrefs.newlinechar); fasta_out.close(); }
-	 */
-
 	/**
 	 * @return true is the sequence contains only letters a,c, t, g, u
 	 */
@@ -130,11 +116,6 @@ public final class SequenceUtil {
 	}
 	if (SequenceUtil.NON_NUCLEOTIDE.matcher(sequence).find()) {
 		return false;
-		/*
-		 * System.out.format("I found the text starting at " +
-		 * "index %d and ending at index %d.%n", nonDNAmatcher .start(),
-		 * nonDNAmatcher.end());
-		 */
 	}
 	final Matcher DNAmatcher = SequenceUtil.NUCLEOTIDE.matcher(sequence);
 	return DNAmatcher.find();

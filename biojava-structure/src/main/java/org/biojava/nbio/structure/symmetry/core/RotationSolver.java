@@ -124,7 +124,6 @@ public class RotationSolver implements QuatSymmetrySolver {
 
 				// get permutation of subunits and check validity/uniqueness
 				List<Integer> permutation = getPermutation();
-				//              System.out.println("Rotation Solver: permutation: " + i + ": " + permutation);
 
 				// check if novel
 				if ( evaluatedPermutations.containsKey(permutation)) {

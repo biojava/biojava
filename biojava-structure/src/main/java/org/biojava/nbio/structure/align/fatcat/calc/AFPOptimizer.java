@@ -124,10 +124,6 @@ public class AFPOptimizer
 			opt.runOptimization(maxi);
 			optRmsd[bk] = opt.optimizeResult(optLen,bk,optAln[bk]);
 
-			//System.out.println(optRmsd[bk]);
-			// SALNOPT *opt = new SALNOPT(e1-b1, &pro1->caCod[3 * b1], e2-b2, &pro2->caCod[3 * b2], iniLen, iniSet, maxi);
-			// optRmsd[bk] = opt->OptimizeResult(&optLen[bk], optAln[bk]);
-
 			if(debug)
 				System.out.println(String.format(" optimized len=%d, rmsd %f\n", optLen[bk], optRmsd[bk]));
 

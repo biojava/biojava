@@ -57,8 +57,6 @@ import org.biojava.nbio.structure.align.multiple.util.MultipleAlignmentTools;
 import org.biojava.nbio.structure.align.multiple.util.MultipleSuperimposer;
 import org.biojava.nbio.structure.cluster.Subunit;
 import org.biojava.nbio.structure.cluster.SubunitCluster;
-import org.biojava.nbio.structure.cluster.SubunitClustererMethod;
-import org.biojava.nbio.structure.cluster.SubunitClustererParameters;
 import org.biojava.nbio.structure.geometry.SuperPositions;
 import org.biojava.nbio.structure.jama.Matrix;
 import org.biojava.nbio.structure.symmetry.core.QuatSymmetryDetector;
@@ -384,8 +382,6 @@ public class SymmetryTools {
 
 		for (int bk = 0; bk < blockNum; bk++) {
 
-			// Matrix m= afpChain.getBlockRotationMatrix()[bk];
-			// Atom shift = afpChain.getBlockShiftVector()[bk];
 			for (int i = 0; i < optLen[bk]; i++) {
 				int pos1 = optAln[bk][0][i];
 				int pos2 = optAln[bk][1][i];
@@ -400,7 +396,6 @@ public class SymmetryTools {
 				for (int i1 = start1; i1 < end1; i1++) {
 
 					for (int j2 = start2; j2 < end2; j2++) {
-						// System.out.println(i1 + " " + j2 + " (***)");
 						breakFlag[i1][j2] = true;
 						if (j2 < breakPoint) {
 							breakFlag[i1][j2 + breakPoint] = true;

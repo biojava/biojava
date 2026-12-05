@@ -60,7 +60,6 @@ public class PdbPairXMLConverter {
 			doc.getDocumentElement().normalize();
 
 			NodeList algorithms =  doc.getElementsByTagName("pairs");
-			//System.out.println(algorithms.getLength());
 			for(int i=0; i<algorithms.getLength() ; i++) {
 
 				Node algo       = algorithms.item(i);
@@ -79,14 +78,11 @@ public class PdbPairXMLConverter {
 
 
 			NodeList listOfPairs = doc.getElementsByTagName("pair");
-			//System.out.println(listOfPairs.getLength());
 
 			// go over the blocks
 			for(int i=0; i<listOfPairs.getLength() ; i++)
 			{
 				Node pair       = listOfPairs.item(i);
-				//NodeList valList = pair.getChildNodes();
-				//int numChildren  = valList.getLength();
 
 				NamedNodeMap map = pair.getAttributes();
 

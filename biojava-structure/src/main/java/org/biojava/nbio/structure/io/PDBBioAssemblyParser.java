@@ -24,7 +24,6 @@ import org.biojava.nbio.structure.jama.Matrix;
 import org.biojava.nbio.structure.quaternary.BioAssemblyInfo;
 import org.biojava.nbio.structure.quaternary.BiologicalAssemblyTransformation;
 //import org.slf4j.Logger;
-//import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
@@ -37,8 +36,6 @@ import java.util.*;
  *
  */
 public class PDBBioAssemblyParser {
-
-	//private static final Logger logger = LoggerFactory.getLogger(PDBBioAssemblyParser.class);
 
 	private Integer currentBioMolecule = null;
 	private List<String> currentChainIDs = new ArrayList<>();
@@ -65,8 +62,6 @@ public class PDBBioAssemblyParser {
 		// not parsing anymore the size (from biojava 5.0), thus this is not needed anymore
 		// eventually if needed this could be used to
 		// infer if bioassembly is author or software determined
-		//else if ( line.matches("REMARK 350 \\w+ DETERMINED BIOLOGICAL UNIT:.*" ) ||
-		//			line.matches("REMARK 350 \\w+ DETERMINED QUATERNARY STRUCTURE:.*" )) {
 			// text can be :
 			// author determined biological unit
 			// software determined quaternary structure

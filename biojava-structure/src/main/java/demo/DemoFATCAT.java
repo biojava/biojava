@@ -74,9 +74,6 @@ public class DemoFATCAT
 			System.out.println(afpChain.toFatcat(ca1,ca2));
 
 			System.out.println(afpChain.toRotMat());
-			//System.out.println(afpChain.toCE(ca1, ca2));
-
-			//System.out.println(AFPChainXMLConverter.toXML(afpChain,ca1,ca2));
 
 		} catch (Exception e) {
 			e.printStackTrace();

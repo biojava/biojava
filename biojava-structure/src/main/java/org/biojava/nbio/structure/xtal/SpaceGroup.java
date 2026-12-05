@@ -644,7 +644,6 @@ public class SpaceGroup implements Serializable {
 	}
 
 	public void setTransfAlgebraic(List<String> transfAlgebraic) {
-		//System.out.println("setting transfAlgebraic " + transfAlgebraic);
 		if ( transformations == null || transformations.isEmpty())
 			transformations = new ArrayList<Matrix4d>(transfAlgebraic.size());
 

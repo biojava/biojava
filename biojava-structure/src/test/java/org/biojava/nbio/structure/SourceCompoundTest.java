@@ -146,20 +146,6 @@ public class SourceCompoundTest {
 		Structure s4 = getStructure("/3cfy.pdb");
 		for (EntityInfo compound : s4.getEntityInfos()){
 			if (compound.getMolId()==1) {
-				/*System.out.println(compound.getMolId());
-				System.out.println(compound.getMolName());
-				System.out.println(compound.getChainName().toString());
-				System.out.println(compound.getFragment());
-				System.out.println(compound.getEngineered());
-				System.out.println(compound.getOrganismScientific());
-				System.out.println(compound.getOrganismCommon());
-				System.out.println(compound.getStrain());
-				System.out.println(compound.getGene());
-				System.out.println(compound.getExpressionSystem());
-				System.out.println(compound.getExpressionSystemVectorType());
-				System.out.println(compound.getExpressionSystemVector());
-				System.out.println(compound.getExpressionSystemPlasmid());
-				 */
 				Assert.assertEquals(1, compound.getMolId());
 				Assert.assertEquals("PUTATIVE LUXO REPRESSOR PROTEIN", compound.getDescription());
 				Assert.assertEquals("[A]", compound.getChainIds().toString());
@@ -183,7 +169,6 @@ public class SourceCompoundTest {
 		Structure s5 = getStructure("/3cdl.pdb");
 		for (EntityInfo compound : s5.getEntityInfos()){
 			if (compound.getMolId()==1) {
-				//System.out.println(compound.getOrganismScientific());
 				Assert.assertEquals("PSEUDOMONAS SYRINGAE PV. TOMATO STR. DC3000", compound.getOrganismScientific());
 			}
 		}

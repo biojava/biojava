@@ -43,16 +43,10 @@ implements Alignable
 	float score;
 
 	public StrCompAlignment(int rows, int cols){
-		//System.out.println("new alignment " + rows + " " + cols);
 		this.rows = rows;
 		this.cols = cols;
 		aligmat = new AligMatEl[rows+1][cols+1];
 
-		/*for (int i=0;i<rows+1;i++){
-			for(int j=0;j<cols+1;j++){
-				aligmat[i][j] = new AligMatEl();
-			}
-		}*/
 		path = new IndexPair[0];
 		score = 0;
 	}
@@ -81,7 +75,6 @@ implements Alignable
 
 	@Override
 	public void setAligMat(AligMatEl[][] al){
-		//System.out.println("setting alig mat: " + al.length + " " + al[0].length);
 		rows = al.length -1;
 		cols = al[0].length -1;
 		aligmat = al;
@@ -134,7 +127,6 @@ implements Alignable
 
 	@Override
 	public void setScore(float score) {
-		//System.out.println("StrCompAlig got score " +score);
 	   this.score = score;
 	}
 

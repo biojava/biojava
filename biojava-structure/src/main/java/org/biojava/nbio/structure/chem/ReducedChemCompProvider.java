@@ -1,16 +1,11 @@
 package org.biojava.nbio.structure.chem;
 
-import org.biojava.nbio.structure.io.cif.ChemCompConsumer;
-import org.biojava.nbio.structure.io.cif.ChemCompConsumerImpl;
 import org.biojava.nbio.structure.io.cif.ChemCompConverter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.zip.GZIPInputStream;
 
 /**
  * Unlike the {@link DownloadChemCompProvider}, this  {@link ChemCompProvider} does not download any chem comp
@@ -33,7 +28,6 @@ public class ReducedChemCompProvider implements ChemCompProvider {
             logger.debug("Reading chemcomp/{}.cif.gz", recordName);
 
             if (inStream == null) {
-                //System.out.println("Could not find chem comp: " + name + " ... using generic Chem Comp");
                 // could not find the chem comp definition for this in the jar file
                 logger.debug("Getting empty chem comp for {}", name);
                 ChemComp cc = ChemComp.getEmptyChemComp();

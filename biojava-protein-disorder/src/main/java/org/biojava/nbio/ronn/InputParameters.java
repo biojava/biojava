@@ -153,7 +153,6 @@ final class InputParameters {
 	if (format == null) {
 		value += def;
 	}
-	// value += newLine ;
 	return value;
 	}
 

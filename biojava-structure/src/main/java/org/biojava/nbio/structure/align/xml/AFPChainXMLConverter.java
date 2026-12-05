@@ -66,14 +66,10 @@ public class AFPChainXMLConverter {
 
 		// that is the initial alignment...
 		// we don't serialize that at the present.
-		//int[] blockResSize = afpChain.getBlockResSize();
-		//int[][][] blockResList = afpChain.getBlockResList();
 
 
 		// get the alignment blocks
 		int blockNum = afpChain.getBlockNum();
-		//int[] optLen       = afpChain.getOptLen();
-		//int[] blockSize    = afpChain.getBlockSize();
 		for(int bk = 0; bk < blockNum; bk ++) {
 
 			xml.openTag("block");
@@ -119,8 +115,6 @@ public class AFPChainXMLConverter {
 			String pdbResnum1 = pdbAln[blockNr][0][eqrNr];
 			String pdbResnum2 = pdbAln[blockNr][1][eqrNr];
 
-			//System.out.println(eqrNr + " got resnum: " + pdbResnum1 + " " + pdbResnum2);
-
 			String[] spl1 = pdbResnum1.split(":");
 			String[] spl2 = pdbResnum2.split(":");
 
@@ -163,10 +157,6 @@ public class AFPChainXMLConverter {
 			xml.attribute("chain2", ca2[pos2].getGroup().getChain().getName());
 
 			xml.closeTag("eqr");
-			//System.out.println("aligned position: " + pos1  + ":" + pos2 +
-			//" pdbresnum " + ca1[pos1].getGroup().getResidueNumber().toString() + " " +
-			//ca1[pos1].getParent().getPDBName()+":" +
-			//ca2[pos2].getGroup().getResidueNumber().toString() + " " + ca2[pos2].getParent().getPDBName());
 
 		}
 
@@ -178,9 +168,6 @@ public class AFPChainXMLConverter {
 
 		int bk = blockNr;
 		int[] blockSize    = afpChain.getBlockSize();
-		//if ( blockSize[bk] == 0) {
-		//	return;
-		//}
 		int[] blockGap     = afpChain.getBlockGap();
 
 		double[]blockScore = afpChain.getBlockScore();

@@ -62,15 +62,9 @@ public class Test1DARSeqAlign {
 		Chain a = struc.getPolyChainByPDB("A");
 		Chain b = struc.getNonPolyChainsByPDB("A").get(0);
 
-		//System.out.println(c.getSeqResGroups());
-
 		Group g = b.getGroupByPDB(ResidueNumber.fromString("692"));
-		//System.out.println(g);
-		//System.out.println(FileConvert.toPDB(g.getAtom(0)));
 
 		Group g3 = a.getGroupByPDB(ResidueNumber.fromString("689"));
-		//System.out.println(g3);
-		//System.out.println(FileConvert.toPDB(g3.getAtom(0)));
 
 		assertTrue(! a.getSeqResGroups().contains(g));
 

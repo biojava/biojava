@@ -29,9 +29,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.logging.Level;
 
 /**
  *
@@ -75,7 +73,6 @@ public class FastaReaderTest {
 		inStream.close();
 
 		//Should have 282 sequences
-		//logger.debug("Expecting 283 got " + proteinSequences.size());
 		Assert.assertEquals(proteinSequences.size(), 283);
 
 		int seqNum = 0;
@@ -87,8 +84,6 @@ public class FastaReaderTest {
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "-----------------FK-N----LP-LED----------------Q----ITL--IQY-----------SWM----------------------CL-SSFA------LSWRSYK---HTNSQFLYFAPDLVF-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------");
 					break;
 				case 281:
-					//logger.debug("Get Accession: {}", proteinSequence.getAccession());
-					//logger.debug("Get Protein Sequence: {}", proteinSequence.getSequenceAsString());
 					Assert.assertEquals(proteinSequence.getAccession().getID(), "Q9PU76_CRONI/141-323");
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "VETVTELTEFAKSI-PGFS-N----LD-LND----------------Q----VTL--LKY-----------GVY----------------------EA-IFAM------LASVMNK---DGMPVAYGNGFITRE------------------------------------------------------------------------------------------------------------------------------------------------------------FLKSLRKPFCDIMEPKFDFA-MKF-NSL-E-LDDSDI--------------------SLFVA-AIIC-CGDRPG-------------------------------------------LVNV--GHIEKMQESIVHVLKL-H-----LQN---------NH---PD----------------------------DI------F--------LFP-KLLQKMAD-LRQLV-----------------TEH-AQLV--QIIKK---TESDAHLHPLL-------QEI---");
 					break;
@@ -114,7 +109,6 @@ public class FastaReaderTest {
 		Map<String,ProteinSequence> proteinSequences = fastaReader.process(200);
 
 		//Should have 200 sequences
-		//logger.debug("Expecting 200 got " + proteinSequences.size());
 		Assert.assertEquals(proteinSequences.size(), 200);
 
 		int seqNum = 0;
@@ -149,8 +143,6 @@ public class FastaReaderTest {
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "TKCIIKTVEFAKQL-PGFT-T----LT-IAD----------------Q----ITL--LKA-----------ACL----------------------DI-LILR------ICTRYTP---EQDTMTFSEGLTLN-------------------------------------------------------------------------------------------------------------------------------------------------------------RTQMHKAGFGPLTDLVFAFA-NQL-LPL-E-MDDAET--------------------GLLSA-ICLI-CGDRQD-------------------------------------------LEQP--DRVDMLQEPLLEALKV-Y-----VRK---------RR---PS----------------------------RP------H--------MFP-KMLMKITD-LRSIS-----------------AKG-AERV--ITLKMEIPG--SMP--PLI-------QEM---");
 					break;
 				case 81:
-					//logger.debug(proteinSequence.getAccession());
-					//logger.debug(proteinSequence.getSequenceAsString());
 					Assert.assertEquals(proteinSequence.getAccession().getID(), "Q9PU76_CRONI/141-323");
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "VETVTELTEFAKSI-PGFS-N----LD-LND----------------Q----VTL--LKY-----------GVY----------------------EA-IFAM------LASVMNK---DGMPVAYGNGFITRE------------------------------------------------------------------------------------------------------------------------------------------------------------FLKSLRKPFCDIMEPKFDFA-MKF-NSL-E-LDDSDI--------------------SLFVA-AIIC-CGDRPG-------------------------------------------LVNV--GHIEKMQESIVHVLKL-H-----LQN---------NH---PD----------------------------DI------F--------LFP-KLLQKMAD-LRQLV-----------------TEH-AQLV--QIIKK---TESDAHLHPLL-------QEI---");
 					break;
@@ -207,8 +199,6 @@ public class FastaReaderTest {
 				new GenericFastaHeaderParser<ProteinSequence, AminoAcidCompound>(),
 				new ProteinSequenceCreator(AminoAcidCompoundSet.getAminoAcidCompoundSet()));
 
-
-		int nrSeq = 0;
 
 		Map<String, ProteinSequence> b = fastaReader.process();
 

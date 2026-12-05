@@ -185,7 +185,6 @@ public class TestStructureName {
 		sn = new StructureName("XXX:2ehz");
 		assertTrue(sn.isPdbId());
 		assertTrue(sn.getSource() == PDB);
-//		assertEquals("XXX:2ehz",sn.getPdbId());
 		assertEquals(null,sn.getPdbId()); // As long as it is EXPLICITLY defined to wrong type, it should NOT be recognized.
 
 	}
@@ -234,18 +233,6 @@ public class TestStructureName {
 
 		// Files are hard to test, since they rely on existing files
 		// You can run these tests locally after updating the hard-coded paths
-		//sn = new StructureName("~/pdb/4hhb.pdb");
-		//assertTrue(sn.isFile());
-		//assertTrue(sn.getSource() == FILE);
-		//assertEquals("4HHB",sn.getPdbId());
-		//sn = new StructureName("/Users/blivens/pdb/4hhb.pdb");
-		//assertTrue(sn.isFile());
-		//assertTrue(sn.getSource() == FILE);
-		//assertEquals("4HHB",sn.getPdbId());
-		//sn = new StructureName("~/pdb/1f9m-1.pdb");
-		//assertTrue(sn.isFile());
-		//assertTrue(sn.getSource() == FILE);
-		//assertEquals("1F9M",sn.getPdbId());
 
 		// ECOD
 		sn = new StructureName("e1lyw.1");

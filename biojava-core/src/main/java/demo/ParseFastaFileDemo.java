@@ -23,7 +23,6 @@ package demo;
 
 import java.io.File;
 import java.io.InputStream;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.biojava.nbio.core.sequence.ProteinSequence;

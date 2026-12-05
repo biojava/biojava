@@ -141,7 +141,6 @@ public class ChemCompTools {
                     return performDNACheck(cc);
                 }
 
-                //System.err.println("Non standard chem comp: " + cc);
                 return false;
             }
         }
@@ -185,7 +184,6 @@ public class ChemCompTools {
 
         ChemComp parent = dictionary.getParent(cc);
         if (parent == null) {
-            //System.err.println("parent is null " + cc);
             return cc.getOneLetterCode().charAt(0);
         }
         PolymerType poly = cc.getPolymerType();

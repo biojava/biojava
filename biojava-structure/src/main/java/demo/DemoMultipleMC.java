@@ -52,7 +52,6 @@ public class DemoMultipleMC {
 
 		//Specify the structures to align
 		//ASP-proteinases (CEMC paper)
-		//List<String> names = Arrays.asList("3app", "4ape", "2apr", "5pep", "1psn", "4cms", "1bbs.A", "1smr.A", "2jxr.A", "1mpp", "2asi", "1am5");
 		//Protein Kinases (CEMC paper)
 		//List<String> names = Arrays.asList("1cdk.A", "1cja.A", "1csn", "1b6c.B", "1ir3.A", "1fgk.A", "1byg.A", "1hck", "1blx.A", "3erk", "1bmk.A", "1kob.A", "1tki.A", "1phk", "1a06");
 		//DHFR (Gerstein 1998 paper)
@@ -62,7 +61,6 @@ public class DemoMultipleMC {
 		//Beta-helix (MATT paper)
 		List<String> names = Arrays.asList("d1hm9a1", "d1kk6a_", "d1krra_", "d1lxaa_", "d1ocxa_", "d1qrea_", "d1xata_", "d3tdta_");
 		//TIM barrels (MUSTA paper)
-		//List<String> names = Arrays.asList("1tim.A", "1vzw", "1nsj", "3tha.A", "4enl", "2mnr", "7tim.A", "1tml", "1btc", "a1piia1", "6xia", "5rub.A", "2taa.B");
 		//Calcium Binding (MUSTA paper)
 		//List<String> names = Arrays.asList("4cpv", "2scp.A", "2sas", "1top", "1scm.B", "3icb");
 		//Serine Rich Proteins SERP (MUSTA paper)
@@ -116,7 +114,6 @@ public class DemoMultipleMC {
 
 		//Output the sequence alignment + transformations
 		System.out.println(MultipleAlignmentWriter.toFatCat(result));
-		//System.out.println(MultipleAlignmentWriter.toFASTA(result));
 		System.out.println(MultipleAlignmentWriter.toTransformMatrices(result));
 		System.out.println(MultipleAlignmentWriter.toXML(result.getEnsemble()));
 	}

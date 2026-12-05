@@ -306,7 +306,6 @@ public class SeqRes2AtomAligner {
 			}
 
 
-			//			if ( seqResPos < 0){
 			//
 			//				System.err.println("What is going on??? " + atomRes.getChainID() + " " + atomResGroup);
 			//			}
@@ -340,16 +339,8 @@ public class SeqRes2AtomAligner {
 
 		// all went ok. copy over the updated list to the original one.
 		// note: if something went wrong, we did not modifiy the original list.
-		//seqResGroups = newSeqResGroups;
 
 
-		//			int pos = -1;
-		//			for (Group g: seqResGroups){
-		//				pos++;
-		//				logger.debug(pos + " " + g);
-		//			}
-
-		//System.out.println("I:" + seqResGroups);
 		// all atom records could get matched correctly!
 		return newSeqResGroups;
 
@@ -409,7 +400,6 @@ public class SeqRes2AtomAligner {
 						PolymerType.PROTEIN_ONLY.contains(cc.getPolymerType())  ||
 						PolymerType.POLYNUCLEOTIDE_ONLY.contains(cc.getPolymerType())
 						) {
-					//System.out.println(cc.getOne_letter_code());
 					String c = cc.getOneLetterCode();
 					if ( "?".equals(c)) {
 						if (isNucleotideChain && PolymerType.POLYNUCLEOTIDE_ONLY.contains(cc.getPolymerType())) {
@@ -698,9 +688,6 @@ public class SeqRes2AtomAligner {
 					}
 
 					// do the actual replacing of the SEQRES group with the ATOM group
-					//					if ( s1.getChain().getChainID().equals("A")) {
-					//						System.out.println(" setting " + posSeq +" " + a1);
-					//					}
 					seqResGroups.set(seqresIndexPosition.get(posSeq),a1);
 					noMatchFound = false;
 				}
@@ -728,11 +715,6 @@ public class SeqRes2AtomAligner {
 
 
 		int aligLength = pair.getLength();
-
-		//		System.out.println("sequence length seqres:");
-		//		System.out.println(seqresIndexPosition.keySet().size());
-		//		System.out.println("alignment length: " + aligLength);
-		// System.out.println(gapSymbol.getName());
 
 		// make sure we actually find an alignment
 		boolean noMatchFound = true;
@@ -783,8 +765,6 @@ public class SeqRes2AtomAligner {
 							}
 							else {
 								//  System.exit(0);// for debug only
-								//System.out.println(lst1.seqString());
-								//System.out.println(lst2.seqString());
 								logger.warn("Could not match residues " + s1 + " " + a1);
 							}
 
@@ -792,9 +772,6 @@ public class SeqRes2AtomAligner {
 					}
 
 					// do the actual replacing of the SEQRES group with the ATOM group
-					//					if ( s1.getChain().getChainID().equals("A")) {
-					//						System.out.println(" setting " + posSeq +" " + a1);
-					//					}
 					seqResGroups.set(seqresIndexPosition.get(posSeq),a1);
 					noMatchFound = false;
 				}
