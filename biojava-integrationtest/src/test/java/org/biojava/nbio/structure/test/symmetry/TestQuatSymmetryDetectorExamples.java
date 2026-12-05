@@ -396,6 +396,28 @@ public class TestQuatSymmetryDetectorExamples {
 	}
 
 	/**
+	 * Long, twisted homotrimers whose subunit centers lie a few Angstrom apart
+	 * and so carry almost no orientation. Superposing all CA atoms under the
+	 * cyclic permutation gives a 3-fold axis at about 3 A RMSD, well under the
+	 * default 7 A threshold, but the center-based search misses it.
+	 * See https://github.com/biojava/biojava/issues/795
+	 */
+	@Test
+	public void testLongTwistedTrimers() throws IOException, StructureException {
+		for (String id : new String[] {"6cl5", "6gao", "5jxc"}) {
+			Structure pdb = StructureIO.getStructure("BIO:" + id + ":1");
+
+			SubunitClustererParameters clusterParams = new SubunitClustererParameters();
+			QuatSymmetryParameters symmParams = new QuatSymmetryParameters();
+			QuatSymmetryResults symmetry = QuatSymmetryDetector.calcGlobalSymmetry(
+					pdb, symmParams, clusterParams);
+
+			assertEquals(id, "A3", symmetry.getStoichiometry().toString());
+			assertEquals(id, "C3", symmetry.getSymmetry());
+		}
+	}
+
+	/**
 	 * A performance test that demonstrates how the SubunitClustererParameters.setUseEntityIdForSeqIdentityDetermination()
 	 * has a dramatic effect in runtime versus doing alignments.
 	 */
