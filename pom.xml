@@ -45,6 +45,10 @@
 		<junit-jupiter.version>5.10.1</junit-jupiter.version>
 		<ciftools.artifact>ciftools-java</ciftools.artifact>
 		<ciftools.version>7.0.1</ciftools.version>
+		<jacoco.version>0.8.13</jacoco.version>
+		<!-- Set by jacoco:prepare-agent to attach the coverage agent to surefire's JVM.
+		     Defined empty here so that surefire's @{argLine} still resolves when JaCoCo is skipped. -->
+		<argLine></argLine>
 	</properties>
 	<scm>
 		<connection>scm:git:git://github.com/biojava/biojava.git</connection>
@@ -349,10 +353,33 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
-					<argLine>-Xmx1500M</argLine>
+					<!-- @{argLine} keeps the JaCoCo agent set by jacoco:prepare-agent -->
+					<argLine>@{argLine} -Xmx1500M</argLine>
 					<reuseForks>false</reuseForks>
 					<forkCount>1</forkCount>
 				</configuration>
+			</plugin>
+
+			<!-- test coverage: writes target/site/jacoco/jacoco.xml per module, which the Sonar scanner picks up -->
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>${jacoco.version}</version>
+				<executions>
+					<execution>
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 
 			<plugin>

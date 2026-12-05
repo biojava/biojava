@@ -41,10 +41,11 @@ class GeneSequenceTest {
         }
 
         @Test
-        void geneSequenceIsChromos2omeSequence() {
-            geneSequence.setStrand(Strand.NEGATIVE);
-            geneSequence.getSequenceAsString();
-            geneSequence.getBioBegin();
+        void negativeStrandSequence5PrimeTo3PrimeIsReverseComplement() throws CompoundNotFoundException {
+            // positions 1-10 are ATATCGACTT, which is not its own reverse complement
+            GeneSequence negative = new GeneSequence(chromosomeSequence, new AccessionID("neg"), 1, 10, Strand.NEGATIVE);
+            assertEquals("ATATCGACTT", chromosomeSequence.getSequenceAsString().substring(0, 10));
+            assertEquals("AAGTCGATAT", negative.getSequence5PrimeTo3Prime().getSequenceAsString());
         }
     }
 

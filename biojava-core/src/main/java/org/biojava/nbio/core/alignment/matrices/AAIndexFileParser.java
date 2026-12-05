@@ -141,8 +141,11 @@ public class AAIndexFileParser {
 	}
 
 	// process a line of type >M rows = ARNDCQEGHILKMFPSTWYV, cols = ARNDCQEGHILKMFPSTWYV<
-	private void initMatrix(String line) {
+	private void initMatrix(String line) throws IOException {
 		String[] spl = line.split(" ");
+		if (spl.length < 7) {
+			throw new IOException("Malformed AAindex matrix header, expected \"M rows = ..., cols = ...\": " + line);
+		}
 
 		// trim off the final , character
 		currentRows = spl[3].substring(0, spl[3].length()-1);

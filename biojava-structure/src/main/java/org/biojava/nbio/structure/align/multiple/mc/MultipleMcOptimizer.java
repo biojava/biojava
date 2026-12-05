@@ -641,6 +641,8 @@ public class MultipleMcOptimizer implements Callable<MultipleAlignment> {
 				freePool.get(str).add(resL1);
 
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		checkGaps();
 		return true;
@@ -762,6 +764,8 @@ public class MultipleMcOptimizer implements Callable<MultipleAlignment> {
 				}
 			}
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		if (size - gaps >= Rmin)
 			return true;
@@ -838,16 +842,15 @@ public class MultipleMcOptimizer implements Callable<MultipleAlignment> {
 	 */
 	private void saveHistory(String filePath) throws IOException {
 
-		FileWriter writer = new FileWriter(filePath);
-		writer.append("Step,Length,RMSD,Score\n");
+		try (FileWriter writer = new FileWriter(filePath)) {
+			writer.append("Step,Length,RMSD,Score\n");
 
-		for (int i = 0; i < lengthHistory.size(); i++) {
-			writer.append(String.valueOf(i * 100));
-			writer.append("," + lengthHistory.get(i));
-			writer.append("," + rmsdHistory.get(i));
-			writer.append("," + scoreHistory.get(i) + "\n");
+			for (int i = 0; i < lengthHistory.size(); i++) {
+				writer.append(String.valueOf(i * 100));
+				writer.append("," + lengthHistory.get(i));
+				writer.append("," + rmsdHistory.get(i));
+				writer.append("," + scoreHistory.get(i) + "\n");
+			}
 		}
-		writer.flush();
-		writer.close();
 	}
 }

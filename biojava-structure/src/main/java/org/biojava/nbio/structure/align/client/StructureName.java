@@ -311,7 +311,8 @@ public class StructureName implements Comparable<StructureName>, Serializable, S
 			String path = url.getPath();
 			mySource = Source.URL;
 			try {
-				pdbId = new PdbId(URLIdentifier.guessPDBID( path.substring(path.lastIndexOf('/')+1) ));
+				String guessedId = URLIdentifier.guessPDBID( path.substring(path.lastIndexOf('/')+1) );
+				pdbId = guessedId == null ? null : new PdbId(guessedId);
 			} catch (IllegalArgumentException e) {
 				pdbId = null;
 			}

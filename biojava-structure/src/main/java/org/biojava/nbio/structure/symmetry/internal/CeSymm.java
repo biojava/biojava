@@ -273,28 +273,29 @@ public class CeSymm {
 			// ORDER DETECTION
 			OrderDetector orderDetector = null;
 			int order = 1;
-			switch (params.getOrderDetectorMethod()) {
+			CESymmParameters.OrderDetectorMethod orderMethod = params.getOrderDetectorMethod();
+			// SEQUENCE_FUNCTION and ANGLE do not work for OPEN alignments: use GRAPH_COMPONENT instead
+			if (type != SymmetryType.CLOSED
+					&& (orderMethod == CESymmParameters.OrderDetectorMethod.SEQUENCE_FUNCTION
+					|| orderMethod == CESymmParameters.OrderDetectorMethod.ANGLE)) {
+				orderMethod = CESymmParameters.OrderDetectorMethod.GRAPH_COMPONENT;
+			}
+			switch (orderMethod) {
 			case USER_INPUT:
 				order = params.getUserOrder();
 				break;
 			case SEQUENCE_FUNCTION:
-				// Does not work for OPEN alignments
-				if (type == SymmetryType.CLOSED) {
-					orderDetector = new SequenceFunctionOrderDetector(
-							params.getMaxSymmOrder(), 0.4f);
-					order = orderDetector.calculateOrder(
-							result.getSelfAlignment(), atoms);
-					break;
-				}
+				orderDetector = new SequenceFunctionOrderDetector(
+						params.getMaxSymmOrder(), 0.4f);
+				order = orderDetector.calculateOrder(
+						result.getSelfAlignment(), atoms);
+				break;
 			case ANGLE:
-				// Does not work for OPEN alignments
-				if (type == SymmetryType.CLOSED) {
-					orderDetector = new AngleOrderDetectorPlus(
-							params.getMaxSymmOrder());
-					order = orderDetector.calculateOrder(
-							result.getSelfAlignment(), atoms);
-					break;
-				}
+				orderDetector = new AngleOrderDetectorPlus(
+						params.getMaxSymmOrder());
+				order = orderDetector.calculateOrder(
+						result.getSelfAlignment(), atoms);
+				break;
 			case GRAPH_COMPONENT:
 				orderDetector = new GraphComponentOrderDetector();
 				order = orderDetector.calculateOrder(result.getSelfAlignment(),
@@ -305,15 +306,18 @@ public class CeSymm {
 
 			// REFINEMENT
 			SymmetryRefiner refiner = null;
-			switch (params.getRefineMethod()) {
+			CESymmParameters.RefineMethod refineMethod = params.getRefineMethod();
+			// SEQUENCE_FUNCTION does not work for OPEN alignments: use GRAPH_COMPONENT instead
+			if (type != SymmetryType.CLOSED
+					&& refineMethod == CESymmParameters.RefineMethod.SEQUENCE_FUNCTION) {
+				refineMethod = CESymmParameters.RefineMethod.GRAPH_COMPONENT;
+			}
+			switch (refineMethod) {
 			case NOT_REFINED:
 				return result;
 			case SEQUENCE_FUNCTION:
-				// Does not work for OPEN alignments
-				if (type == SymmetryType.CLOSED) {
-					refiner = new SequenceFunctionRefiner();
-					break;
-				}
+				refiner = new SequenceFunctionRefiner();
+				break;
 			case GRAPH_COMPONENT:
 				refiner = new GraphComponentRefiner();
 				break;

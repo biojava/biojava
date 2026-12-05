@@ -20,6 +20,9 @@
  */
 package org.biojava.nbio.core.sequence.io;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import org.biojava.nbio.core.sequence.DNASequence;
 import org.biojava.nbio.core.sequence.ProteinSequence;
 import org.biojava.nbio.core.sequence.compound.AminoAcidCompound;
@@ -75,12 +78,14 @@ public class GenbankCookbookTest {
 				= new GenbankProxySequenceReader<AminoAcidCompound>(System.getProperty("java.io.tmpdir"), "NP_000257", AminoAcidCompoundSet.getAminoAcidCompoundSet());
 		ProteinSequence proteinSequence = new ProteinSequence(genbankProteinReader);
 		genbankProteinReader.getHeaderParser().parseHeader(genbankProteinReader.getHeader(), proteinSequence);
+		assertNotNull(proteinSequence.getAccession());
 		//logger.info("Sequence({},{}) = {}...", proteinSequence.getAccession(), proteinSequence.getLength(), proteinSequence.getSequenceAsString().substring(0, 10));
 
 	GenbankProxySequenceReader<NucleotideCompound> genbankDNAReader
 	= new GenbankProxySequenceReader<NucleotideCompound>(System.getProperty("java.io.tmpdir"), "NM_001126", DNACompoundSet.getDNACompoundSet());
 	DNASequence dnaSequence = new DNASequence(genbankDNAReader);
 	genbankDNAReader.getHeaderParser().parseHeader(genbankDNAReader.getHeader(), dnaSequence);
+	assertNotNull(dnaSequence.getAccession());
 	//logger.info("Sequence({},{}) = {}...", dnaSequence.getAccession(), dnaSequence.getLength(), dnaSequence.getSequenceAsString().substring(0, 10));
 		/*
 		 * Method 2: With the GenbankReaderHelper
@@ -92,11 +97,13 @@ public class GenbankCookbookTest {
 		ClasspathResource protResource = new ClasspathResource("BondFeature.gb");
 
 		Map<String, DNASequence> dnaSequences = GenbankReaderHelper.readGenbankDNASequence(dnaResource.getInputStream());
+		assertFalse(dnaSequences.isEmpty());
 		for (DNASequence sequence : dnaSequences.values()) {
 			logger.debug("DNA Sequence: {}", sequence.getSequenceAsString());
 		}
 
 		Map<String, ProteinSequence> protSequences = GenbankReaderHelper.readGenbankProteinSequence(protResource.getInputStream());
+		assertFalse(protSequences.isEmpty());
 		for (ProteinSequence sequence : protSequences.values()) {
 			logger.debug("Protein Sequence: {}", sequence.getSequenceAsString());
 		}
@@ -110,7 +117,12 @@ public class GenbankCookbookTest {
 				new GenericGenbankHeaderParser<DNASequence, NucleotideCompound>(),
 				new DNASequenceCreator(DNACompoundSet.getDNACompoundSet())
 		);
-		dnaSequences = dnaReader.process();
+		Map<String, DNASequence> dnaSequencesFromReader = dnaReader.process();
+		assertEquals(dnaSequences.keySet(), dnaSequencesFromReader.keySet());
+		for (String key : dnaSequences.keySet()) {
+			assertEquals(dnaSequences.get(key).getSequenceAsString(), dnaSequencesFromReader.get(key).getSequenceAsString());
+		}
+		dnaSequences = dnaSequencesFromReader;
 
 		logger.debug("DNA Sequence: {}", dnaSequences);
 
@@ -120,7 +132,12 @@ public class GenbankCookbookTest {
 				new GenericGenbankHeaderParser<ProteinSequence, AminoAcidCompound>(),
 				new ProteinSequenceCreator(AminoAcidCompoundSet.getAminoAcidCompoundSet())
 		);
-		protSequences = protReader.process();
+		Map<String, ProteinSequence> protSequencesFromReader = protReader.process();
+		assertEquals(protSequences.keySet(), protSequencesFromReader.keySet());
+		for (String key : protSequences.keySet()) {
+			assertEquals(protSequences.get(key).getSequenceAsString(), protSequencesFromReader.get(key).getSequenceAsString());
+		}
+		protSequences = protSequencesFromReader;
 
 		logger.debug("Protein Sequence: {}", protSequences);
 

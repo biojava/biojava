@@ -60,8 +60,8 @@ class GeneFeatureHelperTest {
 	@Test
     void testZeroLocation() throws Exception {
 
-		@SuppressWarnings("unused")
 		FeatureList listGenes = GFF3Reader.read("src/test/resources/amphimedon.gff3");
+		Assertions.assertEquals(2, listGenes.size());
 	}
 
 	/**
@@ -86,6 +86,12 @@ class GeneFeatureHelperTest {
 		GFF3Writer gff3Writer = new GFF3Writer();
 		gff3Writer.write(fo, chromosomeSequenceHashMap);
 		fo.close();
+
+		ChromosomeSequence ctgA = chromosomeSequenceHashMap.get("ctgA");
+		Assertions.assertNotNull(ctgA);
+		Assertions.assertNotNull(ctgA.getGene("EDEN"), "EDEN gene should be added from the upper case exon file");
+		Assertions.assertTrue(Files.readAllLines(tmp.toPath()).stream().anyMatch(l -> l.contains("EDEN")),
+				"written GFF3 should contain the EDEN gene");
 
 	}
 
@@ -120,7 +126,8 @@ class GeneFeatureHelperTest {
 						"src/test/resources/volvox.gff3"), false);
 		ChromosomeSequence ctgASequence = chromosomeSequenceList.get("ctgA");
 		GeneSequence edenGeneSequence = ctgASequence.getGene("EDEN");
-		logger.info("Note {}", edenGeneSequence.getNotesList());
+		Assertions.assertTrue(edenGeneSequence.getNotesList().contains("protein kinase"),
+				"EDEN notes: " + edenGeneSequence.getNotesList());
 	}
 
 	/**
@@ -164,6 +171,10 @@ class GeneFeatureHelperTest {
 		File tmp = Files.createTempFile("volvox_all_genes_exon_uppercase","fna").toFile();
 		tmp.deleteOnExit();
 		FastaWriterHelper.writeGeneSequence(tmp, geneSequences, true);
+
+		Assertions.assertFalse(geneSequences.isEmpty());
+		long headers = Files.readAllLines(tmp.toPath()).stream().filter(l -> l.startsWith(">")).count();
+		Assertions.assertEquals(geneSequences.size(), headers);
 	}
 
 }

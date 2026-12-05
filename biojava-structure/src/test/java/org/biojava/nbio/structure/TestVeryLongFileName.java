@@ -34,10 +34,17 @@ public class TestVeryLongFileName {
 
 		header.setTitle("IAMAVERYLONGTITLEWITHOUTANYSPACECHARACTERSJUSTTOMAKESUREWECANTESTWHATISGOINGTOHAPPENIFWETRYTOWRITETHISTOAPDBFILE.");
 
-		header.toPDB();
+		assertPdbLinesFit(header.toPDB());
 
 		String title2 = "jCE V.1.1 : file:/Users/ap3/tmp/mareike/IAMAVERYLONGTITLEWITHOUTANYSPACECHARACTERSJUSTTOMAKESUREWECANTESTWHATISGOINGTOHAPPENIFWETRYTOWRITETHISTOAPDBFILE/pdb1_chainG.pdb vs. file:/Users/ap3/tmp/mareike/IAMAVERYLONGTITLEWITHOUTANYSPACECHARACTERSJUSTTOMAKESUREWECANTESTWHATISGOINGTOHAPPENIFWETRYTOWRITETHISTOAPDBFILE/pdb2_chainB.pdb ";
 		header.setTitle(title2);
-		header.toPDB();
+		assertPdbLinesFit(header.toPDB());
+	}
+
+	private static void assertPdbLinesFit(String pdb) {
+		Assert.assertFalse(pdb.isEmpty());
+		for (String line : pdb.split("\\R")) {
+			Assert.assertTrue("PDB line longer than 80 columns: " + line, line.length() <= 80);
+		}
 	}
 }

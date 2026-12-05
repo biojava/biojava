@@ -33,7 +33,7 @@ public class FCAlignHelper
 	private int     N; //length of protein 2
 	private double  g; //gap-create
 	private double  h; //gap-extend
-	private double  m; //g + h
+	private double  gapOpen; //g + h: cost of the first residue of a gap
 	private double[][]  sij;
 	private char[][]    trace; //trace-record
 	private char[][]    etrace; //trace-record
@@ -85,7 +85,7 @@ public class FCAlignHelper
 		N = N0;
 		g = g0; //gap-create
 		h = h0; //gap-extend
-		m = g + h; //gap-create + gap-extend
+		gapOpen = g + h; //gap-create + gap-extend
 		trace  = new char[M+1][N+1];
 		etrace = new char[M+1][N+1];
 		dtrace = new char[M+1][N+1];
@@ -127,11 +127,11 @@ public class FCAlignHelper
 			e = -g;
 			for(j = 1; j <= N; j ++)        {
 				trace_e = 'e';
-				if ((c =   c   - m) > (e =   e   - h)) {
+				if ((c =   c   - gapOpen) > (e =   e   - h)) {
 					e = c;  trace_e = 'E';
 				}//insertion
 				trace_d = 'd';
-				if ((c = CC[j] - m) > (d = DD[j] - h)) {
+				if ((c = CC[j] - gapOpen) > (d = DD[j] - h)) {
 					d = c;  trace_d = 'D';
 				}//deletion
 				//ie   CC[j]==CC[i-1][j]   DD[j]==DD[i-1][j]

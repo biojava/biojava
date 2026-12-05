@@ -92,16 +92,14 @@ public class AllChemCompProvider implements ChemCompProvider, Runnable {
 
     private static  void downloadFileFromRemote(URL remoteURL, File localFile) throws IOException {
         logger.info("Downloading {} to: {}", remoteURL, localFile);
-        FileOutputStream out = new FileOutputStream(localFile);
-
-        InputStream in = remoteURL.openStream();
-        byte[] buf = new byte[4 * 1024]; // 4K buffer
-        int bytesRead;
-        while ((bytesRead = in.read(buf)) != -1) {
-            out.write(buf, 0, bytesRead);
+        try (FileOutputStream out = new FileOutputStream(localFile);
+                InputStream in = remoteURL.openStream()) {
+            byte[] buf = new byte[4 * 1024]; // 4K buffer
+            int bytesRead;
+            while ((bytesRead = in.read(buf)) != -1) {
+                out.write(buf, 0, bytesRead);
+            }
         }
-        in.close();
-        out.close();
     }
 
     private static String getLocalFileName(){
@@ -118,7 +116,7 @@ public class AllChemCompProvider implements ChemCompProvider, Runnable {
     /**
      * Load all {@link ChemComp} definitions into memory.
      */
-    private void loadAllChemComps() throws IOException {
+    private static void loadAllChemComps() throws IOException {
         String fileName = getLocalFileName();
         logger.debug("Loading {}", fileName);
         dict = ChemCompConverter.fromPath(Paths.get(fileName));

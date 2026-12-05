@@ -201,8 +201,10 @@ public class DSSPParser {
 						break;
 					case 3:
 						ss.getDonor2().setPartner(partner);
-						ss.getDonor1().setEnergy(energy);
+						ss.getDonor2().setEnergy(energy);
 						break;
+					default:
+						throw new IllegalStateException("Unexpected H-bond column " + i);
 					}
 				}
 

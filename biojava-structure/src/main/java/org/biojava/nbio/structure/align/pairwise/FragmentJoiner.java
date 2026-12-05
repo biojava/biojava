@@ -555,11 +555,8 @@ class JointFragmentsComparator
 			return -1;
 		}
 		else{
-			if ( rms1 < rms2)
-				return 1;
-			if ( rms1 > rms2)
-				return -1;
-			return 0;
+			// lower rms sorts first
+			return Double.compare(rms2, rms1);
 		}
 	}
 

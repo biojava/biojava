@@ -96,25 +96,17 @@ public class Site implements PDBRecord, Comparable<Site> {
 
 		//counters for tracking where we are
 		int seqNum = 0;
-		int groupsWritten = 0;
 		int groupNum = 0;
 		//new StringBuilder for adding the groups to
 		StringBuilder stringBuilder = new StringBuilder();
 
-		while (groupsWritten < groups.size()) {
+		while (groupNum < groups.size()) {
 			StringBuilder groupsString = new StringBuilder();
-			for (int i = 0; i < 4 && groupsWritten < groups.size(); i++) {
+			for (int i = 0; i < 4 && groupNum < groups.size(); i++, groupNum++) {
 				Group group = groups.get(groupNum);
 				// Make sure the pdbName is formatted as 3 width string.
-				String groupString = String.format(Locale.UK, "%3s %s",
-						group.getPDBName(), group.getResidueNumber().toPDB());
-				groupsWritten++;
-				groupNum++;
-				if (i == 3 || groupsWritten == groups.size()) {
-					// groupString = groupString.trim();
-					groupString.replaceFirst("\\s+$", ""); // remove only trailing whitespace.
-				}
-				groupsString.append(groupString);
+				groupsString.append(String.format(Locale.UK, "%3s %s",
+						group.getPDBName(), group.getResidueNumber().toPDB()));
 			}
 			stringBuilder.append(String.format(Locale.UK, "SITE   %3d %3s %2d %-62s", seqNum + 1, siteID, groups.size(), groupsString.toString()));
 			//iterate the line counter, add the end of line character

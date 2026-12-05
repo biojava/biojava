@@ -21,6 +21,7 @@
 package org.biojava.nbio.structure.align.xml;
 
 
+import org.biojava.nbio.core.util.XMLHelper;
 import org.biojava.nbio.structure.*;
 import org.biojava.nbio.structure.align.ce.CeCPMain;
 import org.biojava.nbio.structure.align.model.AFP;
@@ -228,7 +229,7 @@ public class AFPChainXMLParser
 		try
 		{
 			//Convert string to XML document
-			DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+			DocumentBuilderFactory factory = XMLHelper.newSecureDocumentBuilderFactory();
 			DocumentBuilder db = factory.newDocumentBuilder();
 			InputSource inStream = new InputSource();
 			inStream.setCharacterStream(new StringReader(xml));

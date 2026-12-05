@@ -183,12 +183,12 @@ private Map<Integer[], Integer> findInteractingNeigbors() {
 	Map<Integer[], Integer>  contactMap = new HashMap<>();
 
 	Map<Integer, List<Integer[]>> distanceMap = findClosestPairs(8);
-	for (List<Integer[]> pairs: distanceMap.values())
-	for (Integer[] pair: pairs) {
-		Integer contacts = calcContactNumber(repeatUnits.get(pair[0]), repeatUnits.get(pair[1]));
-//		System.out.println("contacts: " + pair[0] + "-" + pair[1] + ": " + contacts);
-		if (contacts > 0) {
-			contactMap.put(pair, contacts);
+	for (List<Integer[]> pairs: distanceMap.values()) {
+		for (Integer[] pair: pairs) {
+			Integer contacts = calcContactNumber(repeatUnits.get(pair[0]), repeatUnits.get(pair[1]));
+			if (contacts > 0) {
+				contactMap.put(pair, contacts);
+			}
 		}
 	}
 

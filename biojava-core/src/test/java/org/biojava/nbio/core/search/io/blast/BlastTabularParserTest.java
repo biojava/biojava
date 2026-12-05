@@ -75,16 +75,6 @@ public class BlastTabularParserTest {
 		assertEquals(expResult, result);
 	}
 
-	/**
-	 * Test of setFile method, of class BlastTabularParser.
-	 */
-	@Test
-	public void testSetFile() {
-		System.out.println("setFile");
-		File f = null;
-		BlastTabularParser instance = new BlastTabularParser();
-		instance.setFile(f);
-	}
 
 
 	protected  File getFileForResource(String resource){
@@ -206,4 +196,30 @@ public class BlastTabularParserTest {
 
 
 
+
+	/**
+	 * The program name in the header must not keep the leading "# ".
+	 */
+	@Test
+	public void testProgramNameFromHeader() throws Exception {
+		BlastTabularParser instance = new BlastTabularParser();
+		instance.setFile(getFileForResource("/org/biojava/nbio/core/search/io/blast/test.two-query.blasttxt"));
+		List<Result> results = instance.createObjects(10);
+		assertFalse(results.isEmpty());
+		assertEquals("TBLASTN 2.2.29+", results.get(0).getProgram());
+	}
+
+	/**
+	 * A row with fewer than the 12 standard columns is a parse error, not an
+	 * ArrayIndexOutOfBoundsException.
+	 */
+	@Test
+	public void testShortRowIsParseException() throws Exception {
+		File f = File.createTempFile("short-row", ".blasttxt");
+		f.deleteOnExit();
+		java.nio.file.Files.write(f.toPath(), "q1\ts1\t100.00\t50\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		BlastTabularParser instance = new BlastTabularParser();
+		instance.setFile(f);
+		assertThrows(java.text.ParseException.class, () -> instance.createObjects(10));
+	}
 }

@@ -76,11 +76,18 @@ public class CommandPrompt {
 
 	private static void readInputAndGenerateOutput(String outputLocation, List<Character> propertyList, List<Character> specificList,
 			String delimiter, String inputLocation, AminoAcidCompositionTable aaTable, int decimalPlace) throws Exception{
-		PrintStream output;
-		if(outputLocation != null)
-			output = new PrintStream(new File(outputLocation));
-		else
-			output = System.out;
+		if(outputLocation != null) {
+			try (PrintStream output = new PrintStream(new File(outputLocation))) {
+				writeTable(output, propertyList, specificList, delimiter, inputLocation, aaTable, decimalPlace);
+			}
+		} else {
+			// standard output belongs to the caller: flush it but never close it
+			writeTable(System.out, propertyList, specificList, delimiter, inputLocation, aaTable, decimalPlace);
+		}
+	}
+
+	private static void writeTable(PrintStream output, List<Character> propertyList, List<Character> specificList,
+			String delimiter, String inputLocation, AminoAcidCompositionTable aaTable, int decimalPlace) throws Exception{
 		printHeader(output, propertyList, specificList, delimiter);
 		Map<String, ProteinSequence> a = readInputFile(inputLocation, aaTable);
 		//Need for the last sequence
@@ -88,7 +95,7 @@ public class CommandPrompt {
 			compute(output, entry.getValue().getOriginalHeader(), entry.getValue().getSequenceAsString().trim(), delimiter, aaTable, propertyList, specificList,
 					decimalPlace);
 		}
-		output.close();
+		output.flush();
 	}
 
 	public static void run(String[] args) throws Exception{

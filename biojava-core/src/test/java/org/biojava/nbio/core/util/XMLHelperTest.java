@@ -4,12 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +25,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.w3c.dom.DOMException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -53,6 +57,58 @@ class XMLHelperTest {
         assertNotNull(added);
         assertEquals(root, added.getParentNode());
         assertEquals(added, root.getChildNodes().item(0));
+    }
+
+    @Test
+    @DisplayName("Secure factory does not resolve external entities (XXE)")
+    void secureFactoryDoesNotResolveExternalEntities(@TempDir Path tmp) throws Exception {
+        String secret = "XXE-SECRET-CONTENT";
+        Path secretFile = tmp.resolve("secret.txt");
+        Files.write(secretFile, secret.getBytes(StandardCharsets.UTF_8));
+        String xml = "<?xml version=\"1.0\"?>"
+                + "<!DOCTYPE root [<!ENTITY xxe SYSTEM \"" + secretFile.toUri() + "\">]>"
+                + "<root>&xxe;</root>";
+
+        String text;
+        try {
+            Document doc = XMLHelper.newSecureDocumentBuilderFactory().newDocumentBuilder()
+                    .parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+            text = doc.getDocumentElement().getTextContent();
+        } catch (SAXException e) {
+            // refusing to parse is also a safe outcome
+            text = "";
+        }
+        assertFalse(text.contains(secret), "external entity was resolved");
+    }
+
+    @Test
+    @DisplayName("inputStreamToDocument does not resolve external entities (XXE)")
+    void inputStreamToDocumentDoesNotResolveExternalEntities(@TempDir Path tmp) throws Exception {
+        String secret = "XXE-SECRET-CONTENT";
+        Path secretFile = tmp.resolve("secret.txt");
+        Files.write(secretFile, secret.getBytes(StandardCharsets.UTF_8));
+        String xml = "<?xml version=\"1.0\"?>"
+                + "<!DOCTYPE root [<!ENTITY xxe SYSTEM \"" + secretFile.toUri() + "\">]>"
+                + "<root>&xxe;</root>";
+
+        String text;
+        try {
+            Document doc = XMLHelper.inputStreamToDocument(
+                    new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+            text = doc.getDocumentElement().getTextContent();
+        } catch (SAXException e) {
+            text = "";
+        }
+        assertFalse(text.contains(secret), "external entity was resolved");
+    }
+
+    @Test
+    @DisplayName("Secure factory still parses ordinary XML")
+    void secureFactoryParsesPlainXml() throws Exception {
+        Document doc = XMLHelper.newSecureDocumentBuilderFactory().newDocumentBuilder()
+                .parse(new ByteArrayInputStream(TEST_XML.getBytes(StandardCharsets.UTF_8)));
+        assertEquals("root", doc.getDocumentElement().getTagName());
+        assertTrue(doc.getElementsByTagName("a").getLength() == 2);
     }
 
     @Test
