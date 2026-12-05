@@ -47,6 +47,7 @@ public class EmblReader {
 
 		EmblRecord emblRecord = new EmblRecord();
 		StringBuilder sequence = new StringBuilder("");
+		StringBuilder featureTable = new StringBuilder();
 		LinkedList<EmblReference> emblReferences = new LinkedList<>();
 		EmblReference emblReference = new EmblReference();
 		LinkedList<String> accessionNumber = new LinkedList<>();
@@ -100,13 +101,20 @@ public class EmblReader {
 							emblRecord.setConstructedSequence(lineInfo);
 						else if ("FH".equals(lineIdentifier))
 							emblRecord.setFeatureHeader(lineInfo);
-						else if ("FT".equals(lineIdentifier))
-							emblRecord.setFeatureTable(lineInfo);
+						else if ("FT".equals(lineIdentifier)) {
+							if (featureTable.length() > 0)
+								featureTable.append('\n');
+							featureTable.append(lineInfo);
+						}
 						else if ("SQ".equals(lineIdentifier))
 							emblRecord.setSequenceHeader(lineInfo);
 						else if ("  ".equals(lineIdentifier) && !"//".equals(lineIdentifier))
 							populateSequence(line, sequence);
 						else if ("//".equals(lineIdentifier)) {
+							if (featureTable.length() > 0) {
+								emblRecord.setFeatureTable(featureTable.toString());
+								featureTable.setLength(0);
+							}
 							emblRecord.setKeyword(keyword);
 							emblRecord.setEmblReference(emblReferences);
 							emblRecord.setAccessionNumber(accessionNumber);
@@ -118,6 +126,8 @@ public class EmblReader {
 			}
 		}
 
+		if (featureTable.length() > 0)
+			emblRecord.setFeatureTable(featureTable.toString());
 		return emblRecord;
 	}
 
