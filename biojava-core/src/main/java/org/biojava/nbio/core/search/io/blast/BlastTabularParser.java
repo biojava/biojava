@@ -112,70 +112,69 @@ public class BlastTabularParser implements ResultFactory {
 		log.info(fileLinesCount + " hits approximately in all results");
 		lnr.close();
 
-		FileInputStream fileInputStream = new FileInputStream(targetFile);
-		Scanner scanner = new Scanner(fileInputStream);
+		try (Scanner scanner = new Scanner(new FileInputStream(targetFile))) {
+			String line = fetchData(scanner);
+			int lineNumber=0;
+			while (lineNumber < fileLinesCount){
+				try {
+					BlastResultBuilder resultBuilder = new BlastResultBuilder();
+					resultBuilder
+							.setQueryID(queryId)
+							.setDbFile(databaseFile)
+							.setProgram(programName)
+							.setQueryDef(queryName)
+							.setReference(blastReference);
 
-		String line = fetchData(scanner);
-		int lineNumber=0;
-		while (lineNumber < fileLinesCount){
-			try {
-				BlastResultBuilder resultBuilder = new BlastResultBuilder();
-				resultBuilder
-						.setQueryID(queryId)
-						.setDbFile(databaseFile)
-						.setProgram(programName)
-						.setQueryDef(queryName)
-						.setReference(blastReference);
+					List<Hit> hits = new ArrayList<>();
 
-				List<Hit> hits = new ArrayList<>();
+					String currentQueryId = queryId;
+					while (currentQueryId.equals(queryId) && lineNumber < fileLinesCount){
+						BlastHitBuilder hitBuilder = new BlastHitBuilder();
 
-				String currentQueryId = queryId;
-				while (currentQueryId.equals(queryId) && lineNumber < fileLinesCount){
-					BlastHitBuilder hitBuilder = new BlastHitBuilder();
+						List<Hsp> hsps = new ArrayList<>();
 
-					List<Hsp> hsps = new ArrayList<>();
-
-					String currentSubjectId=subjectId;
-					while (currentSubjectId.equals(subjectId) && lineNumber < fileLinesCount){
-						if (Double.valueOf(evalue) > maxEScore) {
-							line = fetchData(scanner);
+						String currentSubjectId=subjectId;
+						while (currentSubjectId.equals(subjectId) && lineNumber < fileLinesCount){
+							if (Double.valueOf(evalue) > maxEScore) {
+								line = fetchData(scanner);
+								lineNumber++;
+								continue;
+							}
+							BlastHspBuilder hspBuilder = new BlastHspBuilder();
+							hspBuilder
+								.setHspAlignLen(Integer.valueOf(alnLength))
+								.setHspGaps(Integer.valueOf(gapOpenCount))
+								.setHspQueryFrom(Integer.valueOf(queryStart))
+								.setHspQueryTo(Integer.valueOf(queryEnd))
+								.setHspHitFrom(Integer.valueOf(subjectStart))
+								.setHspHitTo(Integer.valueOf(subjectEnd))
+								.setHspEvalue(Double.valueOf(evalue))
+								.setHspBitScore(Double.valueOf(bitScore))
+								.setPercentageIdentity(Double.valueOf(percIdentity)/100)
+								.setMismatchCount(Integer.valueOf(mismatchCount));
+							hsps.add(hspBuilder.createBlastHsp());
+							if (scanner.hasNext()) line = fetchData(scanner);
 							lineNumber++;
-							continue;
 						}
-						BlastHspBuilder hspBuilder = new BlastHspBuilder();
-						hspBuilder
-							.setHspAlignLen(Integer.valueOf(alnLength))
-							.setHspGaps(Integer.valueOf(gapOpenCount))
-							.setHspQueryFrom(Integer.valueOf(queryStart))
-							.setHspQueryTo(Integer.valueOf(queryEnd))
-							.setHspHitFrom(Integer.valueOf(subjectStart))
-							.setHspHitTo(Integer.valueOf(subjectEnd))
-							.setHspEvalue(Double.valueOf(evalue))
-							.setHspBitScore(Double.valueOf(bitScore))
-							.setPercentageIdentity(Double.valueOf(percIdentity)/100)
-							.setMismatchCount(Integer.valueOf(mismatchCount));
-						hsps.add(hspBuilder.createBlastHsp());
-						if (scanner.hasNext()) line = fetchData(scanner);
-						lineNumber++;
+						hits.add(hitBuilder.setHsps(hsps).createBlastHit());
 					}
-					hits.add(hitBuilder.setHsps(hsps).createBlastHit());
+					results.add(resultBuilder.setHits(hits).createBlastResult());
+				} catch (NumberFormatException e) {
+					throw new ParseException("Invalid numeric value met at line "+ lineNumber+" in:\n"+line,0);
 				}
-				results.add(resultBuilder.setHits(hits).createBlastResult());
-			} catch (NumberFormatException e) {
-				throw new ParseException("Invalid numeric value met at line "+ lineNumber+" in:\n"+line,0);
 			}
 		}
 		return results;
 	}
 
-	private String fetchData(Scanner scanner){
+	private String fetchData(Scanner scanner) throws ParseException {
 		String line;
 		String[] split;
 
 		line = scanner.nextLine();
 		while (line.startsWith("#")){
 			// blast tabular with header options contains some more informations
-			if (line.matches("#\\s.?BLAST.+")) programName = line.replace("#\\s","");
+			if (line.matches("#\\s.?BLAST.+")) programName = line.replaceFirst("^#\\s+","");
 			if (line.startsWith("# Query:")) queryName = line.replace("# Query: ","");
 			if (line.startsWith("# Database:")) databaseFile = line.replace("# Database: ","");
 
@@ -188,6 +187,9 @@ public class BlastTabularParser implements ResultFactory {
 		boolean headerFound = programName != null;
 
 		split = line.split("\\t");
+		if (split.length < 12) {
+			throw new ParseException("Expected 12 tab-separated columns but found " + split.length + " in:\n" + line, 0);
+		}
 		queryId      =split[0];
 		subjectId    =split[1];
 		percIdentity =split[2];
