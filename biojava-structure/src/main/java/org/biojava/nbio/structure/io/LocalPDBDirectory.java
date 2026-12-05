@@ -501,6 +501,8 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 					return existing;
 				}
 			}
+			// existing is null, downloadStructure(String,String,boolean,File) will download it
+			break;
 		case FORCE_DOWNLOAD:
 			// discard the existing file to force redownload
 			existing = null; // downloadStructure(String,String,boolean,File) will download it
