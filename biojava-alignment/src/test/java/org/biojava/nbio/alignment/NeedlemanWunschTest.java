@@ -149,17 +149,17 @@ public class NeedlemanWunschTest {
 				"%nDeletion%n" +
 				"        R   D   G%n" +
 				"  -10  -\u221E  -\u221E  -\u221E%n" +
-				"A -11  -\u221E  -\u221E  -\u221E%n" +
-				"R -12 -12 -24 -23%n" +
+				"A -11 -22 -23 -24%n" +
+				"R -12 -12 -23 -23%n" +
 				"N -13 -13 -14 -24%n" +
 				"D -14 -14 -15 -14%n" +
 						"%nInsertion%n" +
 				"        R   D   G%n" +
 				"  -10 -11 -12 -13%n" +
-				"A  -\u221E  -\u221E -12 -13%n" +
-				"R  -\u221E  -\u221E -17 -14%n" +
-				"N  -\u221E  -\u221E -23 -16%n" +
-				"D  -\u221E  -\u221E -26 -17%n"),
+				"A  -\u221E -22 -12 -13%n" +
+				"R  -\u221E -23 -17 -14%n" +
+				"N  -\u221E -24 -23 -16%n" +
+				"D  -\u221E -25 -25 -17%n"),
 					 alignment.getScoreMatrixAsString());
 		assertEquals(String.format(
 										  "Substitution%n" +
@@ -172,17 +172,17 @@ public class NeedlemanWunschTest {
 				"%nDeletion%n" +
 				"        A   R   N   D%n" +
 				"  -10  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"A -11  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-												  "R -12  -7 -23 -25 -26%n" +
-				"N -13  -8  -2 -18 -21%n" +
-				"D -14  -9  -3   4 -12%n" +
+				"A -11 -22 -23 -24 -25%n" +
+												  "R -12  -7 -18 -19 -20%n" +
+				"N -13  -8  -2 -13 -14%n" +
+				"D -14  -9  -3   4  -7%n" +
 				"%nInsertion%n" +
 				"        A   R   N   D%n" +
 				"  -10 -11 -12 -13 -14%n" +
-				"A  -\u221E  -\u221E  -7  -8  -9%n" +
-				"R  -\u221E  -\u221E -23  -2  -3%n" +
-				"N  -\u221E  -\u221E -25 -18   4%n" +
-				"D  -\u221E  -\u221E -26 -21 -12%n"),
+				"A  -\u221E -22  -7  -8  -9%n" +
+				"R  -\u221E -23 -18  -2  -3%n" +
+				"N  -\u221E -24 -19 -13   4%n" +
+				"D  -\u221E -25 -20 -14  -7%n"),
 				self.getScoreMatrixAsString());
 	}
 
