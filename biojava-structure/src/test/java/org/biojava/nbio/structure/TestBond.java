@@ -292,17 +292,23 @@ public class TestBond {
 
 	@Test
 	public void test145D() throws IOException, StructureException {
-		StructureIO.getStructure("145D");
+		assertLoadsWithChains("145D");
 	}
 
 	@Test
 	public void test1APJ() throws IOException, StructureException {
-		StructureIO.getStructure("1APJ");
+		assertLoadsWithChains("1APJ");
 	}
 
 	@Test
 	public void test1BDX() throws IOException, StructureException {
-		StructureIO.getStructure("1BDX");
+		assertLoadsWithChains("1BDX");
+	}
+
+	private static void assertLoadsWithChains(String pdbId) throws IOException, StructureException {
+		Structure s = StructureIO.getStructure(pdbId);
+		assertNotNull(s);
+		assertFalse(s.getChains().isEmpty());
 	}
 
 	/**
