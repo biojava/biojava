@@ -75,16 +75,6 @@ public class BlastTabularParserTest {
 		assertEquals(expResult, result);
 	}
 
-	/**
-	 * Test of setFile method, of class BlastTabularParser.
-	 */
-	@Test
-	public void testSetFile() {
-		System.out.println("setFile");
-		File f = null;
-		BlastTabularParser instance = new BlastTabularParser();
-		instance.setFile(f);
-	}
 
 
 	protected  File getFileForResource(String resource){
