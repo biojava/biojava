@@ -18,8 +18,9 @@
  *      http://www.biojava.org/
  *
  */
-package org.biojava.nbio.structure;
+package org.biojava.nbio.structure.test;
 
+import org.biojava.nbio.structure.PDBStatus;
 import org.biojava.nbio.structure.PDBStatus.Status;
 import org.junit.Assert;
 import org.junit.Test;
