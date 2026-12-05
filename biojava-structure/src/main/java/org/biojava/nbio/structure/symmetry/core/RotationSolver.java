@@ -35,6 +35,7 @@ import org.biojava.nbio.structure.symmetry.geometry.DistanceBox;
 import org.biojava.nbio.structure.symmetry.geometry.SphereSampler;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -57,6 +58,15 @@ public class RotationSolver implements QuatSymmetrySolver {
 	private Matrix4d centroidInverse = new Matrix4d();
 	private Point3d[] originalCoords = null;
 	private Point3d[] transformedCoords = null;
+	// Per subunit, the centroids of SEGMENTS_PER_SUBUNIT consecutive stretches of
+	// its aligned trace, relative to the overall centroid. Used to fit the
+	// rotation for a permutation: a subunit center has no orientation, so for
+	// elongated subunits whose centers lie close together a fit on centers
+	// alone gives an unreliable axis (issue #795).
+	private Point3d[][] segmentCoords = null;
+	private int segmentPointCount = 0;
+
+	private static final int SEGMENTS_PER_SUBUNIT = 3;
 	// Cache whether a permutation is invalid (null) vs has been added to rotations
 	private Map<List<Integer>,Rotation> evaluatedPermutations = new HashMap<>();
 
@@ -222,17 +232,26 @@ public class RotationSolver implements QuatSymmetrySolver {
 	 * @return A Rotation representing the permutation, or null if the superposition did not meet thresholds.
 	 */
 	private Rotation superimposePermutation(List<Integer> permutation) {
-		// permutate subunits
-		for (int j = 0, n = subunits.getSubunitCount(); j < n; j++) {
-			transformedCoords[j].set(originalCoords[permutation.get(j)]);
-		}
-
+		int n = subunits.getSubunitCount();
 		int fold = PermutationGroup.getOrder(permutation);
 
-		// get optimal transformation and axisangle by subunit superposition
-		// TODO implement this piece of code using at origin superposition
-		Quat4d quat = UnitQuaternions.relativeOrientation(
-				originalCoords, transformedCoords);
+		// pair each subunit's segment points with those of the subunit it maps onto.
+		// Allowed permutations stay within a cluster, so both have the same segments.
+		Point3d[] fixed = new Point3d[segmentPointCount];
+		Point3d[] moved = new Point3d[segmentPointCount];
+		for (int i = 0, k = 0; i < n; i++) {
+			Point3d[] from = segmentCoords[i];
+			Point3d[] to = segmentCoords[permutation.get(i)];
+			assert from.length == to.length;
+			for (int s = 0; s < from.length; s++, k++) {
+				fixed[k] = from[s];
+				moved[k] = new Point3d(to[s]);
+			}
+		}
+
+		// get optimal transformation and axisangle by superposition of the
+		// segment points (coordinates are already centered at the origin)
+		Quat4d quat = UnitQuaternions.relativeOrientation(fixed, moved);
 		AxisAngle4d axisAngle = new AxisAngle4d();
 		Matrix4d transformation = new Matrix4d();
 
@@ -252,10 +271,17 @@ public class RotationSolver implements QuatSymmetrySolver {
 			axisAngle.z = axis.z;
 		}
 
-		CalcPoint.transform(transformation, transformedCoords);
-		double subunitRmsd = CalcPoint.rmsd(transformedCoords, originalCoords);
+		CalcPoint.transform(transformation, moved);
+		double segmentRmsd = CalcPoint.rmsd(moved, fixed);
 
-		if (subunitRmsd < parameters.getRmsdThreshold()) {
+		if (segmentRmsd < parameters.getRmsdThreshold()) {
+			// the reported center RMSD keeps its meaning: centers under this transformation
+			for (int j = 0; j < n; j++) {
+				transformedCoords[j].set(originalCoords[permutation.get(j)]);
+			}
+			CalcPoint.transform(transformation, transformedCoords);
+			double centerRmsd = CalcPoint.rmsd(transformedCoords, originalCoords);
+
 			combineWithTranslation(transformation);
 
 			// evaluate superposition of CA traces
@@ -264,7 +290,7 @@ public class RotationSolver implements QuatSymmetrySolver {
 				return null;
 			}
 
-			scores.setRmsdCenters(subunitRmsd);
+			scores.setRmsdCenters(centerRmsd);
 			Rotation symmetryOperation = createSymmetryOperation(permutation, transformation, axisAngle, fold, scores);
 			return symmetryOperation;
 		}
@@ -463,6 +489,29 @@ public class RotationSolver implements QuatSymmetrySolver {
 			transformedCoords[i] = new Point3d();
 		}
 
+		initializeSegments();
 		setupDistanceBox();
+	}
+
+	private void initializeSegments() {
+		List<Point3d[]> traces = subunits.getTraces();
+		int n = subunits.getSubunitCount();
+		segmentCoords = new Point3d[n][];
+		segmentPointCount = 0;
+
+		for (int i = 0; i < n; i++) {
+			Point3d[] trace = traces.get(i);
+			int length = trace.length;
+			int segments = Math.min(SEGMENTS_PER_SUBUNIT, length);
+			segmentCoords[i] = new Point3d[segments];
+			for (int s = 0; s < segments; s++) {
+				int start = s * length / segments;
+				int end = (s + 1) * length / segments;
+				Point3d p = CalcPoint.centroid(Arrays.copyOfRange(trace, start, end));
+				p.sub(centroid);
+				segmentCoords[i][s] = p;
+			}
+			segmentPointCount += segments;
+		}
 	}
 }
