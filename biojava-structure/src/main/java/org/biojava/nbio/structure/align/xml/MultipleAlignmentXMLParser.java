@@ -20,6 +20,7 @@
  */
 package org.biojava.nbio.structure.align.xml;
 
+import org.biojava.nbio.core.util.XMLHelper;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.ArrayList;
@@ -80,7 +81,7 @@ public class MultipleAlignmentXMLParser {
 				new ArrayList<>();
 
 		//Convert string to XML document
-		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+		DocumentBuilderFactory factory = XMLHelper.newSecureDocumentBuilderFactory();
 		DocumentBuilder db = factory.newDocumentBuilder();
 		InputSource inStream = new InputSource();
 		inStream.setCharacterStream(new StringReader(xml));

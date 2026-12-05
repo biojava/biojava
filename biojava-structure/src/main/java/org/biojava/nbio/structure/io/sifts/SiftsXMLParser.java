@@ -24,6 +24,7 @@
  */
 package org.biojava.nbio.structure.io.sifts;
 
+import org.biojava.nbio.core.util.XMLHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
@@ -62,10 +63,9 @@ public class SiftsXMLParser {
 	public void parseXmlFile(InputStream is){
 		entities = new ArrayList<>();
 
-		//get the factory
-		DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-
 		try {
+			//get the factory
+			DocumentBuilderFactory dbf = XMLHelper.newSecureDocumentBuilderFactory();
 
 			//Using factory get an instance of document builder
 			DocumentBuilder db = dbf.newDocumentBuilder();

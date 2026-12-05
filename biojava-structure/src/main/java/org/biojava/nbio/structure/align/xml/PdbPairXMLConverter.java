@@ -20,6 +20,7 @@
  */
 package org.biojava.nbio.structure.align.xml;
 
+import org.biojava.nbio.core.util.XMLHelper;
 import org.biojava.nbio.structure.align.client.PdbPair;
 import org.biojava.nbio.structure.align.fatcat.FatCatRigid;
 import org.biojava.nbio.core.util.PrettyXMLWriter;
@@ -49,7 +50,7 @@ public class PdbPairXMLConverter {
 		try
 		{
 			//Convert string to XML document
-			DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+			DocumentBuilderFactory factory = XMLHelper.newSecureDocumentBuilderFactory();
 			DocumentBuilder db = factory.newDocumentBuilder();
 			InputSource inStream = new InputSource();
 			inStream.setCharacterStream(new StringReader(xml));
