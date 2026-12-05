@@ -352,6 +352,23 @@ public class GenbankReaderTest {
 		
 	}
 
+	/**
+	 * The taxonomy ID must come from the source's "taxon" db_xref, even when
+	 * another db_xref (here ATCC:700721) is listed first.
+	 * https://github.com/biojava/biojava/issues/617
+	 */
+	@Test
+	public void testTaxonomyFromTaxonDbXref() throws Exception {
+		InputStream is = getClass().getResourceAsStream("/org/biojava/nbio/core/sequence/loader/152970917.gb");
+		GenbankReader<ProteinSequence, AminoAcidCompound> reader = new GenbankReader<>(
+				is, new GenericGenbankHeaderParser<>(),
+				new ProteinSequenceCreator(AminoAcidCompoundSet.getAminoAcidCompoundSet()));
+		ProteinSequence seq = reader.process().values().iterator().next();
+		reader.close();
+
+		assertEquals("taxon:272620", seq.getTaxonomy().getID());
+	}
+
 	@Test
 	public void readSequenceWithZeroSpanFeature() throws IOException, CompoundNotFoundException {
 		logger.info("make or read genbank file error when feature spans zero point of circular sequence (issue #855)");

@@ -154,6 +154,8 @@ public class GenbankProxySequenceReaderTest {
 		// test taxonomy id
 		logger.info("taxonomy id: {}", seq.getTaxonomy().getID());
 		Assert.assertNotNull(seq.getTaxonomy().getID());
+		// must come from the "taxon" db_xref even if another one is listed first (#617)
+		Assert.assertTrue(seq.getTaxonomy().getID(), seq.getTaxonomy().getID().startsWith("taxon:"));
 		Assert.assertNotNull(Integer.decode(seq.getTaxonomy().getID().split(":")[1]));
 
 		// test taxonomy name
