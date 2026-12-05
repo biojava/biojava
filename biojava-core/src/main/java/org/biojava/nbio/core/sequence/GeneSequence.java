@@ -24,8 +24,6 @@ package org.biojava.nbio.core.sequence;
 
 import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 import org.biojava.nbio.core.sequence.compound.DNACompoundSet;
-import org.biojava.nbio.core.sequence.compound.NucleotideCompound;
-import org.biojava.nbio.core.sequence.template.CompoundSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -314,18 +312,8 @@ public class GeneSequence extends DNASequence {
 	 * @return dna sequence or null if sequence could not be generated.
 	 */
 	public DNASequence getSequence5PrimeTo3Prime() {
+		// for the negative strand this is already the reverse complement
 		String sequence = getSequenceAsString(this.getBioBegin(), this.getBioEnd(), this.getStrand());
-		if (getStrand() == Strand.NEGATIVE) {
-			//need to take complement of sequence because it is negative and we are returning the gene sequence from the opposite strand
-			StringBuilder b = new StringBuilder(getLength());
-			CompoundSet<NucleotideCompound> compoundSet = this.getCompoundSet();
-			for (int i = 0; i < sequence.length(); i++) {
-				String nucleotide = String.valueOf(sequence.charAt(i));
-				NucleotideCompound nucleotideCompound = compoundSet.getCompoundForString(nucleotide);
-				b.append(nucleotideCompound.getComplement().getShortName());
-			}
-			sequence = b.toString();
-		}
 		DNASequence dnaSequence = null;
 		try {
 			dnaSequence = new DNASequence(sequence.toUpperCase());
