@@ -223,6 +223,40 @@ public class NeedlemanWunschTest {
 	}
 
 	/**
+	 * A gap in one sequence can be followed directly by a gap in the other.
+	 * With an identity matrix, aligning KK against FF costs far more than
+	 * two gaps of 2, so the optimum is AAAKK--DDDFDD / AAA--FFDDDFDD:
+	 * 9 matches and two gaps of 2, each charged an opening (-9) and two
+	 * extensions (-1), so 9 - 2*11 = -13.
+	 * https://github.com/biojava/biojava/issues/213
+	 */
+	@Test
+	public void testAdjacentGapsInBothSequences() throws CompoundNotFoundException {
+		SubstitutionMatrix<AminoAcidCompound> identity = SubstitutionMatrixHelper.getIdentity();
+		GapPenalty penalty = new SimpleGapPenalty(9, 1);
+
+		NeedlemanWunsch<ProteinSequence, AminoAcidCompound> nw = new NeedlemanWunsch<>(
+				new ProteinSequence("AAAKKDDDFDD"), new ProteinSequence("AAAFFDDDFDD"), penalty, identity);
+		assertEquals(-13, nw.getScore(), PRECISION);
+		assertNoMismatches(nw);
+
+		// without the shared F the old recurrence was forced into a forbidden mismatch (score -10012)
+		nw = new NeedlemanWunsch<>(
+				new ProteinSequence("AAAKKDDDDD"), new ProteinSequence("AAAFFDDDDD"), penalty, identity);
+		assertEquals(8 - 2 * 11, nw.getScore(), PRECISION);
+		assertNoMismatches(nw);
+	}
+
+	private static void assertNoMismatches(NeedlemanWunsch<ProteinSequence, AminoAcidCompound> nw) {
+		String a = nw.getPair().getAlignedSequence(1).toString();
+		String b = nw.getPair().getAlignedSequence(2).toString();
+		for (int i = 0; i < a.length(); i++) {
+			char x = a.charAt(i), y = b.charAt(i);
+			assertTrue("mismatch at column " + (i + 1) + " in\n" + a + "\n" + b, x == '-' || y == '-' || x == y);
+		}
+	}
+
+	/**
 	 * @author Daniel Cameron
 	 */
 	@Test
