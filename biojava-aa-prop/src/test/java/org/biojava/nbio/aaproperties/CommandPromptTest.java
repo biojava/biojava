@@ -20,101 +20,119 @@
  */
 package org.biojava.nbio.aaproperties;
 
-import org.biojava.nbio.aaproperties.CommandPrompt;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import org.junit.Test;
 
-import java.io.File;
-
 public class CommandPromptTest {
+
+	static final List<String> ALL_PROPERTIES = Arrays.asList("SequenceName",
+			"MolecularWeight", "Absorbance_True", "Absorbance_False",
+			"ExtinctionCoefficient_True", "ExtinctionCoefficient_False",
+			"InstabilityIndex", "ApliphaticIndex", "AverageHydropathyValue",
+			"IsoelectricPoint", "NetCharge_pH_7",
+			"A", "R", "N", "D", "C", "E", "Q", "G", "H", "I",
+			"L", "K", "M", "F", "P", "S", "T", "W", "Y", "V");
+
+	private static final List<String> TEST_FASTA_NAMES = Arrays.asList("SAOV_0114", "SAOV_0094", "SAA6008_00126");
+
+	/**
+	 * Runs {@link CommandPrompt} writing to standard output and returns the lines it printed.
+	 * Also checks that standard output is still usable afterwards.
+	 */
+	static List<String> runToStandardOutput(String... args) throws Exception {
+		PrintStream original = System.out;
+		ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+		PrintStream captured = new PrintStream(bytes, true, "UTF-8");
+		System.setOut(captured);
+		try {
+			CommandPrompt.run(args);
+		} finally {
+			System.setOut(original);
+		}
+		captured.print("");
+		assertFalse("CommandPrompt must not close standard output", captured.checkError());
+		return Arrays.asList(new String(bytes.toByteArray(), StandardCharsets.UTF_8).split("\\R"));
+	}
+
+	/**
+	 * Checks a delimited table: the expected header, one row per expected sequence name,
+	 * and every row with as many fields as the header.
+	 */
+	static void assertTable(List<String> lines, String delimiter, List<String> expectedHeader, List<String> expectedNames) {
+		assertEquals("number of lines (header + one per sequence)", expectedNames.size() + 1, lines.size());
+		assertEquals(expectedHeader, Arrays.asList(lines.get(0).split(delimiter, -1)));
+		List<String> names = new ArrayList<>();
+		for (String row : lines.subList(1, lines.size())) {
+			String[] fields = row.split(delimiter, -1);
+			assertEquals("fields in row " + row, expectedHeader.size(), fields.length);
+			for (int i = 1; i < fields.length; i++) {
+				Double.parseDouble(fields[i]); // every value is numeric
+			}
+			names.add(fields[0]);
+		}
+		assertEquals(expectedNames, names);
+	}
+
+	static File tempOutput(String suffix) throws Exception {
+		File output = Files.createTempFile("aaprop", suffix).toFile();
+		output.deleteOnExit();
+		return output;
+	}
+
 	@Test
 	public void testAdvancedXMLExample() throws Exception{
-		File output = new File(System.getProperty("java.io.tmpdir"),"modifiedTest.csv");
-		output.deleteOnExit();
-		//-i test.fasta -a
-		String[] args = new String[11];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/modifiedTest.fasta";
-		args[2] = "-x";
-		args[3] = "./src/main/resources/AdvancedAminoAcidComposition.xml";
-		args[4] = "-0";
-		args[5] = "0";
-		args[6] = "-0";
-		args[7] = "1";
-		args[8] = "-a";
-		args[9] = "-o";
-		args[10] = output.toString();
-		CommandPrompt.run(args);
+		File output = tempOutput(".csv");
+		CommandPrompt.run(new String[] {"-i", "./src/test/resources/modifiedTest.fasta",
+				"-x", "./src/main/resources/AdvancedAminoAcidComposition.xml",
+				"-0", "0", "-0", "1", "-a", "-o", output.toString()});
+		List<String> header = new ArrayList<>(Arrays.asList("SequenceName", "0", "1"));
+		header.addAll(ALL_PROPERTIES.subList(1, ALL_PROPERTIES.size()));
+		assertTable(Files.readAllLines(output.toPath()), ",", header, TEST_FASTA_NAMES);
 	}
 
 	@Test
 	public void testExample1() throws Exception{
-		File output = new File(System.getProperty("java.io.tmpdir"),"test.tsv");
-		output.deleteOnExit();
-		//-i test.fasta -a
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/test.fasta";
-		args[2] = "-a";
-		args[3] = "-o";
-		args[4] = output.toString();
-		args[5] = "-f";
-		args[6] = "tsv";
-		CommandPrompt.run(args);
+		File output = tempOutput(".tsv");
+		CommandPrompt.run(new String[] {"-i", "./src/test/resources/test.fasta", "-a", "-o", output.toString(), "-f", "tsv"});
+		assertTable(Files.readAllLines(output.toPath()), "\t", ALL_PROPERTIES, TEST_FASTA_NAMES);
 	}
 
 	@Test
 	public void testExample1WithCSV() throws Exception{
-		File output = new File(System.getProperty("java.io.tmpdir"),"test.csv");
-		output.deleteOnExit();
-		//-i test.fasta -a
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/test.fasta";
-		args[2] = "-a";
-		args[3] = "-o";
-		args[4] = output.toString();
-		args[5] = "-f";
-		args[6] = "csv";
-		CommandPrompt.run(args);
+		File output = tempOutput(".csv");
+		CommandPrompt.run(new String[] {"-i", "./src/test/resources/test.fasta", "-a", "-o", output.toString(), "-f", "csv"});
+		assertTable(Files.readAllLines(output.toPath()), ",", ALL_PROPERTIES, TEST_FASTA_NAMES);
 	}
 
 	@Test
 	public void testExample2() throws Exception{
-		//-i test.fasta -1 -3 -7
-		String[] args = new String[5];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/test.fasta";
-		args[2] = "-1";
-		args[3] = "-3";
-		args[4] = "-7";
-		CommandPrompt.run(args);
+		List<String> lines = runToStandardOutput("-i", "./src/test/resources/test.fasta", "-1", "-3", "-7");
+		assertTable(lines, ",", Arrays.asList("SequenceName", "MolecularWeight",
+				"ExtinctionCoefficient_True", "ExtinctionCoefficient_False", "IsoelectricPoint"), TEST_FASTA_NAMES);
 	}
 
 	@Test
 	public void testExample3() throws Exception{
-		//-i test.fasta -0 A -0 N -1
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/test.fasta";
-		args[2] = "-0";
-		args[3] = "A";
-		args[4] = "-0";
-		args[5] = "N";
-		args[6] = "-1";
-		CommandPrompt.run(args);
+		List<String> lines = runToStandardOutput("-i", "./src/test/resources/test.fasta", "-0", "A", "-0", "N", "-1");
+		assertTable(lines, ",", Arrays.asList("SequenceName", "A", "N", "MolecularWeight"), TEST_FASTA_NAMES);
 	}
 
 	@Test
 	public void testWithCases() throws Exception{
-		//-i test.fasta -0 A -0 N -1
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/testWithCases.fasta";
-		args[2] = "-0";
-		args[3] = "A";
-		args[4] = "-0";
-		args[5] = "N";
-		args[6] = "-1";
-		CommandPrompt.run(args);
+		List<String> lower = runToStandardOutput("-i", "./src/test/resources/testWithCases.fasta", "-0", "A", "-0", "N", "-1");
+		assertTable(lower, ",", Arrays.asList("SequenceName", "A", "N", "MolecularWeight"), TEST_FASTA_NAMES);
+		// mixed case input gives the same results as the upper case one
+		assertEquals(runToStandardOutput("-i", "./src/test/resources/test.fasta", "-0", "A", "-0", "N", "-1"), lower);
 	}
 }

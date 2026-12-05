@@ -20,6 +20,8 @@
  */
 package org.biojava.nbio.genome.io.fastq;
 
+import java.util.List;
+import java.util.ArrayList;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -350,42 +352,44 @@ abstract class AbstractFastqReaderTest {
 	{
 		FastqReader reader = createFastqReader();
 		final String input = "";
+		final List<String> events = new ArrayList<String>();
 		reader.parse(new StringReader(input), new ParseListener() {
 						 @Override
 						 public void description(final String description) throws IOException {
-							 // empty
+							 events.add("description");
 						 }
 
 						 @Override
 						 public void sequence(final String sequence) throws IOException {
-							 // empty
+							 events.add("sequence");
 						 }
 
 						 @Override
 						 public void appendSequence(final String sequence) throws IOException {
-							 // empty
+							 events.add("appendSequence");
 						 }
 
 						 @Override
 						 public void repeatDescription(final String repeatDescription) throws IOException {
-							 // empty
+							 events.add("repeatDescription");
 						 }
 
 						 @Override
 						 public void quality(final String quality) throws IOException {
-							 // empty
+							 events.add("quality");
 						 }
 
 						 @Override
 						 public void appendQuality(final String quality) throws IOException {
-							 // empty
+							 events.add("appendQuality");
 						 }
 
 						 @Override
 						 public void complete() throws IOException {
-							 // empty
+							 events.add("complete");
 						 }
 					 });
+		Assertions.assertTrue(events.isEmpty(), "empty input should produce no parse events, got " + events);
 	}
 
 	@Test

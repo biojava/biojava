@@ -21,6 +21,8 @@
 package org.biojava.nbio.genome.io.fastq;
 
 
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -60,5 +62,9 @@ final class SangerFastqWriterTest
 			.build();
 
 		writer.append(appendable, invalid);
+
+		String converted = invalid.convertTo(FastqVariant.FASTQ_SANGER).getQuality();
+		assertNotEquals("quality_", converted);
+		assertEquals("@description\nsequence\n+\n" + converted + "\n", appendable.toString());
 	}
 }

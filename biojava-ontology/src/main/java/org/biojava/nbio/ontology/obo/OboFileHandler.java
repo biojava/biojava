@@ -43,7 +43,7 @@ public class OboFileHandler implements OboFileEventListener {
 
 	private static final Logger logger = LoggerFactory.getLogger(OboFileEventListener.class);
 
-	Ontology ontology;
+	private final Ontology targetOntology;
 	List<Term> termStack ;
 
 	public static final String TERM        = "Term";
@@ -76,7 +76,7 @@ public class OboFileHandler implements OboFileEventListener {
 	private Term currentTerm;
 
 	public OboFileHandler(Ontology ontology){
-		this.ontology = ontology ;
+		this.targetOntology = ontology ;
 
 		//Term isa = onto.importTerm(OntoTools.IS_A, null);
 		//Term partof = onto.importTerm(OntoTools.PART_OF, null);;
@@ -114,14 +114,14 @@ public class OboFileHandler implements OboFileEventListener {
 		if (isTerm) {
 
 			if ( key.equals(ID_KEY)) {
-				if ( ontology.containsTerm(key)){
-					currentTerm = ontology.getTerm(key);
+				if ( targetOntology.containsTerm(key)){
+					currentTerm = targetOntology.getTerm(key);
 				} else {
 					try {
-						if (  ontology.containsTerm(value)) {
-							currentTerm = ontology.getTerm(value);
+						if (  targetOntology.containsTerm(value)) {
+							currentTerm = targetOntology.getTerm(value);
 						} else {
-							currentTerm = ontology.createTerm(value);
+							currentTerm = targetOntology.createTerm(value);
 						}
 					} catch (AlreadyExistsException ex) {
 						logger.error("Exception: ", ex);
@@ -161,10 +161,10 @@ public class OboFileHandler implements OboFileEventListener {
 					key.equals(INTERSECTION_OF) ||
 					key.equals(SUBSET)) {
 				try {
-					Term object = (ontology.containsTerm(value) ?
-							ontology.getTerm(value): ontology.createTerm(value));
-					Term predicate = (ontology.containsTerm(key) ? ontology.getTerm(key) : ontology.createTerm(key));
-					ontology.createTriple(currentTerm, object, predicate, currentTerm + " " + predicate + " " + object, key+"-relationship");
+					Term object = (targetOntology.containsTerm(value) ?
+							targetOntology.getTerm(value): targetOntology.createTerm(value));
+					Term predicate = (targetOntology.containsTerm(key) ? targetOntology.getTerm(key) : targetOntology.createTerm(key));
+					targetOntology.createTriple(currentTerm, object, predicate, currentTerm + " " + predicate + " " + object, key+"-relationship");
 				} catch (AlreadyExistsException ex) {
 				}
 

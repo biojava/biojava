@@ -646,16 +646,6 @@ class NestedValue {
 
 	}
 
-	@Override
-	public Object clone() {
-		try {
-			return super.clone();
-		} catch (CloneNotSupportedException ex) {
-			// this will never happen
-			return null;
-		}
-	}
-
 	public String getSuggestedComment() {
 		return suggestedComment;
 	}

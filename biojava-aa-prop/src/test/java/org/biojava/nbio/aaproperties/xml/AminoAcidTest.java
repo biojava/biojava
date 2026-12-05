@@ -20,6 +20,9 @@
  */
 package org.biojava.nbio.aaproperties.xml;
 
+import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
+import static org.junit.Assert.assertTrue;
 import org.biojava.nbio.aaproperties.PeptideProperties;
 import org.junit.Test;
 
@@ -43,6 +46,8 @@ public class AminoAcidTest {
 		File outputFile = new File(System.getProperty("java.io.tmpdir"),"AminoAcidComposition.xsd");
 		outputFile.deleteOnExit();
 		context.generateSchema(new SchemaGenerator(outputFile.toString()));
+		String schema = new String(Files.readAllBytes(outputFile.toPath()), StandardCharsets.UTF_8);
+		assertTrue(schema, schema.contains("name=\"aminoAcidCompositionTable\""));
 	}
 
 	@Test
@@ -86,6 +91,14 @@ public class AminoAcidTest {
 
 		aTable = (AminoAcidCompositionTable)u2.unmarshal(new FileInputStream("./src/main/resources/AminoAcidCompositionWithID.xml" ) );
 		aTable.computeMolecularWeight(iTable);
+
+		// Alanine is given by id only, without elements, so it gets no mass
+		assertEquals(0.0, aTable.getMolecularWeight('A'), delta);
+		// Aspartic acid is given by its elements: C4 H5 N O3
+		double asp = 4 * iTable.getElement("Carbon").getMass() + 5 * iTable.getElement("Hydrogen").getMass()
+				+ iTable.getElement("Nitrogen").getMass() + 3 * iTable.getElement("Oxygen").getMass();
+		assertEquals(asp, aTable.getMolecularWeight('D'), delta);
+		assertEquals(115.09, asp, 0.01);
 	}
 
 
@@ -323,11 +336,20 @@ public class AminoAcidTest {
 		StringWriter sw = new StringWriter();
 		// marshall the object to XML
 		marshaller.marshal(aTable, sw);
-		// print it out for this example
-		File outputFile = new File(System.getProperty("java.io.tmpdir"),"AminoAcidComposition.xml");
-		outputFile.deleteOnExit();
-		BufferedWriter output = new BufferedWriter(new FileWriter(outputFile));
-		output.write(sw.toString());
-		output.close();
+
+		// the generated table must read back and give the same masses as the shipped AminoAcidComposition.xml
+		AminoAcidCompositionTable generated = (AminoAcidCompositionTable) context.createUnmarshaller()
+				.unmarshal(new StringReader(sw.toString()));
+		AminoAcidCompositionTable shipped = (AminoAcidCompositionTable) context.createUnmarshaller()
+				.unmarshal(new File("./src/main/resources/AminoAcidComposition.xml"));
+		ElementTable eTable = (ElementTable) JAXBContext.newInstance(ElementTable.class).createUnmarshaller()
+				.unmarshal(new File("./src/main/resources/ElementMass.xml"));
+		eTable.populateMaps();
+		generated.computeMolecularWeight(eTable);
+		shipped.computeMolecularWeight(eTable);
+		assertEquals(20, generated.getAminoacid().size());
+		for (char aa : "ARNDCEQGHILKMFPSTWYV".toCharArray()) {
+			assertEquals("mass of " + aa, shipped.getMolecularWeight(aa), generated.getMolecularWeight(aa), delta);
+		}
 	}
 }

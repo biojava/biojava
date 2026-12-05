@@ -20,101 +20,62 @@
  */
 package org.biojava.nbio.aaproperties;
 
-import org.biojava.nbio.aaproperties.CommandPrompt;
-import org.junit.Test;
+import static org.biojava.nbio.aaproperties.CommandPromptTest.ALL_PROPERTIES;
+import static org.biojava.nbio.aaproperties.CommandPromptTest.assertTable;
+import static org.biojava.nbio.aaproperties.CommandPromptTest.runToStandardOutput;
+import static org.biojava.nbio.aaproperties.CommandPromptTest.tempOutput;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+import org.junit.Test;
 
 public class GenbankCommandPromptTest {
+
+	private static final String INPUT = "./src/test/resources/BondFeature.gb";
+	// for GenBank input the sequence name is the whole LOCUS line
+	private static final List<String> NAMES = Collections.singletonList(
+			"NP_000257                133 aa            linear   PRI 27-MAR-2008");
+
 	@Test
 	public void testAdvancedXMLExample() throws Exception{
-		File output = new File(System.getProperty("java.io.tmpdir"),"modifiedTestGB.csv");
-		output.deleteOnExit();
-		//-i BondFeature.gb -a
-		String[] args = new String[11];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/BondFeature.gb";;
-		args[2] = "-x";
-		args[3] = "./src/main/resources/AdvancedAminoAcidComposition.xml";
-		args[4] = "-0";
-		args[5] = "0";
-		args[6] = "-0";
-		args[7] = "1";
-		args[8] = "-a";
-		args[9] = "-o";
-		args[10] = output.toString();
-		CommandPrompt.run(args);
+		File output = tempOutput(".csv");
+		CommandPrompt.run(new String[] {"-i", INPUT,
+				"-x", "./src/main/resources/AdvancedAminoAcidComposition.xml",
+				"-0", "0", "-0", "1", "-a", "-o", output.toString()});
+		List<String> header = new ArrayList<>(Arrays.asList("SequenceName", "0", "1"));
+		header.addAll(ALL_PROPERTIES.subList(1, ALL_PROPERTIES.size()));
+		assertTable(Files.readAllLines(output.toPath()), ",", header, NAMES);
 	}
 
 	@Test
 	public void testExample1() throws Exception{
-		File output = new File(System.getProperty("java.io.tmpdir"),"testgb.tsv");
-		output.deleteOnExit();
-		//-i BondFeature.gb -a
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/BondFeature.gb";;
-		args[2] = "-a";
-		args[3] = "-o";
-		args[4] = output.toString();
-		args[5] = "-f";
-		args[6] = "tsv";
-		CommandPrompt.run(args);
+		File output = tempOutput(".tsv");
+		CommandPrompt.run(new String[] {"-i", INPUT, "-a", "-o", output.toString(), "-f", "tsv"});
+		assertTable(Files.readAllLines(output.toPath()), "\t", ALL_PROPERTIES, NAMES);
 	}
 
 	@Test
 	public void testExample1WithCSV() throws Exception{
-		File output = new File(System.getProperty("java.io.tmpdir"),"testgb.csv");
-		output.deleteOnExit();
-		//-i BondFeature.gb -a
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/BondFeature.gb";;
-		args[2] = "-a";
-		args[3] = "-o";
-		args[4] = output.toString();
-		args[5] = "-f";
-		args[6] = "csv";
-		CommandPrompt.run(args);
+		File output = tempOutput(".csv");
+		CommandPrompt.run(new String[] {"-i", INPUT, "-a", "-o", output.toString(), "-f", "csv"});
+		assertTable(Files.readAllLines(output.toPath()), ",", ALL_PROPERTIES, NAMES);
 	}
 
 	@Test
 	public void testExample2() throws Exception{
-		//-i BondFeature.gb -1 -3 -7
-		String[] args = new String[5];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/BondFeature.gb";
-		args[2] = "-1";
-		args[3] = "-3";
-		args[4] = "-7";
-		CommandPrompt.run(args);
+		List<String> lines = runToStandardOutput("-i", INPUT, "-1", "-3", "-7");
+		assertTable(lines, ",", Arrays.asList("SequenceName", "MolecularWeight",
+				"ExtinctionCoefficient_True", "ExtinctionCoefficient_False", "IsoelectricPoint"), NAMES);
 	}
 
 	@Test
 	public void testExample3() throws Exception{
-		//-i BondFeature.gb -0 A -0 N -1
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/BondFeature.gb";
-		args[2] = "-0";
-		args[3] = "A";
-		args[4] = "-0";
-		args[5] = "N";
-		args[6] = "-1";
-		CommandPrompt.run(args);
-	}
-
-	@Test
-	public void testWithCases() throws Exception{
-		//-i BondFeature.gb -0 A -0 N -1
-		String[] args = new String[7];
-		args[0] = "-i";
-		args[1] = "./src/test/resources/BondFeature.gb";
-		args[2] = "-0";
-		args[3] = "A";
-		args[4] = "-0";
-		args[5] = "N";
-		args[6] = "-1";
-		CommandPrompt.run(args);
+		List<String> lines = runToStandardOutput("-i", INPUT, "-0", "A", "-0", "N", "-1");
+		assertTable(lines, ",", Arrays.asList("SequenceName", "A", "N", "MolecularWeight"), NAMES);
 	}
 }
