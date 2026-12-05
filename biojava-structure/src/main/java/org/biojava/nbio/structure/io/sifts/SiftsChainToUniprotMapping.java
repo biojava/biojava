@@ -120,26 +120,26 @@ public class SiftsChainToUniprotMapping {
 	 */
 	protected static SiftsChainToUniprotMapping build() throws IOException {
 		SiftsChainToUniprotMapping sifts = new SiftsChainToUniprotMapping();
-		BufferedReader br = new BufferedReader(new FileReader(DEFAULT_FILE));
-		String line = "";
-		while ((line = br.readLine()) != null) {
-			if (line.isEmpty() || line.startsWith("#") || line.startsWith("PDB")) continue;
-			String[] parts = line.split("\t");
-			String pdbId = parts[0];
-			String chainId = parts[1];
-			String uniProtId = parts[2];
-			String seqresStart = parts[3];
-			String seqresEnd = parts[4];
-			String pdbStart = parts[5];
-			String pdbEnd = parts[6];
-			String uniprotStart = parts[7];
-			String uniprotEnd = parts[8];
-			SiftsChainEntry entry = new SiftsChainEntry(pdbId, chainId, uniProtId, seqresStart, seqresEnd,
-					pdbStart, pdbEnd, uniprotStart, uniprotEnd);
-			sifts.byChainId.put(pdbId + "." + chainId, entry);
-			sifts.byUniProtId.put(uniProtId, entry);
+		try (BufferedReader br = new BufferedReader(new FileReader(DEFAULT_FILE))) {
+			String line = "";
+			while ((line = br.readLine()) != null) {
+				if (line.isEmpty() || line.startsWith("#") || line.startsWith("PDB")) continue;
+				String[] parts = line.split("\t");
+				String pdbId = parts[0];
+				String chainId = parts[1];
+				String uniProtId = parts[2];
+				String seqresStart = parts[3];
+				String seqresEnd = parts[4];
+				String pdbStart = parts[5];
+				String pdbEnd = parts[6];
+				String uniprotStart = parts[7];
+				String uniprotEnd = parts[8];
+				SiftsChainEntry entry = new SiftsChainEntry(pdbId, chainId, uniProtId, seqresStart, seqresEnd,
+						pdbStart, pdbEnd, uniprotStart, uniprotEnd);
+				sifts.byChainId.put(pdbId + "." + chainId, entry);
+				sifts.byUniProtId.put(uniProtId, entry);
+			}
 		}
-		br.close();
 		return sifts;
 	}
 
@@ -147,12 +147,10 @@ public class SiftsChainToUniprotMapping {
 
 		logger.info("Downloading {} to {}",DEFAULT_URL.toString(),DEFAULT_FILE);
 
-		InputStream in = null;
-		OutputStream out = null;
-
-		in = new GZIPInputStream(DEFAULT_URL.openStream());
-		out = new FileOutputStream(DEFAULT_FILE);
-		IOUtils.copy(in, out);
+		try (InputStream in = new GZIPInputStream(DEFAULT_URL.openStream());
+				OutputStream out = new FileOutputStream(DEFAULT_FILE)) {
+			IOUtils.copy(in, out);
+		}
 
 	}
 

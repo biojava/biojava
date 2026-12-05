@@ -169,20 +169,19 @@ public String toString(){
 	throws IOException{
 		// save alignment result:
 
-		FileOutputStream outStream = new FileOutputStream(output);
-		ObjectOutputStream objStream = new ObjectOutputStream(outStream);
-		objStream.writeObject(this);
-		objStream.close();
+		try (FileOutputStream outStream = new FileOutputStream(output);
+				ObjectOutputStream objStream = new ObjectOutputStream(outStream)) {
+			objStream.writeObject(this);
+		}
 
 	}
 
 	public static AlignmentResult deserialize(File output)
 	throws IOException, ClassNotFoundException{
-		FileInputStream fin = new FileInputStream(output);
-		ObjectInputStream objIn = new ObjectInputStream(fin);
-		AlignmentResult result = (AlignmentResult) objIn.readObject();
-		objIn.close();
-		return result;
+		try (FileInputStream fin = new FileInputStream(output);
+				ObjectInputStream objIn = new ObjectInputStream(fin)) {
+			return (AlignmentResult) objIn.readObject();
+		}
 	}
 
 

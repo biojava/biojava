@@ -119,15 +119,22 @@ public class Ccp4Header {
 		}
 	}
 
+	@SuppressWarnings("java:S2095") // returns the open stream: the caller closes it
 	private static InputStream openPossiblyGzipped(File file) throws IOException {
+		// the caller closes the returned stream; close it here only if wrapping it fails
 		InputStream in = new BufferedInputStream(Files.newInputStream(file.toPath()));
-		in.mark(2);
-		int b1 = in.read();
-		int b2 = in.read();
-		in.reset();
-		if (b1 == 0x1F && b2 == 0x8B) {
-			return new GZIPInputStream(in);
+		try {
+			in.mark(2);
+			int b1 = in.read();
+			int b2 = in.read();
+			in.reset();
+			if (b1 == 0x1F && b2 == 0x8B) {
+				return new GZIPInputStream(in);
+			}
+			return in;
+		} catch (IOException e) {
+			in.close();
+			throw e;
 		}
-		return in;
 	}
 }

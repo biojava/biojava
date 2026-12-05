@@ -89,7 +89,9 @@ public class CliTools {
 	 * @throws ConfigurationException
 	 */
 
-	@SuppressWarnings({ "rawtypes", "unchecked" })
+	// java:S2095: streams and readers opened for Reader/InputStream/Writer/OutputStream properties
+	// are handed to the bean, which owns them from then on, so they must not be closed here.
+	@SuppressWarnings({ "rawtypes", "unchecked", "java:S2095" })
 	public static String[] configureBean(Object bean, String[] args)
 	throws ConfigurationException
 	{
