@@ -29,7 +29,9 @@ import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 import org.biojava.nbio.core.sequence.AccessionID;
 import org.biojava.nbio.core.sequence.DataSource;
 import org.biojava.nbio.core.sequence.TaxonomyID;
+import org.biojava.nbio.core.sequence.features.AbstractFeature;
 import org.biojava.nbio.core.sequence.features.DBReferenceInfo;
+import org.biojava.nbio.core.sequence.features.Qualifier;
 import org.biojava.nbio.core.sequence.io.template.SequenceCreatorInterface;
 import org.biojava.nbio.core.sequence.io.template.SequenceHeaderParserInterface;
 import org.biojava.nbio.core.sequence.template.AbstractSequence;
@@ -46,6 +48,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -181,10 +184,9 @@ public class GenbankReader<S extends AbstractSequence<C>, C extends Compound> {
 			.forEach(sequence::addFeature);
 
 			// add taxonomy ID to new sequence
-			List<DBReferenceInfo> dbQualifier = genbankParser.getDatabaseReferences().get("db_xref");
-			if (dbQualifier != null){
-				DBReferenceInfo q = dbQualifier.get(0);
-				sequence.setTaxonomy(new TaxonomyID(q.getDatabase()+":"+q.getId(), DataSource.GENBANK));
+			TaxonomyID taxonomy = getTaxonomy(genbankParser.getFeatures().getOrDefault("source", Collections.emptyList()));
+			if (taxonomy != null) {
+				sequence.setTaxonomy(taxonomy);
 			}
 
 			sequences.put(sequence.getAccession().getID(), sequence);
@@ -355,6 +357,23 @@ public class GenbankReader<S extends AbstractSequence<C>, C extends Compound> {
 		public void close() throws IOException {
 			in.close();
 		}
+	}
+
+	/**
+	 * Gets the taxonomy ID from the "taxon" db_xref of the source features. A
+	 * source can have other db_xrefs, such as a culture collection, listed
+	 * before it (#617).
+	 */
+	private static TaxonomyID getTaxonomy(List<? extends AbstractFeature<?, ?>> sources) {
+		for (AbstractFeature<?, ?> source : sources) {
+			for (Qualifier q : source.getQualifiers().getOrDefault("db_xref", Collections.emptyList())) {
+				if (q instanceof DBReferenceInfo && "taxon".equalsIgnoreCase(((DBReferenceInfo) q).getDatabase())) {
+					DBReferenceInfo xref = (DBReferenceInfo) q;
+					return new TaxonomyID(xref.getDatabase() + ":" + xref.getId(), DataSource.GENBANK);
+				}
+			}
+		}
+		return null;
 	}
 
 	public void close() {
