@@ -215,6 +215,19 @@ public class PeptidePropertiesImplTest {
 		assertEquals(0.0, PeptideProperties.getExtinctionCoefficient(fullInvalidSequence, false), delta);
 	}
 
+	/**
+	 * Only cystines (disulfide-bonded pairs) absorb, so an odd cysteine
+	 * contributes nothing. Expected values from ExPASy ProtParam.
+	 * See https://github.com/biojava/biojava/issues/766
+	 */
+	@Test
+	public void testExtinctionCoefficientCountsCystines(){
+		assertEquals(250.0, PeptideProperties.getExtinctionCoefficient("CCCCC", false), delta);
+		assertEquals(375.0, PeptideProperties.getExtinctionCoefficient("CCCCCC", false), delta);
+		assertEquals(375.0, PeptideProperties.getExtinctionCoefficient("CCCCCCC", false), delta);
+		assertEquals(0.0, PeptideProperties.getExtinctionCoefficient("CCCCCCC", true), delta);
+	}
+
 	@Test (expected = NullPointerException.class)
 	public void testExtinctionCoefficientNull(){
 		assertEquals(11000.0, PeptideProperties.getExtinctionCoefficient(null, true), delta);
