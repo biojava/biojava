@@ -116,7 +116,7 @@ public class AllChemCompProvider implements ChemCompProvider, Runnable {
     /**
      * Load all {@link ChemComp} definitions into memory.
      */
-    private void loadAllChemComps() throws IOException {
+    private static void loadAllChemComps() throws IOException {
         String fileName = getLocalFileName();
         logger.debug("Loading {}", fileName);
         dict = ChemCompConverter.fromPath(Paths.get(fileName));
