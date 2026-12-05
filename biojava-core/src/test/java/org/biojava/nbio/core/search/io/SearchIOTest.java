@@ -110,4 +110,21 @@ public class SearchIOTest {
 			fail("test failed:\n"+e.getMessage());
 		}
 	}
+
+	/**
+	 * Each SearchIO must get its own parser: parsers keep per-file state, such as
+	 * the program name read from a BLAST tabular header.
+	 */
+	@Test
+	public void testReadersDoNotShareParserState() throws Exception {
+		String base = "/org/biojava/nbio/core/search/io/blast/";
+		File withHeader = new File(this.getClass().getResource(base + "test.two-query.blasttxt").toURI());
+		File withoutHeader = new File(this.getClass().getResource(base + "small-blastreport.blasttxt").toURI());
+
+		SearchIO first = new SearchIO(withHeader);
+		assertEquals("TBLASTN 2.2.29+", first.iterator().next().getProgram());
+
+		SearchIO second = new SearchIO(withoutHeader);
+		assertNull(second.iterator().next().getProgram());
+	}
 }

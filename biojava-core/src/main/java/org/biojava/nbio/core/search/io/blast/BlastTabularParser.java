@@ -174,7 +174,8 @@ public class BlastTabularParser implements ResultFactory {
 		line = scanner.nextLine();
 		while (line.startsWith("#")){
 			// blast tabular with header options contains some more informations
-			if (line.matches("#\\s.?BLAST.+")) programName = line.replaceFirst("^#\\s+","");
+			// program and version, e.g. "# TBLASTN 2.2.29+", but not "# BLAST processed 2 queries"
+			if (line.matches("#\\s+\\S*BLAST\\S*\\s+\\d.*")) programName = line.replaceFirst("^#\\s+","");
 			if (line.startsWith("# Query:")) queryName = line.replace("# Query: ","");
 			if (line.startsWith("# Database:")) databaseFile = line.replace("# Database: ","");
 
