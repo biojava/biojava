@@ -69,10 +69,12 @@ public class MultipleAlignmentWriter {
 		List<String> alnSequences = MultipleAlignmentTools
 				.getSequenceAlignment(alignment);
 
+		List<String> names = MultipleAlignmentTools.getStructureNames(alignment);
+
 		String fasta = "";
 		for (int st = 0; st < alignment.size(); st++) {
 			// Add the structure identifier as the head of the FASTA
-			fasta += ">" + alignment.getEnsemble().getStructureIdentifiers().get(st).getIdentifier()
+			fasta += ">" + names.get(st)
 					+ "\n" + alnSequences.get(st) + "\n";
 		}
 		return fasta;
@@ -146,10 +148,10 @@ public class MultipleAlignmentWriter {
 		StringWriter residueGroup = new StringWriter();
 
 		// Write structure names & PDB codes
+		List<String> names = MultipleAlignmentTools.getStructureNames(multAln);
 		for (int str = 0; str < multAln.size(); str++) {
 			residueGroup.append("#Struct" + (str + 1) + ":\t");
-			residueGroup.append(multAln.getEnsemble().getStructureIdentifiers()
-					.get(str).getIdentifier());
+			residueGroup.append(names.get(str));
 			residueGroup.append("\n");
 		}
 		// Whrite header for columns
@@ -325,14 +327,17 @@ public class MultipleAlignmentWriter {
 		StringBuilder str = new StringBuilder();
 
 		// Gather info about the template structure
-		StructureIdentifier tName = alignment.getEnsemble().getStructureIdentifiers()
-				.get(templateIndex);
-		SubstructureIdentifier canon = tName.toCanonical();
-		PdbId tPdbId = canon.getPdbId();
+		StructureIdentifier tName = MultipleAlignmentTools
+				.getStructureIdentifiers(alignment).get(templateIndex);
+		PdbId tPdbId = null;
 		String tChain = null;
-		for(ResidueRange range : canon.getResidueRanges()) {
-			tChain = range.getChainName();
-			break;
+		if (tName != null) {
+			SubstructureIdentifier canon = tName.toCanonical();
+			tPdbId = canon.getPdbId();
+			for(ResidueRange range : canon.getResidueRanges()) {
+				tChain = range.getChainName();
+				break;
+			}
 		}
 
 		if (tChain == null) {
