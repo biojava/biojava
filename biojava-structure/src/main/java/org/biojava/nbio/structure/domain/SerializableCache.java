@@ -125,14 +125,11 @@ public class SerializableCache <K,V>{
 			return serializedCache;
 		}
 
-		try{
+		logger.debug("Reloading from cache {}", f.getAbsolutePath());
 
-			logger.debug("Reloading from cache {}", f.getAbsolutePath());
-
-			FileInputStream fis = new FileInputStream(f);
-			ObjectInputStream ois = new ObjectInputStream(fis);
+		try (FileInputStream fis = new FileInputStream(f);
+				ObjectInputStream ois = new ObjectInputStream(fis)) {
 			serializedCache = (HashMap<K,V>) ois.readObject();
-			ois.close();
 		} catch (IOException e){
 			// TODO shouldn't this be thrown forward?
 			logger.error("Exception caught while reading serialized file",e);
@@ -163,12 +160,9 @@ public class SerializableCache <K,V>{
 
 			File f = getCacheFile();
 
-			try {
-
-				FileOutputStream fos = new FileOutputStream(f);
-				ObjectOutputStream oos = new ObjectOutputStream(fos);
+			try (FileOutputStream fos = new FileOutputStream(f);
+					ObjectOutputStream oos = new ObjectOutputStream(fos)) {
 				oos.writeObject(serializedCache);
-				oos.close();
 			} catch (IOException e){
 				logger.error("Exception caught", e);
 			}

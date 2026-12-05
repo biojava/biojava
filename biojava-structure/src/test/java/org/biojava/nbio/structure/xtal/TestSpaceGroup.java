@@ -201,6 +201,8 @@ public class TestSpaceGroup {
 					case 6:
 						Assert.assertEquals(Math.PI/3.0, axisAngle.angle, DELTA);
 						break;
+					default:
+						Assert.fail("Unexpected fold type " + foldType);
 					}
 
 				} else { // i.e. determinant -1
@@ -229,7 +231,8 @@ public class TestSpaceGroup {
 						// no glide planes
 						Assert.assertTrue(ct.getTranslScrewComponent().epsilonEquals(new Vector3d(0,0,0), DELTA));
 						break;
-
+					default:
+						Assert.fail("Unexpected fold type " + foldType);
 					}
 
 				}

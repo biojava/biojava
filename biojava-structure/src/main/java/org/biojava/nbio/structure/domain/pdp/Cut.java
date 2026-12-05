@@ -194,8 +194,9 @@ public class Cut {
 		k=0;
 
 		/* check double cuts */
-		if ( verbose )
-		System.out.println("  --- checking double cuts up to: " + nclose);
+		if ( verbose ) {
+			System.out.println("  --- checking double cuts up to: " + nclose);
+		}
 		nc=0;
 		for(l=0;l<nclose;l++) {
 

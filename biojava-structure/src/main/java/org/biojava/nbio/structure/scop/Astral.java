@@ -206,11 +206,7 @@ public class Astral {
 		names = new TreeSet<>();
 		failedLines = new LinkedHashMap<>();
 
-		BufferedReader br = null;
-
-		try {
-
-			br = new BufferedReader(reader);
+		try (BufferedReader br = new BufferedReader(reader)) {
 
 			logger.info("Reading ASTRAL file...");
 
@@ -232,18 +228,8 @@ public class Astral {
 				}
 			}
 
-			br.close();
-
 		} catch (IOException e) {
 			throw new RuntimeException("Couldn't read the input stream ", e);
-		} finally {
-			if (br != null) {
-				try {
-					br.close();
-				} catch (IOException e) {
-					logger.warn("Could not close stream", e);
-				}
-			}
 		}
 
 	}

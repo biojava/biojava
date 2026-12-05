@@ -75,7 +75,7 @@ public class DownloadChemCompProvider implements ChemCompProvider {
         protectedIDs.add("NUL");
     }
 
-    private static ChemCompProvider fallback = null; // Fallback provider if the download fails
+    private static final ChemCompProvider fallback = new ReducedChemCompProvider(); // Fallback provider if the download fails
 
     /**
      * by default we will download only some of the files. User has to request that all files should be downloaded...
@@ -275,10 +275,6 @@ public class DownloadChemCompProvider implements ChemCompProvider {
 
         // see https://github.com/biojava/biojava/issues/315
         // probably a network error happened. Try to use the ReducedChemCOmpProvider
-        if (fallback == null) {
-            fallback = new ReducedChemCompProvider();
-        }
-
         logger.warn("Falling back to ReducedChemCompProvider for {}. This could indicate a network error.", recordName);
         return fallback.getChemComp(recordName);
     }

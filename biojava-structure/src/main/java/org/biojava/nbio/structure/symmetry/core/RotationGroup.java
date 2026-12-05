@@ -365,7 +365,7 @@ public class RotationGroup implements Iterable<Rotation> {
 					return delta;
 				}
 
-				delta = (int)(Math.signum(o1.getAxisAngle().angle - o2.getAxisAngle().angle));
+				delta = Double.compare(o1.getAxisAngle().angle, o2.getAxisAngle().angle);
 				return delta;
 			}
 		});

@@ -488,8 +488,11 @@ public class ScopInstallation implements LocalScopDatabase {
 		int counter = 0;
 		String line;
 		while ((line = buffer.readLine ()) != null) {
-			if (line.startsWith("#")) continue;
+			if (line.startsWith("#") || line.trim().isEmpty()) continue;
 			String[] parts = line.split("!");
+			if (parts.length == 0) {
+				throw new IOException("Malformed SCOP comments line, no sunid: " + line);
+			}
 			int sunId = Integer.parseInt(parts[0].trim());
 			if (parts.length == 1) {
 				commentsMap.put(sunId, new ArrayList<String>(1));

@@ -97,13 +97,9 @@ public class SynchronizedOutFile {
 	private void writeArr() throws IOException{
 
 
-		OutputStream out = null;
-		FileOutputStream fileOutputStream=null;
-		try {
-			//This is less code-redundant
-			fileOutputStream = new FileOutputStream(file, true);
-			OutputStream outputstream = useGzipCompression? new GZIPOutputStream(fileOutputStream) : fileOutputStream;
-			out = new BufferedOutputStream(outputstream);
+		try (FileOutputStream fileOutputStream = new FileOutputStream(file, true);
+				OutputStream outputstream = useGzipCompression ? new GZIPOutputStream(fileOutputStream) : fileOutputStream;
+				OutputStream out = new BufferedOutputStream(outputstream)) {
 
 			for ( int i = 0 ; i <= counter ; i++){
 				if ( tmp[i] == null )
@@ -114,11 +110,6 @@ public class SynchronizedOutFile {
 
 		} catch (Exception x) {
 			System.err.println(x);
-		} finally {
-			if (out != null) {
-				out.flush();
-				out.close();
-			}
 		}
 	}
 

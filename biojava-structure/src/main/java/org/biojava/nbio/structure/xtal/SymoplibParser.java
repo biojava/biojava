@@ -223,7 +223,7 @@ public class SymoplibParser {
 					if (m.matches()) {
 						brav = m.group(1);
 						altShortSymbol = m.group(2); // null if there is no match
-						if (altShortSymbol!=null) altShortSymbol = altShortSymbol.trim().replaceAll("'", "");
+						if (altShortSymbol!=null) altShortSymbol = altShortSymbol.trim().replace("'", "");
 						shortSymbol = m.group(3);
 					}
 					currentSG = new SpaceGroup(id, multiplicity, primitiveMultiplicity, shortSymbol, altShortSymbol, BravaisLattice.getByName(brav));
