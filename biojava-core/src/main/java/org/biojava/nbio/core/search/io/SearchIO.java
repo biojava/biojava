@@ -40,7 +40,24 @@ import java.util.Map;
  */
 
 public class SearchIO implements Iterable<Result>{
-	static private Map<String, ResultFactory> extensionFactoryAssociation;
+	/**
+	 * Which ResultFactory class handles each file extension, loaded once, thread-safely,
+	 * on first use. Classes rather than instances: factories keep per-file state, so each
+	 * SearchIO needs its own.
+	 */
+	private static final class FactoryClasses {
+		static final Map<String, Class<? extends ResultFactory>> BY_EXTENSION = load();
+
+		private static Map<String, Class<? extends ResultFactory>> load() {
+			Map<String, Class<? extends ResultFactory>> map = new HashMap<>();
+			for (ResultFactory loadedImpl : ServiceLoader.load(ResultFactory.class)) {
+				for (String ext : loadedImpl.getFileExtensions()) {
+					map.put(ext, loadedImpl.getClass());
+				}
+			}
+			return map;
+		}
+	}
 
 	final private ResultFactory factory;
 	final private File file;
@@ -139,23 +156,20 @@ public class SearchIO implements Iterable<Result>{
 	 * @return the guessed factory
 	 */
 	private ResultFactory guessFactory(File f){
-		if (extensionFactoryAssociation == null){
-			extensionFactoryAssociation = new HashMap<>();
-			ServiceLoader<ResultFactory> impl = ServiceLoader.load(ResultFactory.class);
-			for (ResultFactory loadedImpl : impl) {
-				List<String> fileExtensions = loadedImpl.getFileExtensions();
-				for (String ext: fileExtensions) extensionFactoryAssociation.put(ext, loadedImpl);
-			}
-		}
-
 		String filename = f.getAbsolutePath();
 		int extensionPos = filename.lastIndexOf(".");
 		String extension = filename.substring(extensionPos + 1);
-		if (extensionFactoryAssociation.get(extension) == null)
+		Class<? extends ResultFactory> factoryClass = FactoryClasses.BY_EXTENSION.get(extension);
+		if (factoryClass == null)
 			throw new UnsupportedOperationException(NOT_SUPPORTED_FILE_EXCEPTION
 					+ "\nExtension:"+ extension);
 
-		return extensionFactoryAssociation.get(extension);
+		try {
+			// ServiceLoader already requires a public no-argument constructor
+			return factoryClass.getDeclaredConstructor().newInstance();
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException("Cannot create " + factoryClass.getName(), e);
+		}
 	}
 
 	public double getEvalueThreshold() {

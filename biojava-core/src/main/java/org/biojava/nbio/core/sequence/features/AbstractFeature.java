@@ -200,22 +200,14 @@ public abstract class AbstractFeature<S extends AbstractSequence<C>, C extends C
 
 		@Override
 		public int compare(FeatureInterface<?, ?> e1, FeatureInterface<?, ?> e2) {
-			double v1 = e1.getLocations().getStart().getPosition();
-			double v2 = e2.getLocations().getStart().getPosition();
-			if (v1 < v2) {
-				return -1;
-			} else if (v1 > v2) {
-				return 1;
-			} else {
-				double end1 = e1.getLocations().getEnd().getPosition();
-				double end2 = e2.getLocations().getEnd().getPosition();
-				if(end1 > end2)
-					return -1;
-				else if(end1 < end2)
-					return 1;
-				else
-				return 0;
+			// start ascending, then end descending
+			int byStart = Integer.compare(e1.getLocations().getStart().getPosition(),
+					e2.getLocations().getStart().getPosition());
+			if (byStart != 0) {
+				return byStart;
 			}
+			return Integer.compare(e2.getLocations().getEnd().getPosition(),
+					e1.getLocations().getEnd().getPosition());
 
 		}
 	};
@@ -229,15 +221,9 @@ public abstract class AbstractFeature<S extends AbstractSequence<C>, C extends C
 
 		@Override
 		public int compare(FeatureInterface<?, ?> e1, FeatureInterface<?, ?> e2) {
-			double v1 = Math.abs(e1.getLocations().getEnd().getPosition()- e1.getLocations().getStart().getPosition());
-			double v2 = Math.abs(e2.getLocations().getEnd().getPosition() -  e2.getLocations().getStart().getPosition());
-			if (v1 < v2) {
-				return -1;
-			} else if (v1 > v2) {
-				return 1;
-			} else {
-				return 0;
-			}
+			int v1 = Math.abs(e1.getLocations().getEnd().getPosition() - e1.getLocations().getStart().getPosition());
+			int v2 = Math.abs(e2.getLocations().getEnd().getPosition() - e2.getLocations().getStart().getPosition());
+			return Integer.compare(v1, v2);
 
 		}
 	};

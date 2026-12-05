@@ -107,6 +107,7 @@ class ChromosomeSequenceTest {
         @Test
         void isOKToRemoveNonExistentSequence(){
             seq.removeGeneSequence("XXX");
+            assertEquals(0, seq.getGeneSequences().size());
         }
 
         @Test
@@ -151,12 +152,4 @@ class ChromosomeSequenceTest {
     }
 
 
-
-    @Test
-    void addGene() {
-    }
-
-    @Test
-    void getGene() {
-    }
 }

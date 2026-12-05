@@ -96,6 +96,9 @@ public class FastaReaderTest {
 					Assert.assertEquals(proteinSequence.getAccession().getID(), "Q98SJ1_CHICK/15-61");
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------Q-----------------NW------Q--------RFY-QLTKLLDS-MHDVV-----------------ENL-LSFC--FQTFLDKSM--SIEFPEML-------AEI---");
 					break;
+				default:
+					// other sequences are only counted
+					break;
 			}
 			seqNum++;
 		}
@@ -126,6 +129,9 @@ public class FastaReaderTest {
 					Assert.assertEquals(proteinSequence.getAccession().getID(), "Q5F0P7_HUMAN/248-428");
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "DRELVVIIGWAKHI-PGFS-S----LS-LGD----------------Q----MSL--LQS-----------AWM----------------------EI-LILG------IVYRSLP---YDDKLVYAEDYIMD-------------------------------------------------------------------------------------------------------------------------------------------------------------EEHSRLAGLLELYRAILQLV-RRY-KKL-K-VEKEEF--------------------VTLKA-LALA-NSDSMY-------------------------------------------IEDL--EAVQKLQDLLHEALQD-Y-----ELS---------QR---HE----------------------------EP------W--------RTG-KLLLTLPL-LRQTA-----------------AKA-VQHF--YSVKLQGKV--PMH--KLF-------LEM---");
 					break;
+				default:
+					// other sequences are only counted
+					break;
 			}
 			seqNum++;
 		}
@@ -151,6 +157,9 @@ public class FastaReaderTest {
 				case 82:
 					Assert.assertEquals(proteinSequence.getAccession().getID(), "Q98SJ1_CHICK/15-61");
 					Assert.assertEquals(proteinSequence.getSequenceAsString(), "---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------Q-----------------NW------Q--------RFY-QLTKLLDS-MHDVV-----------------ENL-LSFC--FQTFLDKSM--SIEFPEML-------AEI---");
+					break;
+				default:
+					// other sequences are only counted
 					break;
 			}
 			seqNum++;

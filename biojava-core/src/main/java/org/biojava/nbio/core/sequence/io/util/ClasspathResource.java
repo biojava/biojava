@@ -118,13 +118,10 @@ public class ClasspathResource {
 		}
 		if(preCache) {
 			ByteArrayOutputStream os = new ByteArrayOutputStream();
-			try {
-				copy(classpathIs, os);
+			try (InputStream in = classpathIs) {
+				copy(in, os);
 			} catch (IOException e) {
 				throw new ParserException("Cannot copy classpath InputStream", e);
-			}
-			finally {
-				close(classpathIs);
 			}
 			is = new ByteArrayInputStream(os.toByteArray());
 		}
@@ -137,6 +134,7 @@ public class ClasspathResource {
 				return new GZIPInputStream(is);
 			}
 			catch (IOException e) {
+				close(is);
 				throw new ParserException("Cannot open stream as a GZIP stream", e);
 			}
 		}

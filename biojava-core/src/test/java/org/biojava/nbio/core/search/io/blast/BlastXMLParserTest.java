@@ -61,14 +61,13 @@ public class BlastXMLParserTest {
 	}
 
 	/**
-	 * Test of setFile method, of class BlastXMLParser.
+	 * Parsing without a file set is an error.
 	 */
 	@Test
-	public void testSetFile() {
-		System.out.println("setFile");
-		File f = null;
+	public void testCreateObjectsWithoutFile() {
 		BlastXMLParser instance = new BlastXMLParser();
-		instance.setFile(f);
+		instance.setFile(null);
+		assertThrows(IllegalStateException.class, () -> instance.createObjects(1e-10));
 	}
 
 	protected  File getFileForResource(String resource){
@@ -200,7 +199,8 @@ public class BlastXMLParserTest {
 	 * Test of storeObjects method, of class BlastXMLParser.
 	 */
 	@Test
-	public void testStoreObjects() throws Exception {
-		// not implemented yet
+	public void testStoreObjects() {
+		BlastXMLParser instance = new BlastXMLParser();
+		assertThrows(UnsupportedOperationException.class, () -> instance.storeObjects(new ArrayList<>()));
 	}
 }

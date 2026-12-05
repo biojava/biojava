@@ -378,11 +378,6 @@ public class SimpleProfile<S extends Sequence<C>, C extends Compound> implements
 	@Override
 	public String toString(StringFormat format) {
 		switch (format) {
-		case ALN:
-		case CLUSTALW:
-		default:
-			return toString(60, String.format("CLUSTAL W MSA from BioJava%n%n"), IOUtils.getIDFormat(list) + "   ",
-					false, true, true, false, true, false);
 		case FASTA:
 			return toString(60, null, ">%s%n", false, false, false, false, false, false);
 		case GCG:
@@ -391,6 +386,11 @@ public class SimpleProfile<S extends Sequence<C>, C extends Compound> implements
 					false, false);
 		case PDBWEB:
 			return toString(60, null, "%10s", true, true, true, false, true, true);
+		case ALN:
+		case CLUSTALW:
+		default:
+			return toString(60, String.format("CLUSTAL W MSA from BioJava%n%n"), IOUtils.getIDFormat(list) + "   ",
+					false, true, true, false, true, false);
 		}
 	}
 
