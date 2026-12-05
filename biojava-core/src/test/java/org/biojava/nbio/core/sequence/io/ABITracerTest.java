@@ -217,4 +217,9 @@ public class ABITracerTest {
 	void testGetTrace(String base) throws Exception {
 		assertEquals(EXPECTED_TRACE_LENGTH, tracer.getTrace(base).length);
 	}
+
+	@Test
+	void tooShortDataIsNotAbi() {
+		assertThrows(IllegalArgumentException.class, () -> new ABITrace(new byte[10]));
+	}
 }

@@ -573,6 +573,10 @@ public class ABITrace {
 	 * @return - if format of ABI file is correct
 	 */
 	private boolean isABI() {
+		// "ABI" at the start, or after 128 bytes of Mac FTP junk
+		if (traceData == null || traceData.length < 3) {
+			return false;
+		}
 		char ABI[] = new char[4];
 
 		for (int i = 0; i <= 2; i++) {
@@ -581,6 +585,9 @@ public class ABITrace {
 		if (ABI[0] == 'A' && (ABI[1] == 'B' && ABI[2] == 'I')) {
 			return true;
 		} else {
+			if (traceData.length < 131) {
+				return false;
+			}
 			for (int i = 128; i <= 130; i++) {
 				ABI[i-128] = (char) traceData[i];
 			}
