@@ -30,6 +30,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: ${{ matrix.java }}
+          cache: 'maven'
       - name: Build and test (no integration tests)
         # Integration tests are excluded here and run nightly instead, see
         # nightly.yml. They depend on CATH, ECOD, RCSB, EBI and others being up
@@ -60,6 +61,7 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: ${{ matrix.java }}
+          cache: 'maven'
       - name: Build and test (no integration tests)
         # Integration tests are excluded here and run nightly instead, see
         # nightly.yml. They depend on CATH, ECOD, RCSB, EBI and others being up
