@@ -244,6 +244,9 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 		int[] sub = new int[m + 1], del = new int[m + 1], best = new int[m + 1];
 		long[] subStats = new long[m + 1], delStats = new long[m + 1], bestStats = new long[m + 1];
 		long[] subStart = new long[m + 1], delStart = new long[m + 1], bestStart = new long[m + 1];
+		// insertion state of the previous row, for a deletion that directly follows an insertion
+		int[] insUp = new int[m + 1];
+		long[] insUpStats = new long[m + 1], insUpStart = new long[m + 1];
 		int maxScore = 0, maxX = 0, maxY = 0;
 		long maxStats = 0, maxStart = 0;
 
@@ -252,8 +255,9 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 			int[] scoreRow = scores[q[x - 1]];
 			long[] stepRow = steps[q[x - 1]];
 			long rowStart = (long) x << 32;
-			int diag = 0, left = 0, ins = 0;
+			int diag = 0, left = 0, ins = 0, leftDel = del[0];
 			long diagStats = 0, diagStart = 0, leftStats = 0, leftStart = 0, insStats = 0, insStart = 0;
+			long leftDelStats = delStats[0], leftDelStart = delStart[0];
 			for (int y = 1; y <= m; y++) {
 				int ty = t[y - 1];
 
@@ -281,6 +285,12 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 					dStats = subStats[y] + 1;
 					dStart = subStart[y];
 				}
+				// or open one right after an insertion (#213), only if strictly better, as in AlignerHelper
+				if (insUp[y] + gop + gep > d) {
+					d = insUp[y] + gop + gep;
+					dStats = insUpStats[y] + 1;
+					dStart = insUpStart[y];
+				}
 
 				// insertion: open one after a substitution, or extend one
 				int i;
@@ -293,6 +303,12 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 					i = ins + gep;
 					iStats = insStats + 1;
 					iStart = insStart;
+				}
+				// or open one right after a deletion (#213)
+				if (leftDel + gop + gep > i) {
+					i = leftDel + gop + gep;
+					iStats = leftDelStats + 1;
+					iStart = leftDelStart;
 				}
 
 				// nothing scoring zero or less is extended: a positive state always follows a positive one
@@ -340,6 +356,12 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 				ins = i;
 				insStats = iStats;
 				insStart = iStart;
+				insUp[y] = i;
+				insUpStats[y] = iStats;
+				insUpStart[y] = iStart;
+				leftDel = d;
+				leftDelStats = dStats;
+				leftDelStart = dStart;
 
 				if (s > maxScore) {
 					maxScore = s;
@@ -430,17 +452,23 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 		final int min = Integer.MIN_VALUE - gop - gep;
 		int[] sub = new int[m + 1], del = new int[m + 1], best = new int[m + 1];
 		long[] subStats = new long[m + 1], delStats = new long[m + 1], bestStats = new long[m + 1];
+		// insertion state of the previous row, for a deletion that directly follows an insertion
+		int[] insUp = new int[m + 1];
+		long[] insUpStats = new long[m + 1];
 
 		// row 0: only insertions lead there from the origin
 		sub[0] = 0;
 		del[0] = gop;
 		int ins = gop;
 		long insStats = 0;
+		insUp[0] = ins;
 		setBest(best, bestStats, 0, sub[0], 0, del[0], 0, ins, 0);
 		for (int y = 1; y <= m; y++) {
 			sub[y] = del[y] = min;
 			ins += gep;
 			insStats += 1;
+			insUp[y] = ins;
+			insUpStats[y] = insStats;
 			setBest(best, bestStats, y, min, 0, min, 0, ins, insStats);
 		}
 
@@ -456,9 +484,13 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 			delStats[0] += 1;
 			ins = min;
 			insStats = 0;
+			insUp[0] = min;
+			insUpStats[0] = 0;
 			setBest(best, bestStats, 0, min, 0, del[0], delStats[0], min, 0);
 			int left = min;
 			long leftStats = 0;
+			int leftDel = del[0];
+			long leftDelStats = delStats[0];
 
 			for (int y = 1; y <= m; y++) {
 				int ty = t[y - 1];
@@ -476,6 +508,11 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 					d = up + gop + gep;
 					dStats = subStats[y] + 1;
 				}
+				// or open one right after an insertion (#213), only if strictly better, as in AlignerHelper
+				if (insUp[y] + gop + gep > d) {
+					d = insUp[y] + gop + gep;
+					dStats = insUpStats[y] + 1;
+				}
 
 				int i;
 				long iStats;
@@ -485,6 +522,11 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 				} else {
 					i = ins + gep;
 					iStats = insStats + 1;
+				}
+				// or open one right after a deletion (#213)
+				if (leftDel + gop + gep > i) {
+					i = leftDel + gop + gep;
+					iStats = leftDelStats + 1;
 				}
 
 				int b;
@@ -512,6 +554,10 @@ public final class PairwiseStatisticsAligner<C extends Compound> {
 				leftStats = sStats;
 				ins = i;
 				insStats = iStats;
+				insUp[y] = i;
+				insUpStats[y] = iStats;
+				leftDel = d;
+				leftDelStats = dStats;
 			}
 		}
 

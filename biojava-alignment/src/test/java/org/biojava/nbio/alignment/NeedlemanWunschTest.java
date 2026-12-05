@@ -146,17 +146,17 @@ public class NeedlemanWunschTest {
 				"%nDeletion%n" +
 				"        R   D   G%n" +
 				"  -10  -\u221E  -\u221E  -\u221E%n" +
-				"A -11  -\u221E  -\u221E  -\u221E%n" +
-				"R -12 -12 -24 -23%n" +
+				"A -11 -22 -23 -24%n" +
+				"R -12 -12 -23 -23%n" +
 				"N -13 -13 -14 -24%n" +
 				"D -14 -14 -15 -14%n" +
 						"%nInsertion%n" +
 				"        R   D   G%n" +
 				"  -10 -11 -12 -13%n" +
-				"A  -\u221E  -\u221E -12 -13%n" +
-				"R  -\u221E  -\u221E -17 -14%n" +
-				"N  -\u221E  -\u221E -23 -16%n" +
-				"D  -\u221E  -\u221E -26 -17%n"),
+				"A  -\u221E -22 -12 -13%n" +
+				"R  -\u221E -23 -17 -14%n" +
+				"N  -\u221E -24 -23 -16%n" +
+				"D  -\u221E -25 -25 -17%n"),
 					 alignment.getScoreMatrixAsString());
 		assertEquals(String.format(
 										  "Substitution%n" +
@@ -169,17 +169,17 @@ public class NeedlemanWunschTest {
 				"%nDeletion%n" +
 				"        A   R   N   D%n" +
 				"  -10  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"A -11  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-												  "R -12  -7 -23 -25 -26%n" +
-				"N -13  -8  -2 -18 -21%n" +
-				"D -14  -9  -3   4 -12%n" +
+				"A -11 -22 -23 -24 -25%n" +
+												  "R -12  -7 -18 -19 -20%n" +
+				"N -13  -8  -2 -13 -14%n" +
+				"D -14  -9  -3   4  -7%n" +
 				"%nInsertion%n" +
 				"        A   R   N   D%n" +
 				"  -10 -11 -12 -13 -14%n" +
-				"A  -\u221E  -\u221E  -7  -8  -9%n" +
-				"R  -\u221E  -\u221E -23  -2  -3%n" +
-				"N  -\u221E  -\u221E -25 -18   4%n" +
-				"D  -\u221E  -\u221E -26 -21 -12%n"),
+				"A  -\u221E -22  -7  -8  -9%n" +
+				"R  -\u221E -23 -18  -2  -3%n" +
+				"N  -\u221E -24 -19 -13   4%n" +
+				"D  -\u221E -25 -20 -14  -7%n"),
 				self.getScoreMatrixAsString());
 	}
 
@@ -217,6 +217,40 @@ public class NeedlemanWunschTest {
 	public void testGetPair() {
 		assertEquals(String.format("ARND%n-RDG%n"), alignment.getPair().toString());
 		assertEquals(String.format("ARND%nARND%n"), self.getPair().toString());
+	}
+
+	/**
+	 * A gap in one sequence can be followed directly by a gap in the other.
+	 * With an identity matrix, aligning KK against FF costs far more than
+	 * two gaps of 2, so the optimum is AAAKK--DDDFDD / AAA--FFDDDFDD:
+	 * 9 matches and two gaps of 2, each charged an opening (-9) and two
+	 * extensions (-1), so 9 - 2*11 = -13.
+	 * https://github.com/biojava/biojava/issues/213
+	 */
+	@Test
+	public void testAdjacentGapsInBothSequences() throws CompoundNotFoundException {
+		SubstitutionMatrix<AminoAcidCompound> identity = SubstitutionMatrixHelper.getIdentity();
+		GapPenalty penalty = new SimpleGapPenalty(9, 1);
+
+		NeedlemanWunsch<ProteinSequence, AminoAcidCompound> nw = new NeedlemanWunsch<>(
+				new ProteinSequence("AAAKKDDDFDD"), new ProteinSequence("AAAFFDDDFDD"), penalty, identity);
+		assertEquals(-13, nw.getScore(), PRECISION);
+		assertNoMismatches(nw);
+
+		// without the shared F the old recurrence was forced into a forbidden mismatch (score -10012)
+		nw = new NeedlemanWunsch<>(
+				new ProteinSequence("AAAKKDDDDD"), new ProteinSequence("AAAFFDDDDD"), penalty, identity);
+		assertEquals(8 - 2 * 11, nw.getScore(), PRECISION);
+		assertNoMismatches(nw);
+	}
+
+	private static void assertNoMismatches(NeedlemanWunsch<ProteinSequence, AminoAcidCompound> nw) {
+		String a = nw.getPair().getAlignedSequence(1).toString();
+		String b = nw.getPair().getAlignedSequence(2).toString();
+		for (int i = 0; i < a.length(); i++) {
+			char x = a.charAt(i), y = b.charAt(i);
+			assertTrue("mismatch at column " + (i + 1) + " in\n" + a + "\n" + b, x == '-' || y == '-' || x == y);
+		}
 	}
 
 	/**
