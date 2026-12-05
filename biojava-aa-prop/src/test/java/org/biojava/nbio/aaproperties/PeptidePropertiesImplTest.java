@@ -99,6 +99,14 @@ public class PeptidePropertiesImplTest {
 		assertNull(composition.get("1"));
 	}
 
+	@Test
+	public void testEnrichmentWithCharCode() {
+		// the char overload must give the same result as the String one
+		int sequenceLength = sequence.length();
+		assertEquals(2.0/sequenceLength, PeptideProperties.getEnrichment(sequence, 'W'), delta);
+		assertEquals(PeptideProperties.getEnrichment(sequence, "C"), PeptideProperties.getEnrichment(sequence, 'C'), delta);
+	}
+
 	@Test()
 	public void testEnrichment() {
 
