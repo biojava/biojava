@@ -26,7 +26,6 @@ import java.io.*;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Enumeration;
-import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipEntry;
@@ -196,33 +195,15 @@ public class InputStreamProvider {
 
 		else if ( fileName.endsWith(".zip")){
 
-			ZipFile zipfile = new ZipFile(f);
-
 			// stream to first entry is returned ...
-			ZipEntry entry;
-			Enumeration<? extends ZipEntry> e = zipfile.entries();
-			if ( e.hasMoreElements()){
-				entry = e.nextElement();
-				inputStream = zipfile.getInputStream(entry);
-			} else {
-				throw new IOException ("Zip file has no entries");
-			}
+			inputStream = openFirstEntry(new ZipFile(f), "Zip");
 
 		}
 
 		else if ( fileName.endsWith(".jar")) {
 
-			JarFile jarFile = new JarFile(f);
-
 			// stream to first entry is returned
-			JarEntry entry;
-			Enumeration<JarEntry> e = jarFile.entries();
-			if ( e.hasMoreElements()){
-				entry = e.nextElement();
-				inputStream = jarFile.getInputStream(entry);
-			} else {
-				throw new IOException ("Jar file has no entries");
-			}
+			inputStream = openFirstEntry(new JarFile(f), "Jar");
 		}
 
 		else if ( fileName.endsWith(".Z")) {
@@ -269,36 +250,60 @@ public class InputStreamProvider {
 	}
 
 
-	private InputStream openCompressedFile(File f)
-	throws IOException{
-
-		InputStream is           =  getInputStreamFromFile(f);
-		InputStream inputStream =  new UncompressInputStream(is);
-		return inputStream;
+	/**
+	 * Returns a stream to the first entry of the archive that also closes the archive
+	 * when closed. Closes the archive right away if it has no entries or cannot be read.
+	 */
+	@SuppressWarnings("java:S2095") // the archive is closed by the returned stream
+	private static InputStream openFirstEntry(ZipFile archive, String kind) throws IOException {
+		try {
+			Enumeration<? extends ZipEntry> e = archive.entries();
+			if (!e.hasMoreElements()) {
+				throw new IOException(kind + " file has no entries");
+			}
+			return new FilterInputStream(archive.getInputStream(e.nextElement())) {
+				@Override
+				public void close() throws IOException {
+					try {
+						super.close();
+					} finally {
+						archive.close();
+					}
+				}
+			};
+		} catch (IOException | RuntimeException e) {
+			archive.close();
+			throw e;
+		}
 	}
 
-	private InputStream openCompressedURL(URL u)
-	throws IOException{
-
-		InputStream is           =  u.openStream();
-		InputStream inputStream =  new UncompressInputStream(is);
-		return inputStream;
+	/** Wraps a decompressing stream around {@code raw}, closing {@code raw} if that fails. */
+	private interface Decompressor {
+		InputStream wrap(InputStream raw) throws IOException;
 	}
 
-
-	private InputStream openGZIPFile(File f)
-	throws IOException{
-
-		InputStream is      = getInputStreamFromFile(f);
-		InputStream inputStream = new GZIPInputStream(is);
-		return inputStream;
+	private static InputStream decompress(InputStream raw, Decompressor decompressor) throws IOException {
+		try {
+			return decompressor.wrap(raw);
+		} catch (IOException | RuntimeException e) {
+			raw.close();
+			throw e;
+		}
 	}
 
-	private InputStream openGZIPURL(URL u)
-	throws IOException{
+	private InputStream openCompressedFile(File f) throws IOException {
+		return decompress(getInputStreamFromFile(f), UncompressInputStream::new);
+	}
 
-		InputStream is      = u.openStream();
-		InputStream inputStream = new GZIPInputStream(is);
-		return inputStream;
+	private InputStream openCompressedURL(URL u) throws IOException {
+		return decompress(u.openStream(), UncompressInputStream::new);
+	}
+
+	private InputStream openGZIPFile(File f) throws IOException {
+		return decompress(getInputStreamFromFile(f), GZIPInputStream::new);
+	}
+
+	private InputStream openGZIPURL(URL u) throws IOException {
+		return decompress(u.openStream(), GZIPInputStream::new);
 	}
 }
