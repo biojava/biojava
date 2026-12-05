@@ -47,7 +47,9 @@ public class AminoAcidTest {
 		outputFile.deleteOnExit();
 		context.generateSchema(new SchemaGenerator(outputFile.toString()));
 		String schema = new String(Files.readAllBytes(outputFile.toPath()), StandardCharsets.UTF_8);
-		assertTrue(schema, schema.contains("name=\"aminoAcidCompositionTable\""));
+		// JAXB emits one schema document per namespace and SchemaGenerator writes them all to the same
+		// file, so which one is left depends on the JAXB/JDK ordering: the table type is named in both
+		assertTrue(schema, schema.contains("\"aminoAcidCompositionTable\""));
 	}
 
 	@Test
