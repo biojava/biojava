@@ -127,10 +127,7 @@ public class XMLHelper {
 	 * @throws ParserConfigurationException
 	 */
 	public static Document inputStreamToDocument(InputStream inputStream) throws SAXException, IOException, ParserConfigurationException  {
-		DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-
-		DocumentBuilder db = dbf.newDocumentBuilder();
-		dbf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+		DocumentBuilder db = newSecureDocumentBuilderFactory().newDocumentBuilder();
 
 		Document doc = db.parse(inputStream);
 		doc.getDocumentElement().normalize();
@@ -147,6 +144,8 @@ public class XMLHelper {
 	public static void outputToStream(Document document, OutputStream outputStream) throws TransformerException {
 		// Use a Transformer for output
 		TransformerFactory tFactory = TransformerFactory.newInstance();
+		tFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+		tFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
 		Transformer transformer = tFactory.newTransformer();
 		//    transformer.setOutputProperty(OutputKeys.INDENT, "yes");
 

@@ -82,6 +82,27 @@ class XMLHelperTest {
     }
 
     @Test
+    @DisplayName("inputStreamToDocument does not resolve external entities (XXE)")
+    void inputStreamToDocumentDoesNotResolveExternalEntities(@TempDir Path tmp) throws Exception {
+        String secret = "XXE-SECRET-CONTENT";
+        Path secretFile = tmp.resolve("secret.txt");
+        Files.write(secretFile, secret.getBytes(StandardCharsets.UTF_8));
+        String xml = "<?xml version=\"1.0\"?>"
+                + "<!DOCTYPE root [<!ENTITY xxe SYSTEM \"" + secretFile.toUri() + "\">]>"
+                + "<root>&xxe;</root>";
+
+        String text;
+        try {
+            Document doc = XMLHelper.inputStreamToDocument(
+                    new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+            text = doc.getDocumentElement().getTextContent();
+        } catch (SAXException e) {
+            text = "";
+        }
+        assertFalse(text.contains(secret), "external entity was resolved");
+    }
+
+    @Test
     @DisplayName("Secure factory still parses ordinary XML")
     void secureFactoryParsesPlainXml() throws Exception {
         Document doc = XMLHelper.newSecureDocumentBuilderFactory().newDocumentBuilder()
