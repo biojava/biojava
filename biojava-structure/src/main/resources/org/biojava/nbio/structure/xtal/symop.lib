@@ -1,3 +1,12 @@
+# Space group symmetry operators from the CCP4 suite (libccp4), distributed under the
+# GNU Lesser General Public License version 3, modified to address the requirements of
+# UK law (see https://www.ccp4.ac.uk/ccp4license.php).
+#   Source: https://gitlab.com/CCP4/libccp4/-/blob/master/data/symop.lib
+#   Commit: a514d5c44374dbe5b82f00633c2dc33f61148e1c (2019-11-05)
+# The content below this header is an unmodified copy of that file. Lines starting
+# with '#' are not part of CCP4's format: BioJava's SymoplibParser skips them, but
+# CCP4 programs reading this file directly will not.
+# To update: replace everything below this header with the new upstream file.
 1 1 1 P1 PG1 TRICLINIC 'P 1'
  X,Y,Z
 2 2 2 P-1 PG1bar TRICLINIC 'P -1'

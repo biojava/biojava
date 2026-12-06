@@ -31,6 +31,7 @@ import javax.vecmath.Vector3d;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
+import java.util.TreeMap;
 
 /**
  * Testing of space group symop.lib parsing and for crystal operator calculation correctness
@@ -370,6 +371,28 @@ public class TestSpaceGroup {
 
 		// parsing a user-supplied file must not replace the bundled name lookup
 		Assert.assertNotNull(SymoplibParser.getSpaceGroup("P 21 21 21"));
+	}
+
+	/**
+	 * Lines starting with '#' and blank lines are ignored, so the bundled file can carry its attribution.
+	 */
+	@Test
+	public void testParseSymopLibSkipsComments() {
+		String symopLib =
+				"# a comment\n" +
+				"\n" +
+				"1 1 1 P1 PG1 TRICLINIC 'P 1'\n" +
+				" X,Y,Z\n" +
+				"# another comment\n" +
+				"2 2 2 P-1 PG1bar TRICLINIC 'P -1'\n" +
+				" X,Y,Z\n" +
+				" -X,-Y,-Z\n";
+		TreeMap<Integer, SpaceGroup> sgs = SymoplibParser.parseSymopLib(
+				new ByteArrayInputStream(symopLib.getBytes(StandardCharsets.US_ASCII)));
+
+		Assert.assertEquals(2, sgs.size());
+		Assert.assertEquals(1, sgs.get(1).getNumOperators());
+		Assert.assertEquals(2, sgs.get(2).getNumOperators());
 	}
 
 	private static void assertMatrixEquals(Matrix3d m1, Matrix3d m2) {

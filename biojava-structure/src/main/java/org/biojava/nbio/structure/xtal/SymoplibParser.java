@@ -40,9 +40,9 @@ import java.util.regex.Pattern;
  * CCP4 package. The file contains the transformations belonging to all
  * protein crystallography space groups, plus some non-standard settings.
  * <p>
- * BioJava bundles an unmodified copy of <code>symop.lib</code> from
+ * BioJava bundles a copy of <code>symop.lib</code> from
  * <a href="https://gitlab.com/CCP4/libccp4/-/blob/master/data/symop.lib">libccp4</a>
- * (commit a514d5c4, 2019-11-05). Space group ids are the CCP4 numbers used there, e.g. 1003 or 5005
+ * (commit a514d5c4, 2019-11-05), unmodified except for a <code>#</code> comment header giving its origin. Space group ids are the CCP4 numbers used there, e.g. 1003 or 5005
  * for non-standard settings.
  *
  * @author duarte_j
@@ -141,6 +141,7 @@ public class SymoplibParser {
 	 * <a href="https://gitlab.com/CCP4/libccp4/-/blob/master/data/symop.lib">libccp4</a>.
 	 * BioJava already bundles a copy (see {@link #getAllSpaceGroups()}); use this method to read a different one.
 	 * The returned space groups are not added to the lookups done by {@link #getSpaceGroup(String)}.
+	 * Lines starting with <code>#</code> and blank lines are skipped.
 	 *
 	 * @param symoplibIS the symop.lib contents; the stream is closed after reading
 	 * @return the space groups keyed by CCP4 number
@@ -153,6 +154,9 @@ public class SymoplibParser {
 			String line;
 			SpaceGroup currentSG = null;
 			while ((line=br.readLine())!=null) {
+				if (line.startsWith("#") || line.isBlank()) {
+					continue; // not part of CCP4's format: lets the bundled copy carry its attribution
+				}
 				if (!line.startsWith(" ")) {
 					int idxFirstSpace = line.indexOf(' ');
 					int idxSecondSpace = line.indexOf(' ',idxFirstSpace+1);
