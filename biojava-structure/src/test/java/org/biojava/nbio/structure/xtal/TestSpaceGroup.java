@@ -312,10 +312,41 @@ public class TestSpaceGroup {
 		}
 
 
-		Assert.assertEquals(266, allSGs.size()); // the total count must be 266
+		Assert.assertEquals(268, allSGs.size()); // the total count in CCP4's symop.lib
 		Assert.assertEquals(65, countEn);        // enantiomorphic groups (protein crystallography groups)
-		Assert.assertEquals(165, countNonEn);    // i.e. 266-65-36
-		Assert.assertEquals(36, countSpecial);   // the rest of the groups present un symop.lib (sometimes used in PDB)
+		Assert.assertEquals(165, countNonEn);    // i.e. 268-65-38
+		Assert.assertEquals(38, countSpecial);   // the rest of the groups present in symop.lib (non-standard settings, sometimes used in PDB)
+	}
+
+	/**
+	 * Pn-3n used to be stored with a garbled symbol (a missing quote in an old symop.lib),
+	 * so neither of its names could be looked up.
+	 */
+	@Test
+	public void testLookupPn3n() {
+		SpaceGroup sg = SymoplibParser.getSpaceGroup("P n -3 n");
+		Assert.assertNotNull(sg);
+		Assert.assertEquals(222, sg.getId());
+		Assert.assertEquals("P n -3 n", sg.getShortSymbol());
+		Assert.assertEquals("P 4/n -3 2/n", sg.getAltShortSymbol());
+		Assert.assertSame(sg, SymoplibParser.getSpaceGroup("P 4/n -3 2/n"));
+	}
+
+	/**
+	 * Non-standard settings of P 21/c added to CCP4's symop.lib in 2016 and 2019.
+	 */
+	@Test
+	public void testP21nAndP21aSettings() {
+		SpaceGroup p21n = SymoplibParser.getSpaceGroup("P 1 21/n 1");
+		Assert.assertNotNull(p21n);
+		Assert.assertEquals(2014, p21n.getId());
+		Assert.assertEquals(4, p21n.getNumOperators());
+		Assert.assertEquals(BravaisLattice.MONOCLINIC, p21n.getBravLattice());
+
+		SpaceGroup p21a = SymoplibParser.getSpaceGroup("P 1 21/a 1");
+		Assert.assertNotNull(p21a);
+		Assert.assertEquals(3014, p21a.getId());
+		Assert.assertEquals(4, p21a.getNumOperators());
 	}
 
 	/**

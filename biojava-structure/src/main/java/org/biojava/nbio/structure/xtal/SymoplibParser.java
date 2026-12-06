@@ -21,14 +21,14 @@
 package org.biojava.nbio.structure.xtal;
 
 import org.biojava.nbio.structure.xtal.io.SpaceGroupMapRoot;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import jakarta.xml.bind.JAXBException;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
@@ -38,27 +38,25 @@ import java.util.regex.Pattern;
 /**
  * A class containing static methods to parse the symop.lib file from the
  * CCP4 package. The file contains the transformations belonging to all
- * protein crystallography space groups.
- *
- * See http://structure.usc.edu/ccp4/symlib.html for documentation
+ * protein crystallography space groups, plus some non-standard settings.
+ * <p>
+ * BioJava bundles an unmodified copy of <code>symop.lib</code> from
+ * <a href="https://gitlab.com/CCP4/libccp4/-/blob/master/data/symop.lib">libccp4</a>
+ * (commit a514d5c4, 2019-11-05). Space group ids are the CCP4 numbers used there, e.g. 1003 or 5005
+ * for non-standard settings.
  *
  * @author duarte_j
  *
  */
 public class SymoplibParser {
 
-	private static final Logger logger = LoggerFactory.getLogger(SymoplibParser.class);
-
-	private static final String newline = System.getProperty("line.separator");
-
-	private static final String SPACE_GROUPS_FILE = "org/biojava/nbio/structure/xtal/spacegroups.xml";
+	private static final String SPACE_GROUPS_FILE = "org/biojava/nbio/structure/xtal/symop.lib";
 
 	private static final Pattern namePat = Pattern.compile(".*\\s([A-Z]+)(\\s'.+')?\\s+'(.+)'.*");
 
-	private static  TreeMap<Integer, SpaceGroup> sgs = parseSpaceGroupsXML();
+	private static final TreeMap<Integer, SpaceGroup> sgs = parseBundledSymopLib();
 
-
-	private static HashMap<String, SpaceGroup> name2sgs; // map for lookups based on short names
+	private static final HashMap<String, SpaceGroup> name2sgs = buildNameMap(sgs); // map for lookups based on short names
 
 	/**
 	 * Gets the space group for the given standard identifier.
@@ -70,90 +68,47 @@ public class SymoplibParser {
 		return sgs.get(id);
 	}
 
-
 	/**
-	 * Load all SpaceGroup information from the file spacegroups.xml
-	 *
-	 * @return a map providing information for all spacegroups
+	 * Load all SpaceGroup information from the bundled symop.lib.
+	 * The file is part of the distribution, so failing to read it means the jar is broken.
 	 */
-	private static TreeMap<Integer, SpaceGroup> parseSpaceGroupsXML() {
-
-		// NOTE: if the space group file is requested by some part of the code (i.e. this method is called) and
-		//       there is a problem in reading it, then that's truly a FATAL problem, since this is not a user file
-		//       but a file that's part of the distribution: it MUST be there and MUST have the right format. A failure
-		//       to read it is more of a "compilation" error than a runtime error. That's the reason that System.exit
-		//       is called (which otherwise usually is not a good idea).
-		//
-		//       The rest of the application will simply not work: there are 3 options to handle it
-		//	     a) returning null and then a NullPointer will happen down the line and thus a not very clear
-		//          error message will be printed
-		//       b) throw the exception forward and catch it in the final main but that would also be bad because
-		//          this is a file that the user didn't input but that should be part of the distribution
-		//		 c) call System.exit(1) and "crash" the application with a human-understandable error message
-
-		InputStream spaceGroupIS = SymoplibParser.class.getClassLoader().getResourceAsStream(SPACE_GROUPS_FILE);
-
-		if ( spaceGroupIS == null) {
-			logger.error("Fatal error! Could not find resource: " + SPACE_GROUPS_FILE + ". This probably means that your biojava jar file is corrupt or incorrectly built.");
-			System.exit(1);
+	private static TreeMap<Integer, SpaceGroup> parseBundledSymopLib() {
+		InputStream is = SymoplibParser.class.getClassLoader().getResourceAsStream(SPACE_GROUPS_FILE);
+		if (is == null) {
+			throw new IllegalStateException("Could not find resource " + SPACE_GROUPS_FILE
+					+ ". This probably means that your biojava jar file is corrupt or incorrectly built.");
 		}
-
-		TreeMap<Integer, SpaceGroup> map = new TreeMap<>();
-
-		try {
-			map = parseSpaceGroupsXML(spaceGroupIS);
-		} catch (IOException e) {
-			logger.error("Fatal error! Could not parse resource: "+SPACE_GROUPS_FILE+". Error: "+e.getMessage());
-			System.exit(1);
-		} catch (JAXBException e) {
-			logger.error("Fatal error! Could not parse resource: "+SPACE_GROUPS_FILE+". Problem in xml formatting: "+e.getMessage());
-			System.exit(1);
-		}
-
-		name2sgs = new HashMap<>();
-
-		for (SpaceGroup sg:map.values()) {
-
-			sg.initializeCellTranslations();
-			name2sgs.put(sg.getShortSymbol(), sg);
-			if (sg.getAltShortSymbol()!=null) {
-				// we add also alternative name to map so we can look it up
-				name2sgs.put(sg.getAltShortSymbol(), sg);
-			}
-		}
-
-		return map;
-
+		return parseSymopLib(is);
 	}
 
+	private static HashMap<String, SpaceGroup> buildNameMap(TreeMap<Integer, SpaceGroup> map) {
+		HashMap<String, SpaceGroup> names = new HashMap<>();
+		for (SpaceGroup sg : map.values()) {
+			names.put(sg.getShortSymbol(), sg);
+			if (sg.getAltShortSymbol() != null) {
+				// we add also alternative name to map so we can look it up
+				names.put(sg.getAltShortSymbol(), sg);
+			}
+		}
+		return names;
+	}
 
 	/**
-	 * Load all SpaceGroup information from the file spacegroups.xml
+	 * Load SpaceGroup information from a spacegroups.xml file, the format BioJava bundled before 7.4.1.
 	 *
 	 * @return a map providing information for all spacegroups
+	 * @deprecated BioJava now bundles CCP4's symop.lib: use {@link #getAllSpaceGroups()},
+	 * or {@link #parseSymopLib(InputStream)} for another symop.lib file.
 	 */
+	@Deprecated(since = "7.4.1", forRemoval = true)
 	public static TreeMap<Integer, SpaceGroup> parseSpaceGroupsXML(
 			InputStream spaceGroupIS) throws IOException, JAXBException {
 
-		String xml = convertStreamToString(spaceGroupIS);
+		String xml = new String(spaceGroupIS.readAllBytes(), StandardCharsets.UTF_8);
 
 		SpaceGroupMapRoot spaceGroups = SpaceGroupMapRoot.fromXML(xml);
 		return spaceGroups.getMapProperty();
 
-	}
-
-
-	private static String convertStreamToString(InputStream stream) throws IOException {
-		BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
-		StringBuilder sb = new StringBuilder();
-
-		String line = null;
-
-		while ((line = reader.readLine()) != null) {
-			sb.append(line).append(newline);
-		}
-
-		return sb.toString();
 	}
 
 	/**
@@ -182,20 +137,19 @@ public class SymoplibParser {
 
 
 	/**
-	 * A parser for the symop.lib file provided by CCP4. Note: this file is not getting re-distributed by BioJava.
-	 * It can be downloaded from:
+	 * A parser for the symop.lib file provided by CCP4, see
+	 * <a href="https://gitlab.com/CCP4/libccp4/-/blob/master/data/symop.lib">libccp4</a>.
+	 * BioJava already bundles a copy (see {@link #getAllSpaceGroups()}); use this method to read a different one.
+	 * The returned space groups are not added to the lookups done by {@link #getSpaceGroup(String)}.
 	 *
-	 * <a href="http://www.ccp4.ac.uk/cvs/viewvc.cgi/libccp4/data/symop.lib?revision=1.10&view=markup">http://www.ccp4.ac.uk/cvs/viewvc.cgi/libccp4/data/symop.lib?revision=1.10&amp;view=markup</a>
-	 * <p>
-	 * Note: this file is not needed by BioJava. BioJava loads equivalent information from the file spacegroups.xml
-	 *
-	 * @param symoplibIS
-	 * @return
+	 * @param symoplibIS the symop.lib contents; the stream is closed after reading
+	 * @return the space groups keyed by CCP4 number
+	 * @throws UncheckedIOException if the stream cannot be read
 	 */
 	public static TreeMap<Integer,SpaceGroup> parseSymopLib(InputStream symoplibIS) {
 		TreeMap<Integer, SpaceGroup> map = new TreeMap<>();
 		try {
-			BufferedReader br = new BufferedReader(new InputStreamReader(symoplibIS));
+			BufferedReader br = new BufferedReader(new InputStreamReader(symoplibIS, StandardCharsets.US_ASCII));
 			String line;
 			SpaceGroup currentSG = null;
 			while ((line=br.readLine())!=null) {
@@ -225,8 +179,7 @@ public class SymoplibParser {
 			br.close();
 
 		} catch (IOException e) {
-			logger.error("Fatal error! Can't read symop.lib file. Error: "+e.getMessage()+". ");
-			System.exit(1);
+			throw new UncheckedIOException("Can't read symop.lib file", e);
 		}
 
 		for (SpaceGroup sg:map.values()) {
