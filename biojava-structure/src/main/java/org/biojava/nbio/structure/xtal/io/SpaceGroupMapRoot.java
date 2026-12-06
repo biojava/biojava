@@ -38,6 +38,10 @@ import java.util.TreeMap;
 
 @XmlRootElement(name="SpaceGroupMapRoot", namespace ="http://www.biojava.org")
 
+/**
+ * @deprecated BioJava no longer stores space groups as XML (it bundles CCP4's symop.lib); to be removed in BioJava 8.
+ */
+@Deprecated(since = "7.4.1", forRemoval = true)
 public class SpaceGroupMapRoot {
 
 	private TreeMap<Integer, SpaceGroup> mapProperty;

@@ -135,7 +135,7 @@ public class SpaceGroup implements Serializable {
 		cellTranslations[0] = new Vector3d(0,0,0);
 
 		if ( transformations == null){
-			logger.warn("transformations == null" + this.toXML());
+			logger.warn("transformations == null for space group {} ({})", id, shortSymbol);
 		}
 
 		if (multiplicity==primitiveMultiplicity) {
@@ -148,7 +148,6 @@ public class SpaceGroup implements Serializable {
 		for (int n=1;n<fold;n++) {
 			if ( transformations.size() < (n* primitiveMultiplicity)){
 				logger.warn("WARNING number of transformations < " +(n*primitiveMultiplicity));
-				logger.warn(this.toXML());
 			}
 			Matrix4d t = transformations.get(n*primitiveMultiplicity);
 			cellTranslations[n] = new Vector3d(t.m03,t.m13,t.m23);
@@ -604,6 +603,10 @@ public class SpaceGroup implements Serializable {
 		return getShortSymbol();
 	}
 
+	/**
+	 * @deprecated BioJava no longer stores space groups as XML; to be removed in BioJava 8.
+	 */
+	@Deprecated(since = "7.4.1", forRemoval = true)
 	public String toXML(){
 
 
