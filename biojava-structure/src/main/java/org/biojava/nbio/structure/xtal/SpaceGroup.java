@@ -106,7 +106,7 @@ public class SpaceGroup implements Serializable {
 		this.altShortSymbol = altShortSymbol;
 		transformations = new ArrayList<Matrix4d>(multiplicity);
 		transfAlgebraic = new ArrayList<>(multiplicity);
-		cellTranslations = new Vector3d[multiplicity/primitiveMultiplicity];
+		// cellTranslations stay null until initializeCellTranslations() computes them from the operators
 		this.bravLattice = bravLattice;
 	}
 

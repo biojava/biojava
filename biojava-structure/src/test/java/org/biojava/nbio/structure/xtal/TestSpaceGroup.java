@@ -28,6 +28,8 @@ import javax.vecmath.AxisAngle4d;
 import javax.vecmath.Matrix3d;
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Vector3d;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 
 /**
@@ -314,6 +316,29 @@ public class TestSpaceGroup {
 		Assert.assertEquals(65, countEn);        // enantiomorphic groups (protein crystallography groups)
 		Assert.assertEquals(165, countNonEn);    // i.e. 266-65-36
 		Assert.assertEquals(36, countSpecial);   // the rest of the groups present un symop.lib (sometimes used in PDB)
+	}
+
+	/**
+	 * Space groups built through the public constructor (as parseSymopLib does) must get
+	 * their centring translations computed, not left as nulls.
+	 */
+	@Test
+	public void testParseSymopLibInitializesCellTranslations() {
+		String symopLib =
+				"5 4 2 C2 PG2 MONOCLINIC 'C 1 2 1'\n" +
+				" X,Y,Z\n" +
+				" -X,Y,-Z\n" +
+				" 1/2+X,1/2+Y,Z\n" +
+				" 1/2-X,1/2+Y,-Z\n";
+		SpaceGroup sg = SymoplibParser.parseSymopLib(
+				new ByteArrayInputStream(symopLib.getBytes(StandardCharsets.US_ASCII))).get(5);
+
+		Assert.assertEquals(2, sg.getCellTranslations().length);
+		Assert.assertEquals(new Vector3d(0, 0, 0), sg.getCellTranslation(0));
+		Assert.assertEquals(new Vector3d(0.5, 0.5, 0), sg.getCellTranslation(1));
+
+		// parsing a user-supplied file must not replace the bundled name lookup
+		Assert.assertNotNull(SymoplibParser.getSpaceGroup("P 21 21 21"));
 	}
 
 	private static void assertMatrixEquals(Matrix3d m1, Matrix3d m2) {

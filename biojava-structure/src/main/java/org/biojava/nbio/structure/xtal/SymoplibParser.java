@@ -194,22 +194,12 @@ public class SymoplibParser {
 	 */
 	public static TreeMap<Integer,SpaceGroup> parseSymopLib(InputStream symoplibIS) {
 		TreeMap<Integer, SpaceGroup> map = new TreeMap<>();
-		name2sgs = new HashMap<>();
 		try {
 			BufferedReader br = new BufferedReader(new InputStreamReader(symoplibIS));
 			String line;
 			SpaceGroup currentSG = null;
 			while ((line=br.readLine())!=null) {
 				if (!line.startsWith(" ")) {
-					if (currentSG!=null) {
-						map.put(currentSG.getId(),currentSG);
-						name2sgs.put(currentSG.getShortSymbol(), currentSG);
-						if (currentSG.getAltShortSymbol()!=null) {
-							// we add also alternative name to map so we can look it up
-							name2sgs.put(currentSG.getAltShortSymbol(), currentSG);
-						}
-					}
-
 					int idxFirstSpace = line.indexOf(' ');
 					int idxSecondSpace = line.indexOf(' ',idxFirstSpace+1);
 					int idxThirdSpace = line.indexOf(' ',idxSecondSpace+1);
@@ -227,18 +217,12 @@ public class SymoplibParser {
 						shortSymbol = m.group(3);
 					}
 					currentSG = new SpaceGroup(id, multiplicity, primitiveMultiplicity, shortSymbol, altShortSymbol, BravaisLattice.getByName(brav));
+					map.put(id, currentSG);
 				} else {
 					currentSG.addTransformation(line.trim());
 				}
 			}
 			br.close();
-			// and we add the last SG
-			map.put(currentSG.getId(), currentSG);
-			name2sgs.put(currentSG.getShortSymbol(), currentSG);
-			if (currentSG.getAltShortSymbol()!=null) {
-				// we add also alternative name to map so we can look it up
-				name2sgs.put(currentSG.getAltShortSymbol(), currentSG);
-			}
 
 		} catch (IOException e) {
 			logger.error("Fatal error! Can't read symop.lib file. Error: "+e.getMessage()+". ");
