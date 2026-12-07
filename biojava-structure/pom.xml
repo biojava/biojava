@@ -178,6 +178,7 @@
 					<include>**/*.pdb.gz</include>
 					<include>**/*.mat</include>
 					<include>**/*.xml</include>
+					<include>**/*.lib</include>
 				</includes>
 			</resource>
 		</resources>

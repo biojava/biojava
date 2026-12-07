@@ -41,6 +41,10 @@ import java.util.TreeMap;
 
 
 
+/**
+ * @deprecated BioJava no longer stores space groups as XML (it bundles CCP4's symop.lib); to be removed in BioJava 8.
+ */
+@Deprecated(since = "7.4.1", forRemoval = true)
 @XmlRootElement(name = "TreeSetSpaceGroupWrapper", namespace ="http://www.biojava.org")
 @XmlAccessorType(XmlAccessType.PUBLIC_MEMBER)
 public class TreeMapSpaceGroupWrapper implements Serializable{
