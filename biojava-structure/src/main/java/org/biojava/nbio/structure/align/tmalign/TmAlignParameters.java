@@ -29,7 +29,7 @@ import org.biojava.nbio.structure.align.ce.ConfigStrucAligParams;
  * Parameters for TM-align. The defaults match the TM-align program run
  * without options.
  *
- * @since 7.4.1
+ * @since 7.5.0
  */
 public class TmAlignParameters implements ConfigStrucAligParams {
 

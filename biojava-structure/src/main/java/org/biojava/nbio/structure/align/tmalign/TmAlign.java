@@ -53,7 +53,7 @@ import org.biojava.nbio.structure.jama.Matrix;
  * algorithm based on the TM-score. Nucl Acids Res 33, 2302-9 (2005)
  *
  * @see TmAlignCalculator
- * @since 7.4.1
+ * @since 7.5.0
  */
 public class TmAlign extends AbstractStructureAlignment {
 

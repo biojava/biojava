@@ -30,7 +30,7 @@ package org.biojava.nbio.structure.align.tmalign;
  * Optional scores that were not requested in the
  * {@link TmAlignParameters} are {@link Double#NaN}.
  *
- * @since 7.4.1
+ * @since 7.5.0
  */
 public final class TmAlignResult {
 

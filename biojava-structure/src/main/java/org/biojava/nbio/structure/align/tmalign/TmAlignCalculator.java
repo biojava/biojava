@@ -70,7 +70,7 @@ import org.biojava.nbio.structure.geometry.SuperPositionQCP;
  * alignment. Nucl Acids Res 46, W380-6 (2018) (fast mode)</li>
  * </ul>
  *
- * @since 7.4.1
+ * @since 7.5.0
  */
 public final class TmAlignCalculator {
 
