@@ -53,11 +53,6 @@ public class ClusterDomains {
 
 		if (ndom < 2) return domains;
 
-		/*
-	for(i=0;i<ndom;i++)
-		domains.get(i).avd=domcont(domains.get(i));
-		 */
-
 		if(verbose) listdomains (domains);
 
 		do {
@@ -83,20 +78,10 @@ public class ClusterDomains {
 					maxDomSize=Math.min(Math.pow(maxDomSize,1.6/3)+PDPParameters.RG1,Math.pow(maxDomSize,1.4/3)+Math.pow(PDPParameters.TD1,1.6/3)+PDPParameters.RG1);
 
 					/*
-				total_max_contacts = 10.+
-	(long)( (10.*(size1)/(size1+10.)+(size1)*pow((double)(size1),(double)(2./3.))/(size1+10.))*(10.*(size2)/(size2+10.)+(size2)*pow((double)(size2),(double)(2./3.))/(size2+10.)));
-				total_max_contacts = (min(200,size1))*(min(200,size2))/4;
-					 */
-					/*
 				total_max_contacts = min(x*y,MAXCONT);
 					 */
 					total_max_contacts=Double.valueOf(minDomSize*maxDomSize*10).longValue();
 					if(size1>130) total_max_contacts=Double.valueOf(minDomSize*maxDomSize*9).longValue();
-					/*
-	avd=(domains.get(i).avd+domains.get(j).avd)/2;
-
-				S_value=(double)total_contacts/total_max_contacts/avd;
-					 */
 
 					double S_value= total_contacts/(double)total_max_contacts;
 					if(verbose) {

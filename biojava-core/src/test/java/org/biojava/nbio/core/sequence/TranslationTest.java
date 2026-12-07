@@ -100,8 +100,8 @@ public class TranslationTest {
 
 	@Test
 	public void getUniversal() {
-		IUPACParser.getInstance().getTable(1);
-		IUPACParser.getInstance().getTable("UNIVERSAL");
+		// table 1 is the standard ("universal") code, available by number and by name
+		assertSame(IUPACParser.getInstance().getTable(1), IUPACParser.getInstance().getTable("UNIVERSAL"));
 	}
 
 	@Test

@@ -39,7 +39,6 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.util.LinkedHashMap;
 import java.util.List;
 import org.biojava.nbio.core.sequence.features.Qualifier;
 import java.util.Map;
@@ -54,12 +53,6 @@ public class ProteinSequence extends AbstractSequence<AminoAcidCompound> {
 
 	private final static Logger logger = LoggerFactory.getLogger(ProteinSequence.class);
 
-	/*
-	 private ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>> features
-	 = new ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>>();
-	 private LinkedHashMap<String, ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>>> groupedFeatures
-	 = new LinkedHashMap<String, ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>>>();
-	 */
 	/**
 	 * Create a protein from a string
 	 *
@@ -101,6 +94,20 @@ public class ProteinSequence extends AbstractSequence<AminoAcidCompound> {
 	 * @param compoundSet
 	 */
 	public ProteinSequence(ProxySequenceReader<AminoAcidCompound> proxyLoader, CompoundSet<AminoAcidCompound> compoundSet) {
+		this(proxyLoader, compoundSet, ProteinSequence::getRawParentSequence);
+	}
+
+	/**
+	 * Fetches the full parent nucleotide sequence for an accession. A seam so tests can run
+	 * without calling NCBI.
+	 */
+	@FunctionalInterface
+	interface ParentSequenceFetcher {
+		DNASequence fetch(String accession) throws IOException;
+	}
+
+	ProteinSequence(ProxySequenceReader<AminoAcidCompound> proxyLoader, CompoundSet<AminoAcidCompound> compoundSet,
+			ParentSequenceFetcher parentFetcher) {
 		super(proxyLoader, compoundSet);
 
 		// do protein-specific tasks
@@ -117,8 +124,13 @@ public class ProteinSequence extends AbstractSequence<AminoAcidCompound> {
 				InsdcParser parser = new InsdcParser(DataSource.GENBANK);
 				Location location = parser.parse(codedBySeq);
 
+				String parentDna = getSequence(location, parentFetcher);
+				if (parentDna == null) {
+					// the fetch failed and was logged: build the protein without a parent
+					return;
+				}
 				try {
-					DNASequence dnaSeq = new DNASequence(getSequence(location), DNACompoundSet.getDNACompoundSet());
+					DNASequence dnaSeq = new DNASequence(parentDna, DNACompoundSet.getDNACompoundSet());
 					setParentDNASequence(dnaSeq, location.getStart().getPosition(), location.getEnd().getPosition());
 				} catch (CompoundNotFoundException e) {
 					// TODO is there another solution to handle this exception?
@@ -152,7 +164,7 @@ public class ProteinSequence extends AbstractSequence<AminoAcidCompound> {
 		setBioEnd(end);
 	}
 
-	private DNASequence getRawParentSequence(String accessId) throws IOException {
+	private static DNASequence getRawParentSequence(String accessId) throws IOException {
 		String seqUrlTemplate = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=%s&rettype=fasta&retmode=text";
 		URL url = new URL(String.format(seqUrlTemplate, accessId));
 
@@ -175,26 +187,34 @@ public class ProteinSequence extends AbstractSequence<AminoAcidCompound> {
 		return parentSeq;
 	}
 
-	private String getSequence(Location cdna) {
-		DNASequence rawParent;
+	/**
+	 * The DNA sequence for a {@code coded_by} location, or null if any part of it could not be
+	 * fetched (a partial join would be a wrong sequence, not a shorter one).
+	 */
+	private static String getSequence(Location cdna, ParentSequenceFetcher parentFetcher) {
 		if (!cdna.isComplex()) {
+			String accession = cdna.getAccession().getID();
+			DNASequence rawParent;
 			try {
-				rawParent = getRawParentSequence(cdna.getAccession().getID());
-				return cdna.getSubSequence(rawParent).getSequenceAsString();
+				rawParent = parentFetcher.fetch(accession);
 			} catch (IOException e) {
-				// return null
-				logger.error("Caught IOException when getting DNA sequence for id {}. Error: {}", cdna.getAccession().getID(), e.getMessage());
+				logger.error("Caught IOException when getting DNA sequence for id {}. Error: {}", accession, e.getMessage());
 				return null;
 			}
-		} else {
-			// in case of complex
-			StringBuilder sb = new StringBuilder();
-
-			for (Location sub : cdna.getSubLocations()) {
-				String sebStr = getSequence(sub);
-				sb.append((sebStr == null ? "" : sebStr));
+			if (rawParent == null) {
+				logger.error("Could not read a single DNA sequence for id {}", accession);
+				return null;
 			}
-
+			return cdna.getSubSequence(rawParent).getSequenceAsString();
+		} else {
+			StringBuilder sb = new StringBuilder();
+			for (Location sub : cdna.getSubLocations()) {
+				String subSeq = getSequence(sub, parentFetcher);
+				if (subSeq == null) {
+					return null;
+				}
+				sb.append(subSeq);
+			}
 			return sb.toString();
 		}
 	}

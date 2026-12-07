@@ -86,8 +86,6 @@ public class TestNonDepositedFiles {
 		assertTrue(cell.isCellReasonable());
 
 		// TODO get the scale matrix from the PDB file and check it against the calculated one:
-		//cell.checkScaleMatrixConsistency(scaleMatrix);
-		//cell.checkScaleMatrix(scaleMatrix);
 
 		// 2 protein chanis, 2 nonpoly PLP chains, 2 water chains
 		assertEquals(6,s.getChains().size());
@@ -95,9 +93,6 @@ public class TestNonDepositedFiles {
 		// checking that heuristics in CompoundFinder work. We should have 1 polymer entity (protein) + 1 nonpoly entity (PLP) + 1 water entity
 		assertEquals(3, s.getEntityInfos().size());
 		assertEquals(EntityType.POLYMER, s.getEntityById(1).getType());
-
-		//System.out.println("Chains from incomplete header file: ");
-		//checkChains(s);
 
 		// we should have seqres groups (testing getSeqResSequence() is equivalent)
 		assertFalse(s.getPolyChains().get(0).getSeqResSequence().isEmpty());
@@ -203,7 +198,6 @@ public class TestNonDepositedFiles {
 			int seqResLength = chain.getSeqResLength();
 			int atomLength = chain.getAtomLength();
 			System.out.println("chain "+chain.getId()+", atomLength: "+atomLength+", seqResLength: "+seqResLength);
-			//assertTrue("atom length ("+atomLength+") should be smaller than seqResLength ("+seqResLength+")",atomLength<=seqResLength);
 			System.out.println("seq res groups size: "+chain.getSeqResGroups().size());
 		}
 	}

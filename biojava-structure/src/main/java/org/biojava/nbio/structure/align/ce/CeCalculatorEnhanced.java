@@ -179,17 +179,6 @@ public class CeCalculatorEnhanced {
 
 
 
-		//		try {
-		//			Matrix m2 = new Matrix(mat).copy();
-		//			JPanel panel = GuiWrapper.getScaleableMatrixPanel(m2);
-		//			JFrame frame = new JFrame();
-		//			frame.addWindowListener(new WindowAdapter(){
-		//				public void windowClosing(WindowEvent e){
-		//					JFrame f = (JFrame) e.getSource();
-		//					f.setVisible(false);
-		//					f.dispose();
-		//				}
-		//			});
 		//
 		//
 		//			frame.getContentPane().add(panel);
@@ -202,23 +191,9 @@ public class CeCalculatorEnhanced {
 
 
 		// Set the distance matrix
-		//afpChain.setDistanceMatrix(new Matrix(mat.clone()));
 
 
 		//
-		//			   double rmsdThr = params.getRmsdThr();
-		//			   StringBuffer buf = new StringBuffer("  ");
-		//			   for(int i=0; i<nse2; i++)
-		//			      buf.append(String.format("%c", i%10==0?(i%100)/10+48:32));
-		//			   buf.append("\n");
-		//			   for(int i=0; i<nse1; i++) {
-		//			      buf.append(String.format("%c ", i%10==0?(i%100)/10+48:32));
-		//			      for(int j=0; j<nse2; j++)
-		//			         buf.append(String.format("%c", (mat[i][j])<rmsdThr?'+':'X'));
-		//			      //printf("%c", ((int)*(mat[i]+j)/40)>9?'*':((int)*(mat[i]+j)/40)+48);
-		//			      buf.append("\n");
-		//			   }
-		//			   buf.append("\n");
 		//
 		//			   System.out.println(buf.toString());
 		//
@@ -312,7 +287,6 @@ public class CeCalculatorEnhanced {
 				Atom newA = Calc.subtract(c2, c1);
 				dist = Calc.amount(newA);
 			}  else {
-				//dist += Calc.getDistance(ca1,ca2);
 				dist = 0;
 			}
 
@@ -328,7 +302,6 @@ public class CeCalculatorEnhanced {
 				Atom cacb1 = Calc.subtract(cb1, ca1);
 				Atom cacb2 = Calc.subtract(cb2, ca2);
 				Atom newA = Calc.subtract(cacb2, cacb1);
-				//System.out.format("CACB 1: %s\nCACB 2: %s\ndiff: %s\nd: %f\n",cacb1.toString(),cacb2.toString(),newA.toString(),Calc.amount(newA));
 				dist += Calc.amount(newA);
 			}
 			dist += Calc.getDistance(ca1,ca2);
@@ -397,13 +370,11 @@ public class CeCalculatorEnhanced {
 				// this sums up over the distances of the fragments
 				for(int is1=0; is1<winSize-2; is1++)
 					for(int is2=is1+2; is2<winSize; is2++) {
-						//System.out.println("pos1 :" +  (ise1+is1) + " " + (ise1+is2) +  " " + (ise2+is1) + " " + (ise2+is2));
 						// is this abs or floor? check!
 						d+=Math.abs(dist1[ise1+is1][ise1+is2]-dist2[ise2+is1][ise2+is2]);
 					}
 				mat[ise1][ise2]=d/winSizeComb1;
 
-				//System.out.println("mat ["+ise1+"]["+ise2+"]="+mat[ise1][ise2]);
 			}
 
 		}
@@ -438,12 +409,8 @@ public class CeCalculatorEnhanced {
 
 		double z0;
 
-		//double bestTraceZScore=-1.0;
-
 		int nse1 = ca1.length;
 		int nse2 = ca2.length;
-
-		//System.out.println("nse1 :" +nse1 + " nse2: " + nse2);
 
 		int traceMaxSize=nse1<nse2?nse1:nse2;
 
@@ -548,7 +515,6 @@ public class CeCalculatorEnhanced {
 					if(ise22>nse2) ise22=nse2;
 				}
 
-				//System.out.println("ise1Loop: " + ise11 + " " + ise12 + " " + ise21 + " " + ise22);
 				ise1Loop:
 					for(int ise1_=ise11; ise1_<ise12; ise1_++) {
 						ise2Loop:
@@ -557,9 +523,6 @@ public class CeCalculatorEnhanced {
 								ise1=ise1_;
 								ise2=ise2_;
 								if(iter>1 && ise1==ise11+1 && ise2==ise21+1) continue ise2Loop;
-
-								//if(ise2==ise21) 	System.out.println(String.format("(%d, %d)",ise1, nTraces));
-
 
 								if(iter==0 && (ise1>nse1-winSize*(nBestTrace-1) ||
 										ise2>nse2-winSize*(nBestTrace-1))) continue ise2Loop;
@@ -585,8 +548,6 @@ public class CeCalculatorEnhanced {
 
 										kse1=trace1[nTrace-1]+winSize;
 										kse2=trace2[nTrace-1]+winSize;
-
-										//System.out.println("isTraceUp " + isTraceUp + " " + nTrace + " " + kse1 + " " + kse2);
 
 										while(true) {
 											if(kse1>nse1-winSize-1) break;
@@ -637,13 +598,9 @@ public class CeCalculatorEnhanced {
 
 													score=0.0;
 
-													//													if(!distAll) {
-													//System.out.println("getting score " + mse1 + " " + mse2 + " " + winSize + " " + jgap + " " + jdir + " " + it + " " + kse1 + " " + kse2);
 													score = getScoreFromDistanceMatrices(mse1,mse2,winSize);
-													//System.out.println("got score: " + score);
 													score1=score/(nTrace*winSize);
 
-													//													} else {
 													//														// all dist
 													//														for(int itrace=0; itrace<nTrace; itrace++) {
 													//															for(int is1=0; is1<winSize; is1++)
@@ -655,7 +612,6 @@ public class CeCalculatorEnhanced {
 													//													}
 
 
-													//System.out.println("up: " + nTrace + " "  + score + " " + score0 + " " + score1 + " " + winSize + " " + traceIndex_ + " " + it + " ");
 													if(score1>rmsdThrJoin)
 														continue itLoop;
 													if(score1>userRMSDMax)
@@ -663,12 +619,9 @@ public class CeCalculatorEnhanced {
 													score2=score1;
 
 													// this just got checked, no need to check again..
-													//if(score2>rmsdThrJoin)
-													//	continue itLoop;
 
 													if(nTrace>nBestExtTrace || (nTrace==nBestExtTrace &&
 															score2<bestExtScore)) {
-														//System.out.println("setting traceindex to " + it + " " + score2);
 														bestExtScore=score2;
 														nBestExtTrace=nTrace;
 														traceIndex_=it;
@@ -716,11 +669,7 @@ public class CeCalculatorEnhanced {
 											}
 										}
 
-										//System.out.println("middle: " + nTrace + " " + score + " " + score0 + " " + score1 + "  " + score2  + " " + traceIndex_);
-
 										if(traceIndex_==-1) {
-											//System.out.println("continue traceLoop " + nTrace);
-											//if(iterLevel==1) break;
 											nTrace--;
 											isTraceUp=false;
 											continue traceLoop;
@@ -747,7 +696,6 @@ public class CeCalculatorEnhanced {
 											}
 
 											if(iter==0) {
-												//System.out.println("doing iter0 " + newBestTrace + " " + traceTotalScore + " " + bestTracesMax);
 												newBestTrace = doIter0(newBestTrace,traceTotalScore, bestTracesMax);
 
 
@@ -766,17 +714,6 @@ public class CeCalculatorEnhanced {
 
 			}
 
-		//		try {
-		//			Matrix m2 = new Matrix(traceScore).copy();
-		//			JPanel panel = GuiWrapper.getScaleableMatrixPanel(m2);
-		//			JFrame frame = new JFrame();
-		//			frame.addWindowListener(new WindowAdapter(){
-		//				public void windowClosing(WindowEvent e){
-		//					JFrame f = (JFrame) e.getSource();
-		//					f.setVisible(false);
-		//					f.dispose();
-		//				}
-		//			});
 		//
 		//
 		//			frame.getContentPane().add(panel);
@@ -800,10 +737,6 @@ public class CeCalculatorEnhanced {
 
 
 
-		/*double score2=
-			((nTrace>1?traceScore[nTrace-2][traceIndex[nTrace-1]]:score0)
-		 *a[nTrace-1]+score1*(a[nTrace]-a[nTrace-1]))/a[nTrace];
-		 */
 		double val = 0;
 		if ( nTrace>1)
 			val =traceScore[nTrace-2][traceIndex[nTrace-1]];
@@ -811,8 +744,6 @@ public class CeCalculatorEnhanced {
 			val = score0;
 
 		double score2 =  (val * traceIndexContainer[nTrace-1]+score1*(traceIndexContainer[nTrace]-traceIndexContainer[nTrace-1]))/traceIndexContainer[nTrace];
-
-		//System.out.println("check: score0 " + score0 + " score 1 " + score1 + " sc2: " + score2 + " val: " + val + " nTrace:" + nTrace+ " " +  traceIndexContainer[nTrace-1] + " " +  traceIndexContainer[nTrace-1] + " " + traceIndexContainer[nTrace] );
 
 		return score2;
 
@@ -833,7 +764,6 @@ public class CeCalculatorEnhanced {
 				bestTraces2[newBestTrace][itrace]=trace2[itrace];
 				bestTracesN[newBestTrace]=nTrace;
 				bestTracesScores[newBestTrace]=traceTotalScore;
-				//System.out.println("bestTracesScrores ["+newBestTrace+"]=" +traceTotalScore);
 			}
 
 			if(nTrace>nBestTrace) nBestTrace=nTrace;
@@ -844,7 +774,6 @@ public class CeCalculatorEnhanced {
 			}
 
 			if(nBestTraces==bestTracesMax) {
-				//System.out.println("nBestTraces == bestTracesmax " + nBestTraces);
 				newBestTrace=0;
 				double scoreTmp=bestTracesScores[0];
 				int nTraceTmp=bestTracesN[0];
@@ -855,30 +784,11 @@ public class CeCalculatorEnhanced {
 						nTraceTmp=bestTracesN[ir];
 						scoreTmp=bestTracesScores[ir];
 						newBestTrace=ir;
-						//System.out.println("setting new bestTracesScore to " + ir + " " + scoreTmp);
 					}
 				}
 			}
 		}
 
-		//System.out.println("iter0 : " + newBestTrace + " " + bestTracesN[newBestTrace] + " " + traceTotalScore + " " + nTrace);
-
-
-
-		/*
-z=zStrAlign(winSize, nTrace, traceTotalScore,
-trace1[nTrace-1]-trace1[0]+trace2[nTrace-1]-trace2[0]-
-2*(nTrace-1)*winSize);
-if(z>bestTraceZScore) {
-for(int itrace=0; itrace<nTrace; itrace++) {
-bestTrace1[itrace]=trace1[itrace];
-bestTrace2[itrace]=trace2[itrace];
-}
-bestTraceZScore=z;
-bestTraceScore=*(traceScore[nTrace-2]+traceIndex_);
-nBestTrace=nTrace;
-}
-		 */
 		return newBestTrace;
 
 	}
@@ -973,7 +883,6 @@ nBestTrace=nTrace;
 			if(rmsd>rmsdNew) {
 				iBestTrace=ir;
 				rmsd=rmsdNew;
-				//System.out.println(" iBestTrace:" + iBestTrace + " new rmsd = " + rmsd);
 			}
 		}
 		for(int it=0; it<bestTracesN[iBestTrace]; it++) {
@@ -981,14 +890,10 @@ nBestTrace=nTrace;
 			bestTrace2[it]=bestTraces2[iBestTrace][it];
 		}
 
-		//System.out.println("iBestTrace: "+iBestTrace+" = bestTracesScores " + bestTracesScores[iBestTrace]);
-
 		nBestTrace=bestTracesN[iBestTrace];
 
 		bestTraceScore=bestTracesScores[iBestTrace];
 
-
-		//printf("\nOptimizing gaps...\n");
 
 		int[] traceLen=new int [traceMaxSize];
 		bestTraceLen=new int [traceMaxSize];
@@ -1036,7 +941,6 @@ nBestTrace=nTrace;
 			}
 			is+=bestTraceLen[jt];
 		}
-		//sup_str(strBuf1, strBuf2, strLen, d_);
 
 		rmsd=calc_rmsd(strBuf1, strBuf2, strLen,true,showAlignmentSteps);
 
@@ -1046,13 +950,6 @@ nBestTrace=nTrace;
 
 		outer_loop:
 			for(int it=1; it<nBestTrace; it++) {
-
-				/* not needed...
-			int igap;
-			if(bestTrace1[it]-bestTrace1[it-1]-bestTraceLen[it-1]>0) igap=0;
-			if(bestTrace2[it]-bestTrace2[it-1]-bestTraceLen[it-1]>0) igap=1;
-				 */
-
 
 				boolean wasBest=false;
 				main_loop:
@@ -1085,9 +982,7 @@ nBestTrace=nTrace;
 									}
 									is+=traceLen[jt];
 								}
-								//sup_str(strBuf1, strBuf2, strLen, d_);
 								rmsdNew=calc_rmsd(strBuf1, strBuf2, strLen, true, false);
-								//System.out.println(String.format("step %d %d %d %.2f old: %.2f", it, idir, idep, rmsdNew, rmsd));
 								if(rmsdNew<rmsd) {
 
 									for(jt=0; jt<nBestTrace; jt++) {
@@ -1106,7 +1001,6 @@ nBestTrace=nTrace;
 							}
 					}
 			}
-		//if ( showAlignmentSteps)
 		rmsdNew=calc_rmsd(strBuf1, strBuf2, strLen,true, showAlignmentSteps);
 		if ( isPrint)
 			System.out.println("rmsdNew: " + rmsdNew + " rmsd " + rmsd);
@@ -1150,10 +1044,8 @@ nBestTrace=nTrace;
 		afpChain.setAfpSet(afpSet);
 
 
-		//System.out.println("z:"+z + " zThr" + zThr+ " bestTraceScore " + bestTraceScore + " " + nGaps );
 		if(z>=zThr) {
 			nGaps = optimizeSuperposition(afpChain,nse1, nse2, strLen, rmsd, ca1, ca2,nGaps,strBuf1,strBuf2);
-			//	      if(isPrint) {
 			//		/*
 			//		FILE *f=fopen("homologies", "a");
 			//		fprintf(f, "%s(%d) %s(%d) %3d %4.1f %4.1f %d(%d) ",
@@ -1202,8 +1094,6 @@ nBestTrace=nTrace;
 			System.out.println(msg + " CPU = " + time_q);
 		}
 
-		//      if ( params.isShowAFPRanges()){
-
 		// this is actually the final alignment...
 		System.out.println("Best Trace: (index1,index2,len)");
 		for(int k=0; k<nBestTrace; k++)
@@ -1211,8 +1101,6 @@ nBestTrace=nTrace;
 					String.format("(%d,%d,%d) ", bestTrace1[k]+1, bestTrace2[k]+1, bestTraceLen[k]));
 
 
-
-		//      }
 
 		afpChain.setCalculationTime(time_q);
 		afpChain.setGapLen(nGaps);
@@ -1251,10 +1139,8 @@ nBestTrace=nTrace;
 		}
 		else {
 			// probably a GLY and no CB was found...
-			//e.printStackTrace();
 		}
 		strBuf[i+pos] = a;
-		pos++;
 
 
 
@@ -1273,7 +1159,6 @@ nBestTrace=nTrace;
 			}
 			is+=winSize;
 		}
-		//sup_str(strBuf1, strBuf2, bestTracesN[ir]*winSize, d_);
 		double rmsdNew=calc_rmsd(strBuf1, strBuf2, bestTracesN[ir]*winSize, true, false);
 		return rmsdNew;
 
@@ -1301,9 +1186,7 @@ nBestTrace=nTrace;
 			is+=winSize;
 		}
 
-		//sup_str(strBuf1, strBuf2, nBestTrace*winSize, d_);
 		double rmsdNew=calc_rmsd(strBuf1, strBuf2, nBestTrace*winSize, true, false);
-		//afpChain.setTotalRmsdIni(rmsdNew);
 
 
 		if ( isPrint){
@@ -1337,9 +1220,6 @@ nBestTrace=nTrace;
 	private int optimizeSuperposition(AFPChain afpChain, int nse1, int nse2, int strLen, double rmsd, Atom[] ca1, Atom[] ca2,int nGaps,
 			Atom[] strBuf1, Atom[] strBuf2 ) throws StructureException {
 
-		//System.out.println("optimizing Superimposition...");
-
-		//nAtom=strLen;
 		// optimization on superposition
 		Atom[] ca3=new Atom[nse2];
 
@@ -1383,17 +1263,6 @@ nBestTrace=nTrace;
 
 					double dist = getDistanceWithSidechain(ca1[ise1], ca3[ise2]);
 					mat[ise1][ise2] = oRmsdThr - dist;
-
-					//double distold = Calc.getDistance(ca1[ise1],ca3[ise2]);
-					//double scoreOld  = oRmsdThr - distold ;
-					//mat[ise1][ise2] = scoreOld;
-					//mat[ise1][ise2] = oRmsdThr - Calc.getDistance(ca1[ise1],ca3[ise2]);
-
-					//if ( counter == 0 &&  ise1 == ise2) {
-
-					// System.out.println("mat[" + ise1 + "][" + ise2 + "] " + mat[ise1][ise2] + " scoreOld:" + scoreOld + " oRmsdThr: " + oRmsdThr +" dist: " + dist + " distold:" + distold );
-					// }
-
 
 				}
 			}
@@ -1447,19 +1316,15 @@ nBestTrace=nTrace;
 
 			if(nAtom<4) continue;
 
-			//sup_str(strBuf1, strBuf2, nAtom, _d);
 			// here we don't store the rotation matrix for the user!
 			rmsd= calc_rmsd(strBuf1, strBuf2, nAtom,false, false);
 			if ( isPrint )
 				System.out.println("iter: " + counter + " nAtom " + nAtom + " rmsd: " + rmsd);
-			//afpChain.setTotalRmsdOpt(rmsd);
-			//System.out.println("rmsd: " + rmsd);
 
 			if(nAtom >= strLen * 0.95 && !isRmsdLenAssigned) {
 				rmsdLen=rmsd;
 				isRmsdLenAssigned=true;
 			}
-			//System.out.println(String.format("nAtom %d %d rmsd %.1f", nAtom, nAtomPrev, rmsd));
 
 
 			afpChain.setBlockRmsd(new double[]{rmsd});
@@ -1475,7 +1340,6 @@ nBestTrace=nTrace;
 
 
 
-		//System.out.println("done optimizing");
 		/*
 		nAtom=0; nGaps=0;
 		for(int ia=0; ia<lcmp; ia++)
@@ -1497,7 +1361,6 @@ nBestTrace=nTrace;
 		boolean newBestTrace=true;
 		for(int ia=0; ia<alignmentPositionOrLength; ia++) {
 			if(align_se1[ia]!=-1 && align_se2[ia]!=-1) {
-				//System.out.println(" " +align_se1[ia] + " " + align_se2[ia]);
 
 				if(newBestTrace) {
 					bestTrace1[nBestTrace]=align_se1[ia];
@@ -1570,9 +1433,6 @@ nBestTrace=nTrace;
 		}
 		max = origM.getArray();
 
-		//SymmetryTools.showMatrix((Matrix)origM.clone(), "in optimizer "  + loopCount  );
-		//SymmetryTools.showMatrix(origM, "iteration  matrix " + loopCount + " after");
-
 		return max;
 	}
 
@@ -1612,29 +1472,9 @@ nBestTrace=nTrace;
 		brk_flg = notifyBreakFlagListener(brk_flg);
 
 		// ge = true here...
-		/*
-		  for(i=0; i<nSeq1; i++)
-		   {
-		     printf("\n");
-		     for(j=0; j<nSeq2; j++)
-		       {
-			 printf("%4d", (int)(*(mat[i]+j)*10));
-		       }
-		   }
-		 printf("\n\n\n");
-		 */
 		int[][] tracebackMatrix1 = new int[nSeq1][nSeq2];
 		int[][] tracebackMatrix2 = new int[nSeq1][nSeq2];
 
-		//		System.out.println("===== " + mat[0][0]);
-		//		for ( i = 39 ; i < 42 ;i ++){
-		//			//System.out.print(" " + i + " ");
-		//			for (  j = 155 ; j < 157 ; j++) {
-		//				System.out.print(String.format("[%s %s %.2f] ",i,j,mat[i][j]));
-		//			}
-		//			System.out.println();
-		//		}
-		//		System.out.println("----");
 		//
 		//		for ( i = 69 ; i < 72 ;i ++){
 		//			//System.out.println(" " + i + " ");
@@ -1680,7 +1520,6 @@ nBestTrace=nTrace;
 					{
 						sum=sum_brk;
 						brk_flg[i][j]=true;
-						//System.out.println("break at: " + i + " " + j);
 					}
 					mat[i][j]=sum;
 				}
@@ -1770,9 +1609,6 @@ nBestTrace=nTrace;
 
 		// ok we got the maximum score in sum_ret and the start position in iStart, jStart
 
-		//System.out.println("start at " + is + "  " + js);
-		//for(k=0; k<is; k++) align1[k]=-1;
-		//for(k=0; k<js; k++) align2[k]=-1;
 		// no nc-end penalty - end
 		int prevGapEnd = -1;
 		//
@@ -1816,7 +1652,6 @@ nBestTrace=nTrace;
 				}
 			}
 
-			//boolean doubleGap = false;
 			boolean gapPosition = false;
 			if ( i != iMax || j != jMax ) {
 				int l1 = iMax - i;
@@ -1833,19 +1668,7 @@ nBestTrace=nTrace;
 				if ( prevGapEnd == alignmentPositionOrLength -1){
 					// double gap!
 					System.out.println( "  !! FOUND DOUBLE GAP AT: "+  alignmentPositionOrLength + " | "+ i+ " " + iMax + " " + j + " " + jMax + " " + String.format("%f", mat[i][j]) + " " +   getTraceBack(tracebackMatrix1,tracebackMatrix2,i,j));
-					//doubleGap = true;
 
-					//										if ( i != iMax){
-					//											int pos = align_se1[ alignmentPositionOrLength -1];
-					//											align_se1[ alignmentPositionOrLength -1] = -1;
-					//											align_se1[ alignmentPositionOrLength ] = pos;
-					//											align_se2[ alignmentPositionOrLength ] = -1;
-					//										} else {
-					//											int pos = align_se2[ alignmentPositionOrLength -1];
-					//											align_se2[ alignmentPositionOrLength -1] = -1;
-					//											align_se2[ alignmentPositionOrLength ] = pos;
-					//											align_se1[ alignmentPositionOrLength ] = -1;
-					//										}
 					//
 					//										alignmentPositionOrLength++;
 				}
@@ -1853,7 +1676,6 @@ nBestTrace=nTrace;
 
 
 
-			//System.out.println(" iMax " + iMax + " jMax " +  jMax);
 			// set the gap positions:
 			//lcmp:53 i:41 j:173 imax:70 jmax:173
 			System.out.println(String.format("  lcmp:%d i:%d j:%d imax:%d jmax:%d score: %.2f",alignmentPositionOrLength,i,j, iMax, jMax, mat[iMax][jMax]));
@@ -1886,7 +1708,6 @@ nBestTrace=nTrace;
 			alignmentPositionOrLength++;
 
 			if(brk_flg[i][j]) {
-				//System.out.println("hit break flag at: " + i + "  " + j + " sum " + sum_ret + " lcmp " + alignmentPositionOrLength);
 				break;
 
 			}
@@ -1926,7 +1747,6 @@ nBestTrace=nTrace;
 		for(int l=0; l<nse2; l++) {
 			Atom a = caA[l];
 			Group g = (Group)a.getGroup().clone();
-			//Group g = (Group)a.getParent();
 
 			Calc.rotate( g, m);
 			Calc.shift(  g, shift);
@@ -1934,22 +1754,6 @@ nBestTrace=nTrace;
 		}
 	}
 
-	//void rot_mol(XYZ *molA, XYZ *molB, int nAtom, double d_[20] ) {
-	//			  double dx, dy, dz;
-	//			  for(int l=0; l<nAtom; l++) {
-	//			    if(molA[l].X<1e10) {
-	//			      dx=molA[l].X;
-	//			      dy=molA[l].Y;
-	//			      dz=molA[l].Z;
-	//			      molB[l].X=dx*d_[0]+dy*d_[1]+dz*d_[2]+d_[9];
-	//			      molB[l].Y=dx*d_[3]+dy*d_[4]+dz*d_[5]+d_[10];
-	//			      molB[l].Z=dx*d_[6]+dy*d_[7]+dz*d_[8]+d_[11];
-	//			    }
-	//			    else {
-	//			      molB[l]=molA[l];
-	//			    }
-	//			  }
-	//			}
 	//
 
 
@@ -1987,8 +1791,6 @@ nBestTrace=nTrace;
 
 		//Calc.rotate(a,r);
 		//Calc.shift(a,t);
-		//		if ( show){
-		//			StructureAlignmentJmol jmol = new StructureAlignmentJmol();
 		//
 		//			jmol.setAtoms(cod1);
 		//			jmol.evalString("select * ; wireframe off; spacefill off;  backbone on; color chain; select ligand;color cpk; wireframe 40;spacefill 120;  ");
@@ -2208,7 +2010,6 @@ nBestTrace=nTrace;
 	public void convertAfpChain(AFPChain afpChain, Atom[] ca1, Atom[] ca2) {
 
 		afpChain.setBlockNum(1);
-		//afpChain.setAlignScore(z);
 		Matrix[] m ;
 
 		if ( r != null ) {
@@ -2231,7 +2032,6 @@ nBestTrace=nTrace;
 
 		int nse1 = ca1.length;
 		int nse2 = ca2.length;
-		//System.out.println("dist1 :" + dist1.length + " " + dist2.length);
 
 		if ( nse1 > 0 && dist1.length > 0 )
 			afpChain.setDisTable1(new Matrix(dist1));
@@ -2257,7 +2057,6 @@ nBestTrace=nTrace;
 
 			// no gap
 			if(align_se1[ia]!=-1 && align_se2[ia]!=-1) {
-				//System.out.println("ia " + ia + " pos " + pos + " "  + align_se1[ia] + " " + align_se2[ia]);
 				optAln[0][0][pos] = align_se1[ia];
 				optAln[0][1][pos] = align_se2[ia];
 
@@ -2311,8 +2110,6 @@ nBestTrace=nTrace;
 			afpChain.setIdentity(0);
 			afpChain.setSimilarity(0);
 		}
-
-		//AFPAlignmentDisplay.getAlign( afpChain,ca1,ca2);
 
 	}
 

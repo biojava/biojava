@@ -182,7 +182,6 @@ public class Gotoh {
 			int val = aligmat[rowCount-k][colCount].getValue();
 			if ( val>currentCell.getValue()){
 				currentCell.setValue(val);
-				//System.out.println("setting row to " + (rowCount ) );
 				currentCell.setRow((short)(rowCount-k ));
 				currentCell.setCol((short)(colCount  ));
 			}

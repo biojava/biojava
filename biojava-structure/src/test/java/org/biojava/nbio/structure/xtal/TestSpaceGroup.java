@@ -89,12 +89,6 @@ public class TestSpaceGroup {
 								 Math.abs(diffz)<0.000001)
 								 )) {
 
-							//System.out.printf("DIFF NOT 0: \n" +
-							//		" primitive (%5.2f,%5.2f,%5.2f), multiple (%5.2f,%5.2f,%5.2f), difference (%5.2f,%5.2f,%5.2f)\n",
-							//		primitive.x, primitive.y, primitive.z,
-							//		cellTransl.x ,cellTransl.y, cellTransl.z,
-							//		diffx, diffy, diffz);
-
 							// they are positive and not larger than 1
 							Assert.assertFalse(diffx>1 && diffx<0);
 							Assert.assertFalse(diffy>1 && diffy<0);
@@ -201,6 +195,8 @@ public class TestSpaceGroup {
 					case 6:
 						Assert.assertEquals(Math.PI/3.0, axisAngle.angle, DELTA);
 						break;
+					default:
+						Assert.fail("Unexpected fold type " + foldType);
 					}
 
 				} else { // i.e. determinant -1
@@ -229,7 +225,8 @@ public class TestSpaceGroup {
 						// no glide planes
 						Assert.assertTrue(ct.getTranslScrewComponent().epsilonEquals(new Vector3d(0,0,0), DELTA));
 						break;
-
+					default:
+						Assert.fail("Unexpected fold type " + foldType);
 					}
 
 				}

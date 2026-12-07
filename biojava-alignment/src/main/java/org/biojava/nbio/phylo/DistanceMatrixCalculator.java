@@ -389,7 +389,6 @@ public class DistanceMatrixCalculator {
 			MultipleSequenceAlignment<C, D> msa) {
 
 		// Need to import PAM1 matrix to biojava TODO
-		//SubstitutionMatrix<AminoAcidCompound> PAM1 = SubstitutionMatrixHelper.getPAM250();
 
 		throw new IllegalStateException("PAM ML distance calculation not implemented!");
 	}

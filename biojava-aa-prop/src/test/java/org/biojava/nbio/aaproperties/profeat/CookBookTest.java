@@ -20,67 +20,79 @@
  */
 package org.biojava.nbio.aaproperties.profeat;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.util.Map;
+
 import org.biojava.nbio.aaproperties.profeat.IProfeatProperties.ATTRIBUTE;
 import org.biojava.nbio.aaproperties.profeat.IProfeatProperties.DISTRIBUTION;
 import org.biojava.nbio.aaproperties.profeat.IProfeatProperties.GROUPING;
 import org.biojava.nbio.aaproperties.profeat.IProfeatProperties.TRANSITION;
-import org.biojava.nbio.aaproperties.profeat.ProfeatProperties;
-//import org.junit.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.junit.Test;
 
-import java.util.Map;
-
+/**
+ * The PROFEAT examples from the BioJava cookbook, with checks on their results.
+ */
 public class CookBookTest {
 
-	private final static Logger logger = LoggerFactory.getLogger(CookBookTest.class);
+	private static final String SEQUENCE = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
+	private static final double DELTA = 1e-9;
 
-	// TODO there's no assertions here, i.e. this is not a test! must fix! For the moment removed test tags - JD 2016-03-08
-
+	@Test
 	public void shortExample1() throws Exception{
 		/*
 		 * Composition
 		 */
-		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
-		Map<ATTRIBUTE, Map<GROUPING, Double>> attribute2Grouping2Double = ProfeatProperties.getComposition(sequence);
+		Map<ATTRIBUTE, Map<GROUPING, Double>> attribute2Grouping2Double = ProfeatProperties.getComposition(SEQUENCE);
+		assertEquals(ATTRIBUTE.values().length, attribute2Grouping2Double.size());
 		for(ATTRIBUTE a:attribute2Grouping2Double.keySet()){
-			logger.info("======={}=======", a);
-			logger.info("GROUP1 = {}", attribute2Grouping2Double.get(a).get(GROUPING.GROUP1));
-			logger.info("GROUP2 = {}", attribute2Grouping2Double.get(a).get(GROUPING.GROUP2));
-			logger.info("GROUP3 = {}", attribute2Grouping2Double.get(a).get(GROUPING.GROUP3));
+			Map<GROUPING, Double> g = attribute2Grouping2Double.get(a);
+			assertEquals(a.toString(), 1.0, g.get(GROUPING.GROUP1) + g.get(GROUPING.GROUP2) + g.get(GROUPING.GROUP3), DELTA);
 		}
+		// charge: 6 positive (4 K, 1 R, 1 H), 8 negative (4 D, 4 E), the rest neutral, out of 70
+		Map<GROUPING, Double> charge = attribute2Grouping2Double.get(ATTRIBUTE.CHARGE);
+		assertEquals(6.0 / 70, charge.get(GROUPING.GROUP1), DELTA);
+		assertEquals(56.0 / 70, charge.get(GROUPING.GROUP2), DELTA);
+		assertEquals(8.0 / 70, charge.get(GROUPING.GROUP3), DELTA);
 	}
 
-
+	@Test
 	public void shortExample2() throws Exception{
 		/*
 		 * Transition
 		 */
-		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
-		Map<ATTRIBUTE, Map<TRANSITION, Double>> attribute2Transition2Double = ProfeatProperties.getTransition(sequence);
+		Map<ATTRIBUTE, Map<TRANSITION, Double>> attribute2Transition2Double = ProfeatProperties.getTransition(SEQUENCE);
+		assertEquals(ATTRIBUTE.values().length, attribute2Transition2Double.size());
 		for(ATTRIBUTE a:attribute2Transition2Double.keySet()){
-			logger.info("======={}=======", a);
-			logger.info("1<=>1 = {}", attribute2Transition2Double.get(a).get(TRANSITION.BETWEEN_11));
-			logger.info("2<=>2 = {}", attribute2Transition2Double.get(a).get(TRANSITION.BETWEEN_22));
-			logger.info("3<=>3 = {}", attribute2Transition2Double.get(a).get(TRANSITION.BETWEEN_33));
-			logger.info("1<=>2 = {}", attribute2Transition2Double.get(a).get(TRANSITION.BETWEEN_12));
-			logger.info("1<=>3 = {}", attribute2Transition2Double.get(a).get(TRANSITION.BETWEEN_13));
-			logger.info("2<=>3 = {}", attribute2Transition2Double.get(a).get(TRANSITION.BETWEEN_23));
+			// the transitions cover all 69 adjacent pairs
+			double sum = attribute2Transition2Double.get(a).values().stream().mapToDouble(Double::doubleValue).sum();
+			assertEquals(a.toString(), 1.0, sum, DELTA);
 		}
+		// no two positively charged residues are adjacent
+		assertEquals(0.0, attribute2Transition2Double.get(ATTRIBUTE.CHARGE).get(TRANSITION.BETWEEN_11), DELTA);
 	}
 
-
+	@Test
 	public void shortExample3() throws Exception{
 		/*
 		 * Distribution
 		 */
-		String sequence = "QIKDLLVSSSTDLDTTLVLVNAIYFKGMWKTAFNAEDTREMPFHVTKQESKPVQMMCMNNSFNVATLPAE";
-		Map<ATTRIBUTE , Map<GROUPING, Map<DISTRIBUTION, Double>>> attribute2Grouping2Distribution2Double = ProfeatProperties.getDistributionPosition(sequence);
+		Map<ATTRIBUTE , Map<GROUPING, Map<DISTRIBUTION, Double>>> attribute2Grouping2Distribution2Double = ProfeatProperties.getDistributionPosition(SEQUENCE);
+		assertEquals(ATTRIBUTE.values().length, attribute2Grouping2Distribution2Double.size());
 		for(ATTRIBUTE a:attribute2Grouping2Distribution2Double.keySet()){
-			logger.info("======={}=======", a);
-			logger.info("GROUP1 = {}", attribute2Grouping2Distribution2Double.get(a).get(GROUPING.GROUP1));
-			logger.info("GROUP2 = {}", attribute2Grouping2Distribution2Double.get(a).get(GROUPING.GROUP2));
-			logger.info("GROUP3 = {}", attribute2Grouping2Distribution2Double.get(a).get(GROUPING.GROUP3));
+			for (GROUPING g : GROUPING.values()) {
+				Map<DISTRIBUTION, Double> d = attribute2Grouping2Distribution2Double.get(a).get(g);
+				String what = a + " " + g + " " + d;
+				// positions of the first, 25%, 50%, 75% and last residue of a group can only increase
+				assertTrue(what, d.get(DISTRIBUTION.FIRST) <= d.get(DISTRIBUTION.FIRST25));
+				assertTrue(what, d.get(DISTRIBUTION.FIRST25) <= d.get(DISTRIBUTION.FIRST50));
+				assertTrue(what, d.get(DISTRIBUTION.FIRST50) <= d.get(DISTRIBUTION.FIRST75));
+				assertTrue(what, d.get(DISTRIBUTION.FIRST75) <= d.get(DISTRIBUTION.ALL));
+				assertTrue(what, d.get(DISTRIBUTION.ALL) <= 1.0);
+			}
 		}
+		// the last negatively charged residue is the final E
+		assertEquals(1.0, attribute2Grouping2Distribution2Double.get(ATTRIBUTE.CHARGE).get(GROUPING.GROUP3).get(DISTRIBUTION.ALL), DELTA);
 	}
 }

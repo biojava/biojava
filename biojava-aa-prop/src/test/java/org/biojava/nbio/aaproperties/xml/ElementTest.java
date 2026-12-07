@@ -20,9 +20,11 @@
  */
 package org.biojava.nbio.aaproperties.xml;
 
+import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
 import org.junit.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
@@ -34,7 +36,6 @@ import java.util.List;
 
 public class ElementTest {
 
-	private final static Logger logger = LoggerFactory.getLogger(ElementTest.class);
 
 	@Test
 	public void generateSchema() throws JAXBException, IOException{
@@ -42,6 +43,8 @@ public class ElementTest {
 		outputFile.deleteOnExit();
 		JAXBContext context = JAXBContext.newInstance(ElementTable.class);
 		context.generateSchema(new SchemaGenerator(outputFile.toString()));
+		String schema = new String(Files.readAllBytes(outputFile.toPath()), StandardCharsets.UTF_8);
+		assertTrue(schema, schema.contains("\"elementTable\""));
 	}
 
 	@Test
@@ -51,9 +54,11 @@ public class ElementTest {
 		JAXBContext jc = JAXBContext.newInstance(iTable.getClass());
 		Unmarshaller u = jc.createUnmarshaller();
 		iTable = (ElementTable)u.unmarshal(new FileInputStream("./src/main/resources/ElementMass.xml" ) );
-		for(Element e:iTable.getElement()){
-			logger.debug("Element: {}", e);
-		}
+		iTable.populateMaps();
+		assertEquals(82, iTable.getElement().size());
+		assertEquals(12.0107, iTable.getElement("Carbon").getMass(), 1e-6);
+		assertEquals(207.2, iTable.getElement("Lead").getMass(), 1e-6);
+		assertEquals(2.0141017778, iTable.getIsotope("Deuterium").getMass(), 1e-9);
 	}
 
 	@Test
@@ -769,13 +774,16 @@ public class ElementTest {
 		StringWriter sw = new StringWriter();
 		// marshall the object to XML
 		marshaller.marshal(iTable, sw);
-		// print it out for this example
-		logger.debug("Marshal to file: {}", sw.toString());
-		File outputFile = new File(System.getProperty("java.io.tmpdir"),"ElementMass.xml");
-		outputFile.deleteOnExit();
-		BufferedWriter output = new BufferedWriter(new FileWriter(outputFile));
-		output.write(sw.toString());
-		output.close();
+
+		// the generated table must read back and match the shipped ElementMass.xml
+		ElementTable generated = (ElementTable) context.createUnmarshaller().unmarshal(new StringReader(sw.toString()));
+		ElementTable shipped = (ElementTable) context.createUnmarshaller().unmarshal(new File("./src/main/resources/ElementMass.xml"));
+		generated.populateMaps();
+		shipped.populateMaps();
+		assertEquals(shipped.getElement().size(), generated.getElement().size());
+		for (Element e : shipped.getElement()) {
+			assertEquals("mass of " + e.getName(), e.getMass(), generated.getElement(e.getName()).getMass(), 1e-9);
+		}
 	}
 
 }

@@ -388,7 +388,6 @@ public class UncompressInputStream extends FilterInputStream {
 	@Override
 	public synchronized int available() throws IOException {
 		if (eof) return 0;
-		// the old code was:    return in.available();
 		// it fails because this.read() can return bytes
 		// even after in.available()  is zero
 		// -- zweibieren

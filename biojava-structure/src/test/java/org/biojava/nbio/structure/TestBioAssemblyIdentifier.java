@@ -50,7 +50,7 @@ public class TestBioAssemblyIdentifier {
 		// No second
 		id = new BioAssemblyIdentifier("BIO:2ehz:2");
 		try {
-			s = cache.getStructure(id);
+			cache.getStructure(id);
 			fail("Expected exception for invalid assembly number");
 		} catch( StructureException e) {}
 		// AU

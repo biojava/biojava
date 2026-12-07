@@ -21,6 +21,7 @@
 package org.biojava.nbio.genome.io.fastq;
 
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -60,5 +61,8 @@ final class SolexaFastqWriterTest
 			.build();
 
 		writer.append(appendable, invalid);
+
+		String converted = invalid.convertTo(FastqVariant.FASTQ_SOLEXA).getQuality();
+		assertEquals("@description\nsequence\n+\n" + converted + "\n", appendable.toString());
 	}
 }

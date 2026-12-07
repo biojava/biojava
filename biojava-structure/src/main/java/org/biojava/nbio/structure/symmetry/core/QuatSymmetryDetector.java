@@ -542,7 +542,6 @@ public class QuatSymmetryDetector {
 				// parameter.
 				double cRmsd = rotationGroup.getScores().getRmsd();
 				double hRmsd = helixLayers.getScores().getRmsd();
-				// System.out.println("cRMSD: " + cRmsd + " hRMSD: " + hRmsd);
 				double deltaRmsd = hRmsd - cRmsd;
 				if ("C1".equals(symmetry)
 						|| (!"C1".equals(symmetry) && deltaRmsd <= parameters

@@ -258,11 +258,7 @@ public class StockholmFileParser {
 	private static final String GC_MODEL_MASK = "MM";
 
 	private StockholmStructure stockholmStructure;
-	// private boolean endFile = false;
 
-	// private static final int STATUS_OUTSIDE_FILE = 0;
-	// private static final int STATUS_INSIDE_FILE = 10;
-	// private static final int STATUS_IN_SEQUENCE = 20;
 	//
 	// private int status=STATUS_OUTSIDE_FILE;
 
@@ -458,15 +454,6 @@ public class StockholmFileParser {
 						handleResidueAnnotation(seqName, featureName, value);
 					}
 				} else if (line.startsWith("# STOCKHOLM")) { // it is the header line
-					// if (status == STATUS_OUTSIDE_FILE) {
-					// status = STATUS_INSIDE_FILE;
-					// String[] header = line.split("\\s+");
-					// this.stockholmStructure = new StockholmStructure();
-					// this.stockholmStructure.getFileAnnotation().setFormat(header[1]);
-					// this.stockholmStructure.getFileAnnotation().setVersion(header[2]);
-					// } else {
-					// throw new ParserException("Uexpected Format line: [" + line + "]");
-					// }
 					String[] header = line.split("\\s+");
 					this.stockholmStructure = new StockholmStructure();
 					this.stockholmStructure.getFileAnnotation().setFormat(header[1]);
@@ -474,13 +461,12 @@ public class StockholmFileParser {
 				} else if ("//".equals(line.trim())) {
 					// status = STATUS_OUTSIDE_FILE;
 					break;// should we just break immediately or jump next empty lines?
-				} else /* if (!line.startsWith("#")) */{
+				} else {
 					// most probably This line corresponds to a sequence. Something like:
 					// O83071/192-246 MTCRAQLIAVPRASSLAEAIACAQKMRVSRVPVYERS
 					// N.B. as long as we don't check the status now, it is somehow error prone
 					handleSequenceLine(line);
 					// //============removed status==========================
-					// if (status == STATUS_IN_SEQUENCE) {
 					// // This line corresponds to a sequence. Something like:
 					// // O83071/192-246 MTCRAQLIAVPRASSLAEAIACAQKMRVSRVPVYERS
 					// handleSequenceLine(line);
@@ -579,8 +565,6 @@ public class StockholmFileParser {
 			stockholmStructure.getFileAnnotation().setGFNumSequences(value);
 		} else if (featureName.equals(GF_DB_COMMENT)) {
 			stockholmStructure.getFileAnnotation().setGFDBComment(value);
-			// } else if (featureName.equals(GF_DB_REFERENCE)) {
-			// stockholmStructure.getFileAnnotation().addDBReference(value);
 		} else if (featureName.equals(GF_REFERENCE_COMMENT)) {
 			stockholmStructure.getFileAnnotation().setGFRefComment(value);
 		} else if (featureName.equals(GF_REFERENCE_NUMBER)) {

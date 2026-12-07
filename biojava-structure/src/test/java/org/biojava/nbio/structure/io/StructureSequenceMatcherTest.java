@@ -94,24 +94,6 @@ public class StructureSequenceMatcherTest {
 
 		Assert.assertTrue(seq1.length() == pdbNum1.length);
 
-		/*// report some stats
-		System.out.println("The SEQRES and ATOM information is available via the chains:");
-		int modelnr = 0 ; // also is 0 if structure is an XRAY structure.
-		List<Chain> chains = struct1.getChains(modelnr);
-		for (Chain cha:chains){
-			List<Group> agr = cha.getAtomGroups(GroupType.AMINOACID);
-			List<Group> hgr = cha.getAtomGroups(GroupType.HETATM);
-			List<Group> ngr = cha.getAtomGroups(GroupType.NUCLEOTIDE);
-
-			System.out.print("chain: >"+cha.getChainID()+"<");
-			System.out.print(" length SEQRES: " +cha.getSeqResLength());
-			System.out.print(" length ATOM: " +cha.getAtomLength());
-			System.out.print(" aminos: " +agr.size());
-			System.out.print(" hetatms: "+hgr.size());
-			System.out.println(" nucleotides: "+ngr.size());
-		}
-		System.out.println(prot.toString());
-		*/
 	}
 
 	@Test
@@ -153,7 +135,6 @@ public class StructureSequenceMatcherTest {
 			Assert.assertEquals("Wrong PDB number at pos " + res, pdbNum1[res], resnum.toString());
 			Assert.assertEquals("Wrong Amino acid at pos " + res,
 					Character.valueOf(seq1.charAt(res)), aa);
-			//System.out.format("%4d %.5s %s\n", res,resnum.toString(),aa.toString());
 		}
 	}
 

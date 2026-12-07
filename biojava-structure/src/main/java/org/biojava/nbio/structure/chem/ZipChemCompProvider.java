@@ -137,7 +137,6 @@ public class ZipChemCompProvider implements ChemCompProvider{
     private ChemComp downloadAndAdd(String recordName){
         final ChemComp cc = m_dlProvider.getChemComp(recordName);
 
-        // final File [] files = finder(m_tempDir.resolve("chemcomp").toString(), "cif.gz");
         final File [] files = new File[1];
         Path cif = m_tempDir.resolve("chemcomp").resolve(recordName + ".cif.gz");
         files[0] = cif.toFile();
@@ -238,22 +237,6 @@ public class ZipChemCompProvider implements ChemCompProvider{
          * and so, cannot use the properties map to describe need to create
          * a new zip archive.  ZipChemCompProvider.initilizeZip to creates the
          * missing zip file */
-
-		/*
-		// convert the filename to a URI
-		String uriString = "jar:file:" + zipFile.toUri().getPath();
-		final URI uri = URI.create(uriString);
-
-		// if filesystem doesn't exist, create one.
-		final Map<String, String> env = new HashMap<>();
-		// Create a new zip if one isn't present.
-		if (!zipFile.toFile().exists()) {
-			System.out.println("Need to create " + zipFile.toString());
-		}
-		env.put("create", String.valueOf(!zipFile.toFile().exists()));
-		// Specify the encoding as UTF -8
-		env.put("encoding", "UTF-8");
-		*/
 
         // Copy in each file.
         // Don't remove the (ClassLoader) cast! It is required for openjdk 11.

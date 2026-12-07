@@ -151,11 +151,6 @@ public class MultipleSequenceAlignment<S extends Sequence<C>, C extends Compound
 	@Override
 	public String toString(StringFormat format) {
 		switch (format) {
-		case ALN:
-		case CLUSTALW:
-		default:
-			return toString(60, String.format("CLUSTAL W MSA from BioJava%n%n"), IOUtils.getIDFormat(sequences) +
-					"   ", true, false, true, false);
 		case FASTA:
 			return toString(60, null, ">%s%n", false, false, false, false);
 		case GCG:
@@ -164,6 +159,11 @@ public class MultipleSequenceAlignment<S extends Sequence<C>, C extends Compound
 					false);
 		case PDBWEB:
 			return toString(60, null, "%s", true, false, true, true);
+		case ALN:
+		case CLUSTALW:
+		default:
+			return toString(60, String.format("CLUSTAL W MSA from BioJava%n%n"), IOUtils.getIDFormat(sequences) +
+					"   ", true, false, true, false);
 		}
 	}
 
@@ -304,7 +304,7 @@ public class MultipleSequenceAlignment<S extends Sequence<C>, C extends Compound
 		if (idFormat != null) {
 			AccessionID ac1 = sequences.get(0).getAccession();
 			String id1 = (ac1 == null) ? "null" : ac1.getID();
-			id1 = id1.replaceAll("\\.", " ");
+			id1 = id1.replace(".", " ");
 			s.append(String.format(idFormat, id1));
 		}
 

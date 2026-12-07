@@ -64,7 +64,7 @@ public class OperatorResolver {
 		String expression = operatorExpression.trim();
 
 		// remove single quotes, i.e. '(1-49)' in 1CGM
-		expression = expression.replaceAll("'", "");
+		expression = expression.replace("'", "");
 
 		if (BioAssemblyTools.isUnaryExpression(expression)) {
 			unaryOperators = BioAssemblyTools.parseUnaryOperatorExpression(expression);
@@ -72,7 +72,6 @@ public class OperatorResolver {
 			binaryOperators = BioAssemblyTools.parseBinaryOperatorExpression(expression);
 		}
 
-		//System.out.println("OperatorResolver: unary: " + unaryOperators + " | binary: " + binaryOperators);
 	}
 
 

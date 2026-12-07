@@ -26,7 +26,6 @@ package org.biojava.nbio.structure.scop;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
@@ -88,7 +87,6 @@ public class ScopInstallation implements LocalScopDatabase {
 	public static final String SCOP_DOWNLOAD = "https://scop.berkeley.edu/downloads/parse/";
 	public static final String SCOP_DOWNLOAD_ALTERNATE = "https://scop.berkeley.edu/downloads/parse/";
 
-	//public static final String NEWLINE = System.getProperty("line.separator");
 	public static final String FILESPLIT = System.getProperty("file.separator");
 
 	private String cacheLocation ;
@@ -241,8 +239,6 @@ public class ScopInstallation implements LocalScopDatabase {
 		List<ScopNode> tree = new ArrayList<>();
 		while (node != null){
 
-			//System.out.println("This node: sunid:" + node.getSunid() );
-			//System.out.println(getScopDescriptionBySunid(node.getSunid()));
 			node = getScopNode(node.getParentSunid());
 			if ( node != null)
 				tree.add(node);
@@ -488,8 +484,11 @@ public class ScopInstallation implements LocalScopDatabase {
 		int counter = 0;
 		String line;
 		while ((line = buffer.readLine ()) != null) {
-			if (line.startsWith("#")) continue;
+			if (line.startsWith("#") || line.trim().isEmpty()) continue;
 			String[] parts = line.split("!");
+			if (parts.length == 0) {
+				throw new IOException("Malformed SCOP comments line, no sunid: " + line);
+			}
 			int sunId = Integer.parseInt(parts[0].trim());
 			if (parts.length == 1) {
 				commentsMap.put(sunId, new ArrayList<String>(1));

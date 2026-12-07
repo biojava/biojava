@@ -25,7 +25,6 @@ import org.biojava.nbio.core.sequence.*;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -47,15 +46,6 @@ public class GFF3Writer {
 		for (String key : chromosomeSequenceList.keySet()) {
 			ChromosomeSequence chromosomeSequence = chromosomeSequenceList.get(key);
 			String gff3line = "";
-	//         if(source.length() == 0){
-	//             Collection<GeneSequence> genes = chromosomeSequence.getGeneSequences().values();
-	//             for(GeneSequence gene : genes){
-	//                 source = gene.getSource();
-	//                 break;
-	//             }
-	//         }
-	//         gff3line = key + "\t" + source + "\t" + "size" + "\t" + "1" + "\t" + chromosomeSequence.getBioEnd() + "\t.\t.\t.\tName=" + key + "\r\n";
-	//         outputStream.write(gff3line.getBytes());
 
 			for (GeneSequence geneSequence : chromosomeSequence.getGeneSequences().values()) {
 				gff3line = key + "\t" + geneSequence.getSource() + "\t" + "gene" + "\t" + geneSequence.getBioBegin() + "\t" + geneSequence.getBioEnd() + "\t";

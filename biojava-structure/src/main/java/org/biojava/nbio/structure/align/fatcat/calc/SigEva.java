@@ -140,7 +140,6 @@ public class SigEva
 
 	private int aveLen(int len1, int len2)
 	{
-		//int   len = (int(sqrt(len1 * len2)));
 		//int   len = len1 < len2?len1:len2; //use the minimum length, bad discriment
 		int     len = (int)(0.5 * (len1 + len2));
 		return len;
@@ -200,7 +199,6 @@ public class SigEva
 	//the chaining score is normalized by rmsd, twist and optimal alignment length
 	private double  normScore(double score, double rmsd, int optLen, int r)
 	{
-		//double        score1 = modScore(score, r);
 		double  score1 = score;
 		if(r > 0)       score1 /= Math.sqrt(r + 1);
 		//it is tested that flexible score is more linear relevant to 1/r2 than 1/r

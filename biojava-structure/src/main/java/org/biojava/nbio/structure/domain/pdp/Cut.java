@@ -89,9 +89,6 @@ public class Cut {
 			to = dom.getSegmentAtPos(iseg).getTo();
 			for(k=from;k<to;k++) {
 				contacts[k] = contactsd;
-				/*
-	if(k==392) printf("init contacts = %d\n",contacts[k]);
-				 */
 				size11=size1t+(k-from+1);
 				size22=size2t+(to-k);
 				for(int i=from;i<=k;i++) {
@@ -102,16 +99,10 @@ public class Cut {
 							if(Math.abs(i-j)>4) contacts[k]+=(dist[i][j]);
 					}
 				}
-				/*
-	if(k==392) printf("[from,k]x]iseg,nseg[ = %d\n",contacts[k]);
-				 */
 				for(int i=from;i<=k;i++) {
 					for (int j=k+1;j<=to;j++)
 						if(Math.abs(i-j)>4) contacts[k]+=(dist[i][j]);
 				}
-				/*
-	if(k==392) printf("[from,k]x]k,to[ = %d\n",contacts[k]);
-				 */
 				for(int i=k+1;i<=to;i++) {
 					for(kseg=0;kseg<iseg;kseg++) {
 						from2 = dom.getSegmentAtPos(kseg).getFrom();
@@ -120,9 +111,6 @@ public class Cut {
 							if(Math.abs(i-j)>4) contacts[k]+=(dist[j][i]);
 					}
 				}
-				/*
-	if(k==392) printf("]k,to]x]0,iseg[ = %d\n",contacts[k]);
-				 */
 				size1=Math.min(size11,size22);
 				size2=Math.max(size11,size22);
 				x=Math.min(PDPParameters.MAXSIZE,size1);
@@ -141,15 +129,6 @@ public class Cut {
 				max_contacts[k] = 10*x*y;
 				if(size1>150) max_contacts[k] = 9*x*y;
 				contact_density[k]=contacts[k]/max_contacts[k];
-				/*
-			if(contact_density[k]>2.5) contact_density[k]=2.5;
-				 */
-				/*
-	if(first_cut)
-		if(k==277 && !first_cut)
-		printf("k=%d s1=%d s2=%d x=%f y=%f mc=%d c=%d cd=%f\n",k,size1,size2,x,y,max_contacts[k],contacts[k],contact_density[k]);
-				 */
-				//if(verbose) System.out.println(String.format("%d	%d	%d	%f	%f	%f	%d	%f",k,size1,size2,x,y,max_contacts[k],contacts[k],contact_density[k]));
 				/*
 				 */
 				if(from==0) endsf = PDPParameters.ENDSEND;
@@ -175,10 +154,6 @@ public class Cut {
 
 
 		if(val.first_cut) {
-			/*
-		for(k=from+ENDS;k<to-ENDS;k++)
-			printf("%d	%s	%d	%d	%d	%d	%f\n",k,protein.res[k].type,k-from,to-k,contacts[k],max_contacts[k],contact_density[k]);
-			 */
 			val.AD = average_density;
 			if(verbose) System.out.printf("  --- AD=%f%n", average_density);
 			/*
@@ -194,8 +169,9 @@ public class Cut {
 		k=0;
 
 		/* check double cuts */
-		if ( verbose )
-		System.out.println("  --- checking double cuts up to: " + nclose);
+		if ( verbose ) {
+			System.out.println("  --- checking double cuts up to: " + nclose);
+		}
 		nc=0;
 		for(l=0;l<nclose;l++) {
 
@@ -236,8 +212,6 @@ public class Cut {
 							contacts[nc]+=(dist[i][j]);
 						}
 
-			//System.out.println(String.format("[0,iseg[ - ]iseg,jseg[ : %d\n",contacts[nc]-no));
-
 			//no=contacts[nc];
 			/**********************************************************/
 			/**********************************************************/
@@ -256,7 +230,6 @@ public class Cut {
 			/*************************************************************/
 			/**** contacts between [from,iclose] in iseg and ]iseg,jseg[ ****/
 			if(iseg==jseg) {
-				//System.out.println(" CONTACT:  " + from + " " + iclose[l] + " " + iseg + " " + jseg);
 				for(int i=from;i<=iclose[l];i++) {
 					for (int j=iclose[l]+1;j<=jclose[l];j++) {
 						contacts[nc]+=(dist[i][j]);
@@ -281,7 +254,6 @@ public class Cut {
 				//no=contacts[nc];
 			}
 			else {
-				//System.out.println(" ISEG!=JSEG " + " " + from + " " + iclose[l]);
 				for(int i=from;i<=iclose[l];i++) {
 					for(kseg=iseg+1;kseg<jseg;kseg++)
 						for(int j=dom.getSegmentAtPos(kseg).getFrom();j<dom.getSegmentAtPos(kseg).getTo();j++) {
@@ -323,9 +295,6 @@ public class Cut {
 				for(int i=jclose[l];i<to1;i++)
 					for(kseg=iseg+1;kseg<jseg;kseg++)
 						for(int j=dom.getSegmentAtPos(kseg).getFrom();j<dom.getSegmentAtPos(kseg).getTo();j++) {
-							/*
-						if(iclose[l]==33&&jclose[l]==69&&dist[i][j]) printf("%d %s %d %s %d\n",i,protein.res[i].type,j,protein.res[j].type,dist[i][j]);
-							 */
 							contacts[nc]+=(dist[j][i]);
 						}
 			}
@@ -369,13 +338,6 @@ public class Cut {
 			max_contacts[nc] = x*y*10;
 			if(size1>150) max_contacts[k] = 9*x*y;
 			contact_density[nc]=contacts[nc]/max_contacts[nc];
-			/*
-	if(first_cut)
-			 */
-			//if ( verbose)
-			//	System.out.println("double cut" + l + " " + ca[iclose[l]].getGroup().getType() + " " + iclose[l] + " " + jclose[l] + " " + contacts[nc]+
-			//			" " + max_contacts[nc] + " " + x+ " " + y + " " + size11 + " " + size22 + " " + contact_density[nc] + " " + contact_density[nc]/val.AD );
-			//if(verbose) System.out.println(String.format(" double cut: %d	%s %d %d c=%d mc=%d x=%f y=%f s1=%d s2=%d cd=%f cd/ad=%f\n",l,ca[iclose[l]].getGroup().getType(),iclose[l],jclose[l],contacts[nc],max_contacts[nc],x,y,size11,size22,contact_density[nc],contact_density[nc]/val.AD));
 			if((contact_density[nc]/val.AD+PDPParameters.DBL)<val.s_min&&contact_density[nc]/val.AD+PDPParameters.DBL<PDPParameters.CUT_OFF_VALUE2) {
 				/*
 	printf("________________\n");

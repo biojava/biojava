@@ -130,7 +130,6 @@ public class PdbFileFormat30Test {
 			if (g.getType().equals(GroupType.NUCLEOTIDE)){
 				nr ++;
 			} else {
-				//System.out.println(g.getType() + g.getPDBName());
 			}
 
 		}

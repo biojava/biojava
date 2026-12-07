@@ -65,7 +65,6 @@ public class CeParameters implements ConfigStrucAligParams  {
 	}
 
 	protected ScoringStrategy scoringStrategy;
-	//String[] alignmentAtoms;
 	protected int maxGapSize;
 
 	protected boolean showAFPRanges;
@@ -207,11 +206,9 @@ public class CeParameters implements ConfigStrucAligParams  {
 	public List<String> getUserConfigHelp() {
 		List<String> params =new ArrayList<>();
 		String helpMaxGap = "This parameter configures the maximum gap size G, that is applied during the AFP extension. The larger the value, the longer the calculation time can become, Default value is 30. Set to 0 for no limit. " ;
-		//String helpRmsdThr = "This configures the RMSD threshold applied during the trace of the fragment matrix.";
 		String helpWinSize = "This configures the fragment size m of Aligned Fragment Pairs (AFPs).";
 
 		params.add(helpMaxGap);
-		//params.add(helpRmsdThr);
 		params.add(helpWinSize);
 		params.add("Which scoring function to use: "+CliTools.getEnumValuesAsString(ScoringStrategy.class) );
 		params.add("The maximum RMSD at which to stop alignment optimization. (default: unlimited=99)");
@@ -224,7 +221,6 @@ public class CeParameters implements ConfigStrucAligParams  {
 	public List<String> getUserConfigParameters() {
 		List<String> params = new ArrayList<>();
 		params.add("MaxGapSize");
-		//params.add("RmsdThr");
 		params.add("WinSize");
 		params.add("ScoringStrategy");
 		params.add("MaxOptRMSD");

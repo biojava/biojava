@@ -78,7 +78,6 @@ public class SymmetryAxes {
 		private int order;
 		private SymmetryType symmType;
 		private int level;
-		//private int indexInLevel;
 		private int firstRepeat;
 		private RotationAxis rotAxis;
 
@@ -152,9 +151,6 @@ public class SymmetryAxes {
 //		 * used to distinguish them.
 //		 * @return the index of this axis relative to others at the same level
 //		 */
-//		public int getIndexInLevel() {
-//			return indexInLevel;
-//		}
 //		/**
 //		 *
 //		 * @param indexInLevel the index of this axis relative to others at the same level
@@ -236,13 +232,6 @@ public class SymmetryAxes {
 //	 * @param counts Number of times to apply each axis
 //	 * @return Repeat index
 //	 */
-//	private int getRepeatIndex(int[] counts) {
-//		int repeat = 0;
-//		for(int i = 0; i< counts.length; i++) {
-//			repeat += counts[i]*axes.get(i).getOrder();
-//		}
-//		return repeat;
-//	}
 	/**
 	 * Updates an axis of symmetry, after the superposition changed.
 	 *
@@ -499,14 +488,6 @@ public class SymmetryAxes {
 	}
 
 
-//	public Matrix4d getSymmetryAxis(int level, int axisNum) {
-//		if(level == 0) {
-//			if( axisNum != 0 )
-//				throw new IndexOutOfBoundsException("Axis number out of bounds");
-//			return axes.get(0);
-//		} else {
-//			if( axisNum >= degrees.get(level-1) )
-//				throw new IndexOutOfBoundsException("Axis number out of bounds");
 //			// Convert axisNum into a count of
 //
 //	}

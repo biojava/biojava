@@ -56,7 +56,7 @@ final class FastqParser
 		}
 		if (lineProcessor.getState() != State.DESCRIPTION)
 		{
-			throw new IOException("truncated sequence"); // at line " + lineNumber);
+			throw new IOException("truncated sequence");
 		}
 	}
 

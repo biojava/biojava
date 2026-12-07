@@ -82,8 +82,6 @@ import java.io.InputStream;
  */
 public class PDBFileReader extends LocalPDBDirectory {
 
-	//private static final Logger logger = LoggerFactory.getLogger(PDBFileReader.class);
-
 	public static final String[] PDB_SPLIT_DIR    = new String[]{"data","structures","divided" ,"pdb"};
 	public static final String[] PDB_OBSOLETE_DIR = new String[]{"data","structures","obsolete","pdb"};
 

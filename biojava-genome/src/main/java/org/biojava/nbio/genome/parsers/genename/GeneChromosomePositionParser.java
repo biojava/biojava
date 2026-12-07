@@ -119,8 +119,6 @@ public class GeneChromosomePositionParser {
 		g.setExonStarts(getIntegerList(exonStarts));
 		g.setExonEnds(getIntegerList(exonEnds));
 
-		//System.out.println(line);
-		//System.out.println(Arrays.asList(spl) + " " + spl.length);
 		return g;
 	}
 

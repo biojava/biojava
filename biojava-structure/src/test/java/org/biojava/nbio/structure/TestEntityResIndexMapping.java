@@ -225,7 +225,6 @@ public class TestEntityResIndexMapping {
 
 
 		// this will not work without setAlignSeqRes, since the mapping happens in SeqRes2AtomAligner
-		//s = getStructure("3ddo_raw_trunc_seqres.pdb.gz", false);
 
 
 

@@ -118,8 +118,6 @@ public class TestParseMmCIFFeatures {
 		assertNotNull(b);
 		assertNotNull(bAltG);
 
-		//System.out.println(g);
-		//System.out.println(altG);
 		assertSame(g.getAtom("SG") , b.getAtomA());
 		assertSame(altG.getAtom("SG"), bAltG.getAtomA());
 		assertSame(g2.getAtom("SG"), b.getAtomB());

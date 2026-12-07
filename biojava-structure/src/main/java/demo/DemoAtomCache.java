@@ -81,7 +81,6 @@ public class DemoAtomCache {
 			} catch (Exception e){
 				// something crazy happened...
 				System.err.println("Can't load structure " + pdbID + " reason: " + e.getMessage());
-				//e.printStackTrace();
 			}
 		}
 

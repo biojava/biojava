@@ -20,15 +20,12 @@
  */
 package org.biojava.nbio.structure.contact;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import javax.vecmath.Point3d;
 import javax.vecmath.Vector3d;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Locale;
-import java.util.Objects;
 
 
 /**
@@ -42,7 +39,6 @@ import java.util.Objects;
 public class BoundingBox implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final Logger logger = LoggerFactory.getLogger(StructureInterfaceList.class);
 
 
 	public double xmin;

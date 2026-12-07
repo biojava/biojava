@@ -51,7 +51,6 @@ public class FlatFileCache {
 	private static SoftHashMap<String, byte[]> cache = new SoftHashMap<>(0);
 
 
-	// no public constructor;
 	private FlatFileCache(){
 
 	}

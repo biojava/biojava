@@ -51,7 +51,6 @@ public class SiteTest {
 		chain.setName("H");
 		chain.setId("H");
 		Group his57 = new AminoAcidImpl();
-		//            his57.setPDBCode("57");
 		his57.setResidueNumber("H", 57, ' ');
 		his57.setPDBName("HIS");
 		his57.setChain(chain);
@@ -138,14 +137,9 @@ public class SiteTest {
 	 */
 	@Test
 	public void testToPDB_0args() {
-//        System.out.println("toPDB_0args");
 		String expResult =  "SITE     1 AC1  6 ARG H 221A LYS H 224  HOH H 403  HOH H 460                    " + newline +
 							"SITE     2 AC1  6 HOH H 464  HOH H 497                                          "+ newline;
 		String result = bindingSite.toPDB();
-//        System.out.println("Expected:");
-//        System.out.println(expResult);
-//        System.out.println("Got:");
-//        System.out.println(result);
 		Assert.assertEquals(expResult, result);
 	}
 
@@ -154,16 +148,11 @@ public class SiteTest {
 	 */
 	@Test
 	public void testToPDB_StringBuffer() {
-//        System.out.println("toPDB");
 		StringBuffer buf = new StringBuffer("");
 		String expResult =  "SITE     1 AC1  6 ARG H 221A LYS H 224  HOH H 403  HOH H 460                    " + newline +
 							"SITE     2 AC1  6 HOH H 464  HOH H 497                                          "+ newline;
 		bindingSite.toPDB(buf);
 		String result = buf.toString();
-//        System.out.println("Expected:");
-//        System.out.println(expResult);
-//        System.out.println("Got:");
-//        System.out.println(result);
 		Assert.assertEquals(expResult, result);
 	}
 
@@ -173,12 +162,10 @@ public class SiteTest {
 	 */
 	@Test
 	public void testRemark800ToPDB_0args() {
-//        System.out.println("remark800toPDB_0args");
 		String expResult =  "REMARK 800 SITE_IDENTIFIER: CAT                                                 " + newline +
 							"REMARK 800 EVIDENCE_CODE: UNKNOWN                                               " + newline +
 							"REMARK 800 SITE_DESCRIPTION: ACTIVE SITE                                        " + newline;
 		String result = catSite.remark800toPDB();
-//        System.out.println(result);
 		Assert.assertEquals(expResult, result);
 	}
 
@@ -187,14 +174,12 @@ public class SiteTest {
 	 */
 	@Test
 	public void testRemark800ToPDB_StringBuffer() {
-//        System.out.println("remark800toPDB");
 		StringBuffer buf = new StringBuffer("");
 		String expResult =  "REMARK 800 SITE_IDENTIFIER: CAT                                                 " + newline +
 							"REMARK 800 EVIDENCE_CODE: UNKNOWN                                               " + newline +
 							"REMARK 800 SITE_DESCRIPTION: ACTIVE SITE                                        " + newline;
 		catSite.remark800toPDB(buf);
 		String result = buf.toString();
-//        System.out.println(result);
 		Assert.assertEquals(expResult, result);
 	}
 
@@ -205,7 +190,6 @@ public class SiteTest {
 	 */
 	@Test
 	public void testGetSiteID() {
-//        System.out.println("getSiteID");
 		String expResult = "CAT";
 		String result = catSite.getSiteID();
 		Assert.assertEquals(expResult, result);
@@ -216,7 +200,6 @@ public class SiteTest {
 	 */
 	@Test
 	public void testGetGroups() {
-//        System.out.println("getGroups");
 		List<Group> expResult = bindingSiteGroups;
 		List<Group> result = bindingSite.getGroups();
 		Assert.assertEquals(expResult, result);
@@ -244,10 +227,6 @@ public class SiteTest {
 		}
 
 		ResidueNumber testResNum2 = new ResidueNumber("H", 403, ' ');
-//        testResNum2.setChainId("H");
-//        testResNum2.setSeqNum(403);
-//        testResNum2.setInsCode("");
-//        System.out.println(hoh403);
 		Assert.assertEquals(testResNum2, hoh403.getResidueNumber());
 		//test the chaiId is also set
 		Assert.assertEquals("H", hoh403.getChainId());

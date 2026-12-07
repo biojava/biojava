@@ -24,8 +24,6 @@ package org.biojava.nbio.core.sequence;
 
 import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 import org.biojava.nbio.core.sequence.compound.DNACompoundSet;
-import org.biojava.nbio.core.sequence.compound.NucleotideCompound;
-import org.biojava.nbio.core.sequence.template.CompoundSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -129,12 +127,7 @@ public class GeneSequence extends DNASequence {
 		if (getStrand() == Strand.NEGATIVE) {
 			shift = 1;
 		}
-		//ExonSequence firstExonSequence = exonSequenceList.get(0);
 		int intronIndex = 1;
-//       if (firstExonSequence.getBioBegin().intValue() != getBioBegin().intValue()) {
-//           this.addIntron(new AccessionID(this.getAccession().getID() + "-" + "intron" + intronIndex), getBioBegin(), firstExonSequence.getBioBegin() + shift);
-//           intronIndex++;
-//       }
 		for (int i = 0; i < exonSequenceList.size() - 1; i++) {
 			ExonSequence exon1 = exonSequenceList.get(i);
 			ExonSequence exon2 = exonSequenceList.get(i + 1);
@@ -142,12 +135,6 @@ public class GeneSequence extends DNASequence {
 			this.addIntron(intronId, exon1.getBioEnd() - shift, exon2.getBioBegin() + shift);
 			intronIndex++;
 		}
-
-//       ExonSequence lastExonSequence = exonSequenceList.get(exonSequenceList.size() - 1);
-//       if (lastExonSequence.getBioEnd().intValue() != getBioEnd().intValue()) {
-//           this.addIntron(new AccessionID(this.getAccession().getID() + "-" + "intron" + intronIndex), lastExonSequence.getBioEnd() - shift, getBioEnd());
-//           intronIndex++;
-//       }
 
 		//    log.severe("Add in support for building introns based on added exons");
 
@@ -314,18 +301,8 @@ public class GeneSequence extends DNASequence {
 	 * @return dna sequence or null if sequence could not be generated.
 	 */
 	public DNASequence getSequence5PrimeTo3Prime() {
+		// for the negative strand this is already the reverse complement
 		String sequence = getSequenceAsString(this.getBioBegin(), this.getBioEnd(), this.getStrand());
-		if (getStrand() == Strand.NEGATIVE) {
-			//need to take complement of sequence because it is negative and we are returning the gene sequence from the opposite strand
-			StringBuilder b = new StringBuilder(getLength());
-			CompoundSet<NucleotideCompound> compoundSet = this.getCompoundSet();
-			for (int i = 0; i < sequence.length(); i++) {
-				String nucleotide = String.valueOf(sequence.charAt(i));
-				NucleotideCompound nucleotideCompound = compoundSet.getCompoundForString(nucleotide);
-				b.append(nucleotideCompound.getComplement().getShortName());
-			}
-			sequence = b.toString();
-		}
 		DNASequence dnaSequence = null;
 		try {
 			dnaSequence = new DNASequence(sequence.toUpperCase());

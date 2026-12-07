@@ -87,7 +87,6 @@ public class LocationParserTest {
 
 		//Complex sub relations
 		//should tests be designed for both modes?
-		//PARSER.setComplexFeaturesAppendMode(InsdcParser.complexFeaturesAppendEnum.HIERARCHICAL);
 		assertInsdcLoc("join(1..2,join(4..5,complement(6..8))", new InsdcLocations.GroupLocation(
 				new SimplePoint(1), new SimplePoint(8), Strand.UNDEFINED,
 				new SimpleLocation(1, 2, Strand.POSITIVE),

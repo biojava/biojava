@@ -250,7 +250,6 @@ public class RotationAxisAligner extends AxisAligner{
 			meanDepth /= orbit.size();
 
 			if (depthMap.get(meanDepth) != null) {
-				// System.out.println("Conflict in depthMap");
 				meanDepth += 0.01;
 			}
 			depthMap.put(meanDepth, orbit);
@@ -314,8 +313,6 @@ public class RotationAxisAligner extends AxisAligner{
 				index2 = i;
 			}
 		}
-//		System.out.println("Index1/2: " + index1 + " - " + index2);
-//		System.out.println("Orbit0: " + orbit);
 		// order subunit indices in a clockwise orientation around the z-axis
 		// bring subunit into position 0
 		for (int i = 0; i < n; i++) {
@@ -324,7 +321,6 @@ public class RotationAxisAligner extends AxisAligner{
 			}
 			Collections.rotate(orbit,1);
 		}
-//		System.out.println("Orbit1: " + orbit);
 		// bring second subunit  onto position 1
 		if (orbit.get(1) == index2) {
 			return orbit;
@@ -333,7 +329,6 @@ public class RotationAxisAligner extends AxisAligner{
 		if (orbit.get(1) != index2) {
 			logger.warn("alignWithReferenceAxis failed");
 		}
-//		System.out.println("Orbit2: " + orbit);
 		return orbit;
 	}
 
@@ -633,9 +628,6 @@ public class RotationAxisAligner extends AxisAligner{
 		}
 		List<Integer> p0 = rotationGroup.getRotation(0).getPermutation();
 		List<Integer> p1 = rotationGroup.getRotation(1).getPermutation();
-//		System.out.println("deconvolute");
-//		System.out.println("Permutation0: " + p0);
-//		System.out.println("Permutation1: " + p1);
 
 		List<Integer> inRotationOrder = new ArrayList<>(orbit.size());
 		inRotationOrder.add(orbit.get(0));
@@ -649,7 +641,6 @@ public class RotationAxisAligner extends AxisAligner{
 			}
 			inRotationOrder.add(next);
 		}
-//		System.out.println("In order: " + inRotationOrder);
 		return inRotationOrder;
 	}
 
@@ -713,21 +704,16 @@ public class RotationAxisAligner extends AxisAligner{
 	private Vector3d orthogonalize(Vector3d vector1, Vector3d vector2) {
 		double dot = vector1.dot(vector2);
 		Vector3d ref = new Vector3d(vector2);
-//		System.out.println("p.r: " + dot);
-//		System.out.println("Orig refVector: " + referenceVector);
 		if (dot < 0) {
 			vector2.negate();
 		}
 		vector2.cross(vector1, vector2);
-//		System.out.println("Intermed. refVector: " + vector2);
 		vector2.normalize();
-//		referenceVector.cross(referenceVector, principalRotationVector);
 		vector2.cross(vector1, vector2);
 		vector2.normalize();
 		if (ref.dot(vector2) < 0) {
 			vector2.negate();
 		}
-//		System.out.println("Mod. refVector: " + vector2);
 		return vector2;
 	}
 	/**
@@ -803,7 +789,6 @@ public class RotationAxisAligner extends AxisAligner{
 				Vector3d v = new Vector3d(axisAngle.x, axisAngle.y, axisAngle.z);
 				v.normalize();
 
-//				System.out.println("Ref axis angle(+): " + Math.toDegrees(v.angle(ref)));
 				double angle =  v.angle(ref);
 				if (angle < minAngle) {
 					minAngle = angle;
@@ -811,7 +796,6 @@ public class RotationAxisAligner extends AxisAligner{
 				}
 				Vector3d vn = new Vector3d(v);
 				vn.negate();
-//				System.out.println("Ref axis angle(-): " + Math.toDegrees(vn.angle(ref)));
 				angle =  vn.angle(ref);
 				if (angle < minAngle) {
 					minAngle = angle;
@@ -881,7 +865,6 @@ public class RotationAxisAligner extends AxisAligner{
 				double d = v.dot(principalRotationVector);
 				if (rotationGroup.getRotation(i).getFold() == 5) {
 					// the dot product of 0.447.. is between to adjacent 5-fold axes
-//					if (d > 0.447 && d < 0.448) {
 					if (d > 0.4 && d < 0.5) {
 						return v;
 					}
@@ -909,7 +892,6 @@ public class RotationAxisAligner extends AxisAligner{
 					}
 				}
 			}
-	//		System.out.println("width: " + maxWidthSq);
 			Vector3d refVector = new Vector3d();
 			refVector.sub(ref, subunits.getCentroid());
 			refVector.normalize();

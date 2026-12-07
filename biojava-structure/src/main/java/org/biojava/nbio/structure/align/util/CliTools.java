@@ -89,7 +89,9 @@ public class CliTools {
 	 * @throws ConfigurationException
 	 */
 
-	@SuppressWarnings({ "rawtypes", "unchecked" })
+	// java:S2095: streams and readers opened for Reader/InputStream/Writer/OutputStream properties
+	// are handed to the bean, which owns them from then on, so they must not be closed here.
+	@SuppressWarnings({ "rawtypes", "unchecked", "java:S2095" })
 	public static String[] configureBean(Object bean, String[] args)
 	throws ConfigurationException
 	{
@@ -114,8 +116,6 @@ public class CliTools {
 
 		for (int i = 0; i < args.length; ++i) {
 			String arg = args[i];
-
-			//System.out.println("checking argument: " + arg);
 
 			if ( arg == null)
 				continue;
@@ -271,8 +271,6 @@ public class CliTools {
 					}
 				}
 
-				//System.out.println("setting to: " + propVal + " " + propVal.getClass().getName());
-
 				if (arrayMode) {
 					List valList = arrayProps.get(pd);
 					if (valList == null) {
@@ -338,7 +336,6 @@ public class CliTools {
 	 * @return
 	 */
 	public static <T extends Enum<?>> String getEnumValuesAsString(Class<T> enumClass) {
-		//ScoringStrategy[] vals = ScoringStrategy.values();
 		T[] vals = enumClass.getEnumConstants();
 
 		StringBuilder str = new StringBuilder();

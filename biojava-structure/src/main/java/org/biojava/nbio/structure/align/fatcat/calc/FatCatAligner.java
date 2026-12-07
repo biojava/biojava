@@ -109,7 +109,6 @@ public class FatCatAligner
 			this.twistedGroups = chainAfp(params,afpChain,ca1,ca2);
 		}
 
-		// long start = System.currentTimeMillis();
 		long end = System.currentTimeMillis();
 		afpChain.setCalculationTime(end-tstart);
 		if ( printTimeStamps)
@@ -194,17 +193,6 @@ public class FatCatAligner
 		afpChain.setNormAlignScore(normAlignScore);
 		double tmScore = AFPChainScorer.getTMScore(afpChain, ca1, ca2,false);
 		afpChain.setTMScore(tmScore);
-
-		/*
-
-		SIGEVA  sig;
-		probability = sig.calSigAll(maxTra, sparse, pro1Len, pro2Len, alignScore, totalRmsdOpt, optLength, blockNum - 1);
-		normAlignScore = sig.calNS(pro1Len, pro2Len, alignScore, totalRmsdOpt, optLength, blockNum - 1);
-
-		 */
-
-		//if(maxTra == 0)       probability = sig.calSigRigid(pro1Len, pro2Len, alignScore, totalRmsdOpt, optLength);
-		//else  probability = sig.calSigFlexi(pro1Len, pro2Len, alignScore, totalRmsdOpt, optLength, blockNum - 1);
 
 		if(debug)    {
 

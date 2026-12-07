@@ -21,7 +21,7 @@
 package org.biojava.nbio.structure.symmetry.internal;
 
 import java.util.List;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.biojava.nbio.structure.align.ce.CeParameters;
 
@@ -131,7 +131,7 @@ public class CESymmParameters extends CeParameters {
 		userOrder = 0;
 		refineMethod = RefineMethod.DEFAULT;
 		optimization = true;
-		rndSeed = new Random().nextInt(10000);
+		rndSeed = ThreadLocalRandom.current().nextInt(10000);
 		symmLevels = 0;
 		unrefinedScoreThreshold = DEFAULT_SYMMETRY_THRESHOLD;
 		refinedScoreThreshold = DEFAULT_SYMMETRY_THRESHOLD * 0.9;

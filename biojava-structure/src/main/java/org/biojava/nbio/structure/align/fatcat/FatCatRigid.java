@@ -88,7 +88,6 @@ public class FatCatRigid extends FatCat implements StructureAlignment{
 
 //	public StructureAlignmentJmol display(AFPChain afpChain, Atom[] ca1,
 //			Atom[] ca2, List<Group> hetatms, List<Group> nucs,
-//			List<Group> hetatms2, List<Group> nucs2) throws StructureException {
 //
 //		StructureAlignmentJmol gui =  super.display(afpChain, ca1, ca2, hetatms, nucs, hetatms2, nucs2);
 //		gui.setTitle(getAlgorithmName() + " : " + afpChain.getName1() + " vs. " + afpChain.getName2());

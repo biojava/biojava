@@ -20,6 +20,7 @@
  */
 package org.biojava.nbio.structure.align.xml;
 
+import org.biojava.nbio.core.util.XMLHelper;
 import org.biojava.nbio.structure.align.client.PdbPair;
 import org.biojava.nbio.structure.align.fatcat.FatCatRigid;
 import org.biojava.nbio.core.util.PrettyXMLWriter;
@@ -49,7 +50,7 @@ public class PdbPairXMLConverter {
 		try
 		{
 			//Convert string to XML document
-			DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+			DocumentBuilderFactory factory = XMLHelper.newSecureDocumentBuilderFactory();
 			DocumentBuilder db = factory.newDocumentBuilder();
 			InputSource inStream = new InputSource();
 			inStream.setCharacterStream(new StringReader(xml));
@@ -59,7 +60,6 @@ public class PdbPairXMLConverter {
 			doc.getDocumentElement().normalize();
 
 			NodeList algorithms =  doc.getElementsByTagName("pairs");
-			//System.out.println(algorithms.getLength());
 			for(int i=0; i<algorithms.getLength() ; i++) {
 
 				Node algo       = algorithms.item(i);
@@ -78,14 +78,11 @@ public class PdbPairXMLConverter {
 
 
 			NodeList listOfPairs = doc.getElementsByTagName("pair");
-			//System.out.println(listOfPairs.getLength());
 
 			// go over the blocks
 			for(int i=0; i<listOfPairs.getLength() ; i++)
 			{
 				Node pair       = listOfPairs.item(i);
-				//NodeList valList = pair.getChildNodes();
-				//int numChildren  = valList.getLength();
 
 				NamedNodeMap map = pair.getAttributes();
 

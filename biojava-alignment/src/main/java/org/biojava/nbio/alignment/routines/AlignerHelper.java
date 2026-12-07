@@ -32,7 +32,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 //import org.slf4j.Logger;
-//import org.slf4j.LoggerFactory;
 
 
 /**
@@ -42,8 +41,6 @@ import java.util.List;
  * @author Daniel Cameron
  */
 public class AlignerHelper {
-
-	//private static final Logger logger = LoggerFactory.getLogger(AlignerHelper.class);
 
 	// types
 

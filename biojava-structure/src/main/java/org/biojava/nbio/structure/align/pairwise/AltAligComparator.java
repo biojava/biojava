@@ -22,7 +22,6 @@
  */
 package org.biojava.nbio.structure.align.pairwise;
 
-import java.io.Serializable;
 import java.util.Comparator;
 
 

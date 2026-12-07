@@ -20,9 +20,6 @@
  */
 package org.biojava.nbio.alignment.io;
 
-//import java.io.BufferedReader;
-//import java.io.IOException;
-
 import org.biojava.nbio.core.sequence.template.AbstractSequence;
 import org.junit.Assert;
 import org.junit.Test;
@@ -30,11 +27,8 @@ import org.junit.Test;
 import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 
-//import java.io.InputStreamReader;
-
 public class TestStockholmParser {
 
-//	public void testStockholmParser(){
 //
 //		InputStream inStream = this.getClass().getResourceAsStream("/test.sth");
 //

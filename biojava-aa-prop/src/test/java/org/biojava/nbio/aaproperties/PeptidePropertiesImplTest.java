@@ -99,6 +99,14 @@ public class PeptidePropertiesImplTest {
 		assertNull(composition.get("1"));
 	}
 
+	@Test
+	public void testEnrichmentWithCharCode() {
+		// the char overload must give the same result as the String one
+		int sequenceLength = sequence.length();
+		assertEquals(2.0/sequenceLength, PeptideProperties.getEnrichment(sequence, 'W'), delta);
+		assertEquals(PeptideProperties.getEnrichment(sequence, "C"), PeptideProperties.getEnrichment(sequence, 'C'), delta);
+	}
+
 	@Test()
 	public void testEnrichment() {
 
@@ -213,6 +221,19 @@ public class PeptidePropertiesImplTest {
 
 		assertEquals(0.0, PeptideProperties.getExtinctionCoefficient(fullInvalidSequence, true), delta);
 		assertEquals(0.0, PeptideProperties.getExtinctionCoefficient(fullInvalidSequence, false), delta);
+	}
+
+	/**
+	 * Only cystines (disulfide-bonded pairs) absorb, so an odd cysteine
+	 * contributes nothing. Expected values from ExPASy ProtParam.
+	 * See https://github.com/biojava/biojava/issues/766
+	 */
+	@Test
+	public void testExtinctionCoefficientCountsCystines(){
+		assertEquals(250.0, PeptideProperties.getExtinctionCoefficient("CCCCC", false), delta);
+		assertEquals(375.0, PeptideProperties.getExtinctionCoefficient("CCCCCC", false), delta);
+		assertEquals(375.0, PeptideProperties.getExtinctionCoefficient("CCCCCCC", false), delta);
+		assertEquals(0.0, PeptideProperties.getExtinctionCoefficient("CCCCCCC", true), delta);
 	}
 
 	@Test (expected = NullPointerException.class)

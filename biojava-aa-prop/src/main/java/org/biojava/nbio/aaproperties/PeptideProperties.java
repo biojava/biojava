@@ -463,7 +463,7 @@ public class PeptideProperties {
 	 * @return the composition of specified amino acid in the sequence
 	 */
 	public static final double getEnrichment(String sequence, char aminoAcidCode){
-		return getEnrichment(sequence, aminoAcidCode);
+		return getEnrichment(sequence, String.valueOf(aminoAcidCode));
 	}
 
 	/**
@@ -532,8 +532,7 @@ public class PeptideProperties {
 	 */
 	public static final Map<String, Double> getAACompositionString(String sequence){
 		Map<AminoAcidCompound, Double> aa2Composition = getAAComposition(sequence);
-		Map<String, Double> aaString2Composition = new HashMap<>();
-		aaString2Composition = aa2Composition.keySet().stream() .collect(Collectors.toMap(aaCompound -> aaCompound.getShortName(),aaCompound ->aa2Composition.get(aaCompound)));
+		Map<String, Double> aaString2Composition = aa2Composition.keySet().stream() .collect(Collectors.toMap(aaCompound -> aaCompound.getShortName(),aaCompound ->aa2Composition.get(aaCompound)));
 		return aaString2Composition;
 	}
 

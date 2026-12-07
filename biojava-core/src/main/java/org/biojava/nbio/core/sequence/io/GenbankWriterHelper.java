@@ -128,10 +128,8 @@ public class GenbankWriterHelper {
 			throws Exception {
 		GenericGenbankHeaderFormat<DNASequence, NucleotideCompound> genericGenbankHeaderFormat = new GenericGenbankHeaderFormat<>(
 				seqType);
-		// genericGenbankHeaderFormat.setLineSeparator(lineSep);
 		GenbankWriter<DNASequence, NucleotideCompound> genbankWriter = new GenbankWriter<>(
 				outputStream, dnaSequences, genericGenbankHeaderFormat);
-		// genbankWriter.setLineSeparator(lineSep);
 		genbankWriter.process();
 	}
 

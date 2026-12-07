@@ -96,8 +96,6 @@ public class DemoCrystalInterfaces {
 		List<StructureInterfaceCluster> clusters = interfaces.getClusters();
 
 
-		//interfaces.initialiseClusters(pdb, CLUSTERING_CUTOFF, MINATOMS_CLUSTERING, "CA");
-
 		long end = System.currentTimeMillis();
 		long total = (end-start)/1000;
 		System.out.println("Total time for interface calculation: "+total+"s");
@@ -141,7 +139,6 @@ public class DemoCrystalInterfaces {
 			}
 
 			System.out.println("Number of contacts: "+interf.getContacts().size());
-			//System.out.println("Number of contacting atoms (from both molecules): "+interf.getNumAtomsInContact());
 			Pair<List<Group>> cores = interf.getCoreResidues(BSATOASA_CUTOFF, MIN_ASA_FOR_SURFACE);
 			System.out.println("Number of core residues at "+String.format("%4.2f", BSATOASA_CUTOFF)+
 					" bsa to asa cutoff: "+

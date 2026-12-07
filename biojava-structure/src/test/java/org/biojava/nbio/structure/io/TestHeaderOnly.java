@@ -123,8 +123,6 @@ public class TestHeaderOnly {
 		// Force using a file reader.
 		CifFileReader fr = new CifFileReader();
 		FileParsingParameters par = new FileParsingParameters();
-		//par.setAlignSeqRes(true);
-		// par.setHeaderOnly(true);
 		par.setHeaderOnly(false);
 		fr.setFileParsingParameters(par);
 		fr.setFetchBehavior(FetchBehavior.FETCH_FILES);
@@ -135,7 +133,6 @@ public class TestHeaderOnly {
 			// Medium sized structure parsed in 0.549s (no header) vs .676s (header) ~ 20% faster
 			s = fr.getStructureById(new PdbId("4WZ6"));
 			// A larger structure could be parsed ~ 4.991s (no header) vs 5.867s (header) ~ 16% faster
-			// s = fr.getStructureById("4V60");
 		} catch (IOException e) {
 			e.printStackTrace();
 			System.exit(1);
@@ -161,7 +158,6 @@ public class TestHeaderOnly {
 		logger.info("Testing PDB parsing speed");
 		PDBFileParser pdbpars = new PDBFileParser();
 		pdbpars.setFileParsingParameters(params);
-		//pdbpars.setLoadChemCompInfo(true);
 		long start = System.nanoTime();
 		Structure s1 = pdbpars.parsePDBFile(pdbStream) ;
 		long stop = System.nanoTime();

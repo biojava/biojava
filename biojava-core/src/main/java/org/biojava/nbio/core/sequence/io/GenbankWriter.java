@@ -45,7 +45,6 @@ public class GenbankWriter<S extends Sequence<?>, C extends Compound> {
 	GenbankHeaderFormatInterface<S, C> headerFormat;
 	private int lineLength = 60;
 
-	// byte[] lineSep = System.getProperty("line.separator").getBytes();
 	/**
 	 * Use default line length of 60
 	 *
@@ -85,13 +84,11 @@ public class GenbankWriter<S extends Sequence<?>, C extends Compound> {
 	public void process() throws Exception {
 		// Loosely based on code from Howard Salis
 		// TODO - Force lower case?
-		// boolean closeit = false;
 		PrintWriter writer = new PrintWriter(os);
 		for (S sequence : sequences) {
 			String header = headerFormat.getHeader(sequence);
 			writer.print(header);
 			writer.println();
-			// os.write(lineSep);			
 			/*
 			 * if isinstance(record.seq, UnknownSeq): #We have already recorded
 			 * the length, and there is no need #to record a long sequence of
@@ -103,7 +100,6 @@ public class GenbankWriter<S extends Sequence<?>, C extends Compound> {
 			String data = sequence.getSequenceAsString().toLowerCase();
 			int seq_len = data.length();
 			writer.println("ORIGIN");
-			// os.write(lineSep);
 
 			for (int line_number = 0; line_number < seq_len; line_number += lineLength) {
 				writer.print(StringManipulationHelper.padLeft(
@@ -116,7 +112,6 @@ public class GenbankWriter<S extends Sequence<?>, C extends Compound> {
 						writer.print((" " + data.substring(words, words + 10)));
 					}
 				}
-				// os.write(lineSep);
 				writer.println();
 			}
 
