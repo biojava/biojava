@@ -46,9 +46,6 @@ public class DemoLoadStructure
 
 		demo.loadStructureIO();
 
-		//demo.basicLoad();
-
-		//demo.loadStructureFromCache();
 	}
 
 	public void loadStructureIO(){

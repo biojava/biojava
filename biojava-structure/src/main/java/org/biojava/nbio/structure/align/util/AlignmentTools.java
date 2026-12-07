@@ -243,14 +243,6 @@ public class AlignmentTools {
 
 		//TODO handle nulls consistently.
 		// assure that all the residues in the domain are valid keys
-		/*
-		for(int i=0;i<preimage.size();i++) {
-			S pre = preimage.get(i);
-			T intermediate = (pre==null?null: alignmentMap.get(pre));
-			S post = (intermediate==null?null: identity.get(intermediate));
-			imageMap.put(post, null);
-		}
-		 */
 		// now populate with actual values
 		for(int i=0;i<preimage.size();i++) {
 			S pre = preimage.get(i);
@@ -608,7 +600,6 @@ public class AlignmentTools {
 		return a;
 
 		// Currently a single block. Split into several blocks by sequence if needed
-		//		return AlignmentTools.splitBlocksByTopology(a,ca1,ca2);
 	}
 
 	/**
@@ -1140,7 +1131,6 @@ public class AlignmentTools {
 									  Atom[] ca1,Atom[] ca2, String backboneInteraction,
 									  String alignmentInteraction) throws IOException {
 
-		//out.write("Res1\tInteraction\tRes2\n");
 		String name1 = afpChain.getName1();
 		String name2 = afpChain.getName2();
 		if(name1==null) name1=""; else name1+=":";
@@ -1241,18 +1231,6 @@ public class AlignmentTools {
 	 */
 	public static final Structure getAlignedStructure(Atom[] ca1, Atom[] ca2) throws StructureException{
 
-		/* Previous implementation commented
-
-		Structure s = new StructureImpl();
-
-
-		List<Chain>model1 = getAlignedModel(ca1);
-		List<Chain>model2 = getAlignedModel(ca2);
-		s.addModel(model1);
-		s.addModel(model2);
-
-		return s;*/
-
 		Structure s = new StructureImpl();
 
 		List<Chain>model1 = getAlignedModel(ca1);
@@ -1284,8 +1262,6 @@ public class AlignmentTools {
 		// List of groups to be rotated according to the alignment
 		Group[] twistedGroups = new Group[ ca2.length];
 
-		//int blockNum = afpChain.getBlockNum();
-
 		int i = -1;
 
 		// List of groups from the structure not included in ca2 (e.g. ligands)
@@ -1302,7 +1278,6 @@ public class AlignmentTools {
 
 			twistedGroups = AFPTwister.twistOptimized(afpChain, ca1, ca2);
 
-			//} else  if  (( blockNum == 1 ) || (afpChain.getAlgorithmName().equals(CeCPMain.algorithmName))) {
 		} else {
 
 			Matrix m   =  afpChain.getBlockRotationMatrix()[ 0];
@@ -1322,7 +1297,6 @@ public class AlignmentTools {
 					Matrix m1      = afpChain.getBlockRotationMatrix()[0];
 					//m1.print(3,3);
 					Atom   vector1 = afpChain.getBlockShiftVector()[0];
-					//System.out.println("shift vector:" + vector1);
 
 					for ( Group g : hetatms2){
 						Calc.rotate(g, m1);

@@ -273,7 +273,6 @@ public class FragmentJoiner {
 
 	private double rmsCheck(Atom[] a1, Atom[] a2,List<int[]> idxlist, int p2i, int p2j, int l2) throws StructureException {
 
-		//System.out.println(dd);
 		// check if a joint fragment has low rms ...
 		JointFragments ftmp = new JointFragments();
 		ftmp.setIdxlist(idxlist);

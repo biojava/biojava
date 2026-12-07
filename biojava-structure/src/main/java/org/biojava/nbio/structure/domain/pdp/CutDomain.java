@@ -194,10 +194,6 @@ public class CutDomain {
 
 		cutDomain(dom2, cut_sites, pdpMatrix);
 
-		//System.out.println("end of cutDomain 0 " +dom);
-		//System.out.println("end of cutDomain 1 " +dom1);
-		//System.out.println("end of cutDomain 2 " +dom2);
-
 	}
 
 

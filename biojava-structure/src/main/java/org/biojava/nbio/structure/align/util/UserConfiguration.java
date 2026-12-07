@@ -317,7 +317,6 @@ public class UserConfiguration
 			throws IOException
 			{
 		xw.printRaw("<?xml version='1.0' standalone='no' ?>");
-		//xw.printRaw("<!DOCTYPE " + XML_CONTENT_TYPE + " SYSTEM '" + XML_DTD + "' >");
 		xw.openTag("JFatCatConfig");
 
 		xw.openTag("PDBFILEPATH");

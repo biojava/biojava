@@ -41,7 +41,6 @@ import org.junit.Test;
 
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -65,7 +64,6 @@ public class TestDNAAlignment {
 
 			// here how to print the MSA:
 
-			//System.out.printf("MSA:%n%s%n", profile);
 		} catch (Exception e) {
 			e.printStackTrace();
 			Assert.fail(e.getMessage());

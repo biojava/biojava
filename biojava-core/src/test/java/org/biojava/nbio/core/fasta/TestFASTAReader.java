@@ -21,7 +21,6 @@
 package org.biojava.nbio.core.fasta;
 
 import java.io.InputStream;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import static org.junit.Assert.* ;

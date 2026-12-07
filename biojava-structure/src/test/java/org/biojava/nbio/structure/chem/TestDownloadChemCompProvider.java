@@ -21,9 +21,6 @@
 package org.biojava.nbio.structure.chem;
 
 import org.biojava.nbio.core.util.FlatFileCache;
-import org.biojava.nbio.structure.chem.ChemComp;
-import org.biojava.nbio.structure.chem.DownloadChemCompProvider;
-import org.biojava.nbio.structure.io.LocalPDBDirectory;
 import org.junit.Test;
 import static org.junit.Assert.*;
 

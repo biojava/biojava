@@ -420,9 +420,6 @@ public class OptimalCECPMain extends CeMain {
 		afpChain.setOptLength(optLength);
 
 		// TODO I don't know what these do. Should they be set?
-		//afpChain.setBlockSize(blockSize);
-		//afpChain.setBlockResList(blockResList);
-		//afpChain.setChainLen(chainLen);
 
 	}
 
@@ -555,12 +552,6 @@ public class OptimalCECPMain extends CeMain {
 			name1 = "d1qdmA1";
 			//name1 = "1QDM.A";
 			name2 = "d1nklA_";
-			/*cps = new int[] {
-					//41, // CECP optimum
-					19,59, // unpermuted local minima in TM-score
-					//39, // TM-score optimum
-					0,
-			};*/
 
 			//1itb selfsymmetry
 			//name1 = "1ITB.A";
@@ -600,17 +591,7 @@ public class OptimalCECPMain extends CeMain {
 				);
 			}
 
-			//displayAlignment(afpChain,ca1,ca2);
-
 			// permuted alignment
-			//for(int cp : cps) {
-				// new copy of ca2, since alignPermuted has side effects
-				//Atom[] ca2clone = cache.getAtoms(name2);
-				//afpChain = ce.alignPermuted(ca1, ca2clone, params, cp);
-				//displayAlignment(afpChain, ca1, ca2);
-
-				//displayAlignment(alignments[cp],ca1,ca2);
-			//}
 
 			// CECP alignment
 			CeCPMain cecp = new CeCPMain();
@@ -631,7 +612,6 @@ public class OptimalCECPMain extends CeMain {
 						Thread.sleep(1000);
 					}
 				} else {
-					//String next = scanner.nextLine();
 				}
 				System.out.print("CP location [0,"+ca2.length+"): ");
 			}

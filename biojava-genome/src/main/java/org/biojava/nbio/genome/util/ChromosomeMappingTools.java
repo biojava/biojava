@@ -94,7 +94,6 @@ public class ChromosomeMappingTools {
 				s.append(newline);
 
 			} else if (start <= cdsEnd && end >= cdsEnd) {
-				//logger.debug(" <-- CDS end at: " + cdsEnd );
 				inCoding = false;
 				codingLength += (cdsEnd - start);
 
@@ -126,8 +125,6 @@ public class ChromosomeMappingTools {
 
 		int cdsStart = chromPos.getCdsStart();
 		int cdsEnd   = chromPos.getCdsEnd();
-
-		// logger.debug("CDS START:" +format(cdsStart) + " - " + format(cdsEnd));
 
 		boolean inCoding = false;
 		int codingLength = 0;
@@ -449,7 +446,6 @@ public class ChromosomeMappingTools {
 
 			} else if (start+1 <= cdsEnd && end >= cdsEnd) {
 				// LAST EXON with UTR
-				//logger.debug(" <-- CDS end at: " + cdsEnd );
 				inCoding = false;
 				if (codingLength + (cdsEnd - start-1) >= cdsPos) {
 					int tmp = cdsPos - codingLength;
@@ -616,8 +612,6 @@ public class ChromosomeMappingTools {
 		if ( debug)
 			s = new StringBuffer();
 
-		//int lengthExons = 0;
-
 		// map reverse
 		for (int i = exonStarts.size() - 1; i >= 0; i--) {
 
@@ -629,9 +623,6 @@ public class ChromosomeMappingTools {
 				end = start;
 				start = tmp;
 			}
-			//lengthExons += end - start;
-			//s.append("Reverse exon: " + end + " - " + start + " | " + (end - start));
-			//s.append(newline);
 
 			if (start <= cdsEnd && end >= cdsEnd) {
 				inCoding = true;
@@ -744,7 +735,6 @@ public class ChromosomeMappingTools {
 				data.add(r);
 
 			} else if (start <= cdsEnd && end >= cdsEnd) {
-				//logger.debug(" <-- CDS end at: " + cdsEnd );
 				inCoding = false;
 
 				Range<Integer> r;

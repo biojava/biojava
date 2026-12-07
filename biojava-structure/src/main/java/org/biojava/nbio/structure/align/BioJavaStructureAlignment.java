@@ -137,7 +137,6 @@ public class BioJavaStructureAlignment implements StructureAlignment  {
 		afpChain.setOptRmsd(new double[]{rmsd});
 		afpChain.setTotalRmsdOpt(rmsd);
 		afpChain.setChainRmsd(rmsd);
-		//afpChain.setProbability(-1);
 		int nse1 = ca1.length;
 		int nse2 = ca2.length;
 

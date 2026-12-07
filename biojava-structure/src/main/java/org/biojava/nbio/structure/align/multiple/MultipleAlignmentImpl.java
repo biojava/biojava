@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Locale;
 
 import org.biojava.nbio.structure.Atom;
-import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.StructureIdentifier;
 
 /**

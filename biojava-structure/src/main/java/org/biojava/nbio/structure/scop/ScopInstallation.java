@@ -26,7 +26,6 @@ package org.biojava.nbio.structure.scop;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
@@ -88,7 +87,6 @@ public class ScopInstallation implements LocalScopDatabase {
 	public static final String SCOP_DOWNLOAD = "https://scop.berkeley.edu/downloads/parse/";
 	public static final String SCOP_DOWNLOAD_ALTERNATE = "https://scop.berkeley.edu/downloads/parse/";
 
-	//public static final String NEWLINE = System.getProperty("line.separator");
 	public static final String FILESPLIT = System.getProperty("file.separator");
 
 	private String cacheLocation ;
@@ -241,8 +239,6 @@ public class ScopInstallation implements LocalScopDatabase {
 		List<ScopNode> tree = new ArrayList<>();
 		while (node != null){
 
-			//System.out.println("This node: sunid:" + node.getSunid() );
-			//System.out.println(getScopDescriptionBySunid(node.getSunid()));
 			node = getScopNode(node.getParentSunid());
 			if ( node != null)
 				tree.add(node);

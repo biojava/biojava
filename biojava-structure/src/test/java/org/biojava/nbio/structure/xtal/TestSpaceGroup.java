@@ -89,12 +89,6 @@ public class TestSpaceGroup {
 								 Math.abs(diffz)<0.000001)
 								 )) {
 
-							//System.out.printf("DIFF NOT 0: \n" +
-							//		" primitive (%5.2f,%5.2f,%5.2f), multiple (%5.2f,%5.2f,%5.2f), difference (%5.2f,%5.2f,%5.2f)\n",
-							//		primitive.x, primitive.y, primitive.z,
-							//		cellTransl.x ,cellTransl.y, cellTransl.z,
-							//		diffx, diffy, diffz);
-
 							// they are positive and not larger than 1
 							Assert.assertFalse(diffx>1 && diffx<0);
 							Assert.assertFalse(diffy>1 && diffy<0);

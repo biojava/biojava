@@ -147,14 +147,11 @@ public class XMLHelper {
 		tFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
 		tFactory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
 		Transformer transformer = tFactory.newTransformer();
-		//    transformer.setOutputProperty(OutputKeys.INDENT, "yes");
 
 		DOMSource source = new DOMSource(document);
 		StreamResult result = new StreamResult(outputStream);
 		transformer.transform(source, result);
 	}
-
-	//static XPath xpath = XPathFactory.newInstance().newXPath();
 
 	/**
 	 * Given an element, searches upwards through ancestor Elements till the first Element
@@ -206,12 +203,7 @@ public class XMLHelper {
 					return (Element) node;
 				}
 			}
-			//  NodeList nodes = element.getElementsByTagName(xpathExpression);
-			//  if (nodes.getLength() > 0) {
-			//      return (Element) nodes.item(0);
-			//  } else {
 			return null;
-			//  }
 		} else {
 			XPath xpath = XPathFactory.newInstance().newXPath();
 			Element node = (Element) xpath.evaluate(xpathExpression, element, XPathConstants.NODE);

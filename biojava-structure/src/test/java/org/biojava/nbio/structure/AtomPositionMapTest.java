@@ -125,7 +125,7 @@ public class AtomPositionMapTest {
 		start = chainAlen-1;
 		end = chainAlen;
 		try {
-			len = map.getLength(new ResidueNumber("A",chainAlen,null), new ResidueNumber("B",1,null));
+			map.getLength(new ResidueNumber("A",chainAlen,null), new ResidueNumber("B",1,null));
 			fail("Not the same chain");
 		} catch( IllegalArgumentException e) {}
 		len = map.getLength(start, end,"A");
@@ -151,7 +151,7 @@ public class AtomPositionMapTest {
 		start = 0;
 		end = chainAlen;
 		try {
-			len = map.getLength(new ResidueNumber("A",start+1,null), new ResidueNumber("A",end+1,null));
+			map.getLength(new ResidueNumber("A",start+1,null), new ResidueNumber("A",end+1,null));
 			fail("Residue found from the wrong chain");
 		} catch( IllegalArgumentException e) {
 			// end residue should be B1, not A142

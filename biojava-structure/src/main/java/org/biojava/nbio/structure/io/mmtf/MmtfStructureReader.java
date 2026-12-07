@@ -370,7 +370,6 @@ public class MmtfStructureReader implements StructureAdapterInterface, Serializa
 	 * @return the correct alt loc group
 	 */
 	private Group getCorrectAltLocGroup(Character altLoc) {
-		// see if we know this altLoc already;
 		List<Atom> atoms = group.getAtoms();
 		if (!atoms.isEmpty()) {
 			Atom a1 = atoms.get(0);

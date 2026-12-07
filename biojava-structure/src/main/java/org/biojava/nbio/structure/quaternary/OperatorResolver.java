@@ -72,7 +72,6 @@ public class OperatorResolver {
 			binaryOperators = BioAssemblyTools.parseBinaryOperatorExpression(expression);
 		}
 
-		//System.out.println("OperatorResolver: unary: " + unaryOperators + " | binary: " + binaryOperators);
 	}
 
 

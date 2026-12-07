@@ -57,7 +57,6 @@ public class ResidueNumberTest {
 	 */
 	@Test
 	public void testGetSetChainId() {
-//        System.out.println("getChainName");
 		ResidueNumber instance = new ResidueNumber("A", 42, ' ');
 		String expResult = "A";
 		String result = instance.getChainName();
@@ -69,7 +68,6 @@ public class ResidueNumberTest {
 	 */
 	@Test
 	public void testGetSetInsCode() {
-//        System.out.println("getInsCode");
 		ResidueNumber instance = new ResidueNumber("A", 42, ' ');
 		Character expResult = ' ';
 		Character result = instance.getInsCode();
@@ -81,7 +79,6 @@ public class ResidueNumberTest {
 	 */
 	@Test
 	public void testGetSetResidueNumber() {
-//        System.out.println("getSeqNum");
 		ResidueNumber instance = new ResidueNumber("A", 42, ' ');
 		Integer expResult = 42;
 		Integer result = instance.getSeqNum();
@@ -95,7 +92,6 @@ public class ResidueNumberTest {
 	 */
 	@Test
 	public void testEquals() {
-//        System.out.println("equals");
 		ResidueNumber number1 = new ResidueNumber("A", 42, ' ');
 		ResidueNumber number2 = new ResidueNumber("A", 42, ' ');
 		boolean expResult = true;
@@ -114,7 +110,6 @@ public class ResidueNumberTest {
 	 */
 	@Test
 	public void testHashCode() {
-//        System.out.println("hashCode");
 		ResidueNumber instance = new ResidueNumber("A", 42, ' ');
 		int expResult = 93290;
 		int result = instance.hashCode();
@@ -126,7 +121,6 @@ public class ResidueNumberTest {
 	 */
 	@Test
 	public void testToString() {
-//        System.out.println("toString");
 		ResidueNumber instance = new ResidueNumber("A", 42, ' ');
 		String expResult = "42";
 		String result = instance.toString();

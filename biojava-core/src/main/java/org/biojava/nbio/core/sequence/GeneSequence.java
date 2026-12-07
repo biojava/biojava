@@ -127,12 +127,7 @@ public class GeneSequence extends DNASequence {
 		if (getStrand() == Strand.NEGATIVE) {
 			shift = 1;
 		}
-		//ExonSequence firstExonSequence = exonSequenceList.get(0);
 		int intronIndex = 1;
-//       if (firstExonSequence.getBioBegin().intValue() != getBioBegin().intValue()) {
-//           this.addIntron(new AccessionID(this.getAccession().getID() + "-" + "intron" + intronIndex), getBioBegin(), firstExonSequence.getBioBegin() + shift);
-//           intronIndex++;
-//       }
 		for (int i = 0; i < exonSequenceList.size() - 1; i++) {
 			ExonSequence exon1 = exonSequenceList.get(i);
 			ExonSequence exon2 = exonSequenceList.get(i + 1);
@@ -140,12 +135,6 @@ public class GeneSequence extends DNASequence {
 			this.addIntron(intronId, exon1.getBioEnd() - shift, exon2.getBioBegin() + shift);
 			intronIndex++;
 		}
-
-//       ExonSequence lastExonSequence = exonSequenceList.get(exonSequenceList.size() - 1);
-//       if (lastExonSequence.getBioEnd().intValue() != getBioEnd().intValue()) {
-//           this.addIntron(new AccessionID(this.getAccession().getID() + "-" + "intron" + intronIndex), lastExonSequence.getBioEnd() - shift, getBioEnd());
-//           intronIndex++;
-//       }
 
 		//    log.severe("Add in support for building introns based on added exons");
 

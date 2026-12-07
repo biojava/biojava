@@ -159,7 +159,6 @@ public class AfpChainWriter
 
 
 		String algorithmName = afpChain.getAlgorithmName();
-		//String version = afpChain.getVersion();
 
 		double probability = afpChain.getProbability();
 
@@ -197,7 +196,6 @@ public class AfpChainWriter
 			txt.append("Short match");
 			return txt.toString();
 		}
-		//txt.append(String.format(Locale.US, "raw-score: %.2f norm.-score: %.2f ", alignScore, normAlignScore));
 
 		if ( longHeader ) {
 			txt.append(String.format(Locale.US, "Twists %d ini-len %d ini-rmsd %.2f opt-equ %d opt-rmsd %.2f chain-rmsd %.2f Score %.2f align-len %d gaps %d (%.2f%%)",
@@ -214,8 +212,6 @@ public class AfpChainWriter
 		}
 
 
-		//txt.append(String.format(Locale.US, "P-value %.2e Afp-num %d Identity %.2f%% Similarity %.2f%% norm.-score: %.2f"+newline, probability, afpNum, identity * 100, similarity * 100, normAlignScore));
-
 		if ( longHeader) {
 			printScore(txt,algorithmName,probability,longHeader);
 
@@ -227,7 +223,7 @@ public class AfpChainWriter
 		double gap;
 
 		if ( longHeader ){
-			int fragLen = 8 ; // FatCatParameters.DEFAULT_FRAGLEN;
+			int fragLen = 8 ;
 			for(i = 0; i < blockNum; i ++)  {
 				gap = blockGap[i] /( (double)blockGap[i] + fragLen * blockSize[i]);
 				txt.append(String.format(Locale.US, "Block %2d afp %2d score %5.2f rmsd %5.2f gap %d (%.2f%%)",
@@ -247,8 +243,6 @@ public class AfpChainWriter
 		int     bp = alnbeg2;
 		int     k, len;
 
-		//System.out.println(alnseq1.length + " " + alnseq1.toString());
-
 		while((alnLength - t) > 0)      {
 			if(alnLength - t > linelen)     len = linelen;
 			else    len = alnLength - t;
@@ -262,13 +256,9 @@ public class AfpChainWriter
 			String pdb2 = ca2[bp].getGroup().getResidueNumber().toString();
 
 
-			//System.err.println("t,len:"+t+":"+len);
 			String lseq1 = String.valueOf(alnseq1).substring(t,t+len);
 			String lseq2 = String.valueOf(alnseq2).substring(t,t+len);
 			String lsymb = String.valueOf(alnsymb).substring(t,t+len);
-
-			//System.err.println("B:" + b);
-
 
 			// check conservation and color accordingly, if requested by user.
 			if ( showHTML ) {
@@ -483,7 +473,6 @@ public class AfpChainWriter
 		AFPAlignmentDisplay.getAlign(afpChain, ca1, ca2, showSeq);
 
 
-		//      String msg= toFatCatCore(afpChain,ca1,ca2, printLegend,longHeader);
 		//
 
 
@@ -533,7 +522,6 @@ public class AfpChainWriter
 
 
 		String algorithmName = afpChain.getAlgorithmName();
-		//String version = afpChain.getVersion();
 
 		double probability = afpChain.getProbability();
 
@@ -584,8 +572,6 @@ public class AfpChainWriter
 				p2 = optAln[i][1][j];
 				aligPos++;
 
-				//               System.out.println(p1 + " " + p2 + " " +  footer2.toString());
-
 				if ( len == 0){
 					//the first position of sequence in alignment
 					formatStartingText(p1,p2,header1,header2,footer1,footer2,ca1,ca2);
@@ -603,19 +589,7 @@ public class AfpChainWriter
 				}
 
 				// ALIGNED REGION
-				//           System.out.println(len + " >" + header1.toString() +"< ");
-				//           System.out.println(len + " >" + header2.toString() +"< ");
-				//           System.out.println(len + " >" + alnseq1.toString() +"< ");
-				//           System.out.println(len + " >" + alnsymb.toString() +"< ");
-				//           System.out.println(len + " >" + alnseq2.toString() +"< ");
-				//           System.out.println(len + " >" + footer1.toString() +"< ");
 				formatAlignedRegion(afpChain, ca1, ca2, p1, p2, alnseq1, alnseq2, alnsymb, header1, footer1, header2, footer2, block,len, aligPos, showHTML, showAlignmentBlock);
-				//            System.out.println(len + " >" + header1.toString() +"< ");
-				//            System.out.println(len + " >" + header2.toString() +"< ");
-				//            System.out.println(len + " >" + alnseq1.toString() +"< ");
-				//            System.out.println(len + " >" + alnsymb.toString() +"< ");
-				//            System.out.println(len + " >" + alnseq2.toString() +"< ");
-				//            System.out.println(len + " >" + footer1.toString() +"< ");
 
 				len++;
 
@@ -830,9 +804,7 @@ public class AfpChainWriter
 			// make sure we don't have a problem with the left boundary...
 			if ( header1.getBuffer().length()-1 > linePos) {
 				ignoreH1 = true;
-				//System.out.println("Ignore h1: " + len + " " + header1.getBuffer().length() + " linePos: " + linePos +"  >" + header1.toString() +"<");
 			}
-			//System.out.println(len + " p1:" + tmp + " = " + pos1 + " " + " " + display + " " + ignoreH1);
 			if ( ! ignoreH1) {
 				header1.append(String.format("%-13s",display ));
 				header2.append("|");
@@ -1040,7 +1012,6 @@ public class AfpChainWriter
 			Chain c = g.getChain();
 			if (c != null){
 				return g.getResidueNumber().toString()+":" + c.getName() ;
-				//return g.getPDBCode()+":" + c.getName() + "." + getOneLetter(g) ;
 			}
 		}
 		return "!";
@@ -1196,23 +1167,9 @@ public class AfpChainWriter
 			else    len = alnLength - t;
 
 
-			//System.err.println("t,len:"+t+":"+len);
 			a = String.valueOf(alnseq1).substring(t,t+len);
 			b = String.valueOf(alnseq2).substring(t,t+len);
 
-			//System.err.println("B:" + b);
-
-			/*
-			txt.append(newline);
-			txt.append(String.format("%14s", " "));
-
-			for(k = 10; k <= len; k += 10)
-				txt.append("    .    :");
-			if(k <= len + 5) txt.append("    .");
-			 */
-
-			//String pdb1 = ca1[ap].getParent().getPDBCode();
-			//String pdb2 = ca2[bp].getParent().getPDBCode();
 			txt.append(newline);
 			txt.append(String.format("Chain 1:%5s %s"+newline+"Chain 2:%5s %s",
 					(ap+1), a, (bp+1), b));

@@ -151,7 +151,6 @@ public class OboFileParser {
 					throw new IOException("Empty stanza: \"" +line+"\"");
 				currentStanza = stanzaname;
 
-				//logger.info("stanza: {}", currentStanza);
 				triggerNewStanza(currentStanza);
 
 			} else {
@@ -208,10 +207,6 @@ public class OboFileParser {
 					valueStopIndex = lineEnd;
 
 				String value = line.substring(pair.index + 1, valueStopIndex).trim();
-				/*
-				 * if (nv != null) logger.warn("nv = "+nv+", value =
-				 * |"+value+"|");
-				 */
 				if (value.length() == 0)
 					throw new IOException("Tag found with no value "+ line);
 
@@ -296,7 +291,6 @@ public class OboFileParser {
 		synonym.setScope(scope);
 		synonym.setCategory(catID);
 		synonym.setName(p.str);
-		//logger.info("SYNONYM: " + p.str +" " + synonym.getCategory() + " " + synonym.getScope());
 
 		Map<String,Object>[] refs = getDbxrefList(value,defIndex + 1, value.length());
 

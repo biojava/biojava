@@ -163,11 +163,6 @@ public class Helix {
 
 		createLineSegments(permutation, layerLines);
 
-//		System.out.println("Line segments: " + layerLines.size());
-//		for (List<Integer> lineSegment: layerLines) {
-//			System.out.println(lineSegment);
-//		}
-
 		int count = layerLines.size();
 
 		// iteratively join line segments
@@ -177,10 +172,6 @@ public class Helix {
 			// after joining line segments, get rid of the empty line segments left behind
 			trimEmptyLineSegments(layerLines);
 
-//			System.out.println("Line segments: " + count);
-//			for (List<Integer> lineSegment: layerLines) {
-//				System.out.println(lineSegment);
-//			}
 		} while (layerLines.size() < count);
 
 		return layerLines;
@@ -206,14 +197,10 @@ public class Helix {
 					List<Integer> lineSegmentJ = layerLines.get(j);
 					if (! lineSegmentJ.isEmpty()) {
 						if (lineSegmentI.get(lineSegmentI.size()-1).equals(lineSegmentJ.get(0))) {
-//							System.out.println("join right: " + lineSegmentI + " - " + lineSegmentJ);
 							lineSegmentI.addAll(lineSegmentJ.subList(1,  lineSegmentJ.size()));
-//							System.out.println("joned segment: " + lineSegmentI);
 							lineSegmentJ.clear();
 						} else if ((lineSegmentI.get(0).equals(lineSegmentJ.get(lineSegmentJ.size()-1)))) {
 							lineSegmentI.addAll(0, lineSegmentJ.subList(0,  lineSegmentJ.size()-1));
-//							System.out.println("join left: " + lineSegmentJ + " - " + lineSegmentI);
-//							System.out.println("joned segment: " + lineSegmentI);
 							lineSegmentJ.clear();
 						}
 					}

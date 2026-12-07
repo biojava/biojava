@@ -118,7 +118,6 @@ public class TestMMCIFWriting {
 				Chain readChain = readStruct.getModel(modelIdx).get(i);
 
 				assertEquals(origChain.getAtomGroups().size(), readChain.getAtomGroups().size());
-				//assertEquals(origChain.getSeqResGroups().size(), readChain.getSeqResGroups().size());
 				assertEquals(origChain.getId(), readChain.getId());
 				assertEquals(origChain.getName(), readChain.getName());
 

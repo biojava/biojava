@@ -87,9 +87,6 @@ public class UniprotToFasta {
 							line = br.readLine();
 						}
 
-					 //   System.out.println(">" + id);
-					 //   System.out.println(sequence.toString());
-
 						ProteinSequence seq = new ProteinSequence(sequence.toString() );
 						seq.setAccession(new AccessionID(id));
 
@@ -104,16 +101,8 @@ public class UniprotToFasta {
 					}
 					line = br.readLine();
 				}
-		   //     System.out.println("Unique Genes=" + uniqueGenes.size());
-		   //     System.out.println("Unique Species=" + uniqueSpecies.size());
-		   //     System.out.println("Total sequences=" + seqCodingRegionsList.size());
 				FastaWriterHelper.writeProteinSequence(new File(fastaFileName), seqCodingRegionsList);
 			}
-
-	  //      System.out.println(uniqueGenes.keySet());
-	  //      System.out.println("====================");
-	  //      System.out.println(uniqueSpecies.keySet());
-
 
 	}
 

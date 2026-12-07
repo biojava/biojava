@@ -54,7 +54,6 @@ public class JronnTest {
 
 	assertEquals(305, ranges[3].from);
 	assertEquals(313, ranges[3].to);
-	//System.out.println(Arrays.toString(ranges));
 	}
 
 	/**
@@ -139,7 +138,7 @@ public class JronnTest {
 		String proteinStringU = proteinString.replaceAll("\\*", "u");
 		FastaSequence fsequence = new FastaSequence("", proteinStringU);
 		try {
-			float[] rawProbabilityScores = Jronn.getDisorderScores(fsequence);
+			Jronn.getDisorderScores(fsequence);
 		}
 		catch (Exception e) {
 			fail("Disorder scores calculation doesn't work");

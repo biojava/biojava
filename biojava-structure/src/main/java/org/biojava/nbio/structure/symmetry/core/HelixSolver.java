@@ -287,13 +287,11 @@ public class HelixSolver {
 			}
 
 			// TODO
-			// checkSelfLimitingHelix(helix);
 
 			helixLayers.addHelix(helix);
 
 		}
 		if (maxLayerLineLength < 3) {
-			// System.out.println("maxLayerLineLength: " + maxLayerLineLength);
 			helixLayers.clear();
 		}
 

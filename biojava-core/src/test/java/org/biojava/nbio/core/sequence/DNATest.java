@@ -31,7 +31,6 @@ import org.biojava.nbio.core.sequence.template.*;
 import org.biojava.nbio.core.sequence.transcription.Frame;
 import org.biojava.nbio.core.sequence.views.ComplementSequenceView;
 import org.biojava.nbio.core.sequence.views.ReversedSequenceView;
-import org.hamcrest.MatcherAssert;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -280,12 +279,6 @@ public class DNATest {
 	}
 
 //  @Test
-//  public void randomTwoBit() throws Exception {
-//    int[] ar = new int[1000000];
-//    Random r = new Random();
-//    for(int i = 0; i < ar.length; i++) {
-//      ar[i] = r.nextInt();
-//    }
 //
 //    System.out.println(Runtime.getRuntime().freeMemory());
 //    System.out.println(Runtime.getRuntime().totalMemory());

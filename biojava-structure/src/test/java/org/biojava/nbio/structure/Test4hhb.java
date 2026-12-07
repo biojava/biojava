@@ -55,7 +55,6 @@ public class Test4hhb {
 		FileParsingParameters params = new FileParsingParameters();
 		params.setAlignSeqRes(true);
 		pdbpars.setFileParsingParameters(params);
-		//pdbpars.setLoadChemCompInfo(true);
 
 		structure = pdbpars.parsePDBFile(inStream) ;
 

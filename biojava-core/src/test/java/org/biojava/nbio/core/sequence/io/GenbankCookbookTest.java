@@ -35,7 +35,6 @@ import org.junit.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -79,21 +78,17 @@ public class GenbankCookbookTest {
 		ProteinSequence proteinSequence = new ProteinSequence(genbankProteinReader);
 		genbankProteinReader.getHeaderParser().parseHeader(genbankProteinReader.getHeader(), proteinSequence);
 		assertNotNull(proteinSequence.getAccession());
-		//logger.info("Sequence({},{}) = {}...", proteinSequence.getAccession(), proteinSequence.getLength(), proteinSequence.getSequenceAsString().substring(0, 10));
 
 	GenbankProxySequenceReader<NucleotideCompound> genbankDNAReader
 	= new GenbankProxySequenceReader<NucleotideCompound>(System.getProperty("java.io.tmpdir"), "NM_001126", DNACompoundSet.getDNACompoundSet());
 	DNASequence dnaSequence = new DNASequence(genbankDNAReader);
 	genbankDNAReader.getHeaderParser().parseHeader(genbankDNAReader.getHeader(), dnaSequence);
 	assertNotNull(dnaSequence.getAccession());
-	//logger.info("Sequence({},{}) = {}...", dnaSequence.getAccession(), dnaSequence.getLength(), dnaSequence.getSequenceAsString().substring(0, 10));
 		/*
 		 * Method 2: With the GenbankReaderHelper
 		 */
 		//Try with the GenbankReaderHelper
 		ClasspathResource dnaResource = new ClasspathResource("NM_000266.gb", true);
-		//File dnaFile = new File("src/test/resources/NM_000266.gb");
-		//File protFile = new File("src/test/resources/BondFeature.gb");
 		ClasspathResource protResource = new ClasspathResource("BondFeature.gb");
 
 		Map<String, DNASequence> dnaSequences = GenbankReaderHelper.readGenbankDNASequence(dnaResource.getInputStream());

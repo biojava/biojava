@@ -759,7 +759,6 @@ public class SecStrucCalc {
 			SecStrucGroup b  = groups[i+1];
 
 			if ( !b.hasAtom("H") ) {
-				//Atom H = calc_H(a.getC(), b.getN(), b.getCA());
 				Atom H = calcSimple_H(a.getC(), a.getO(), b.getN());
 				b.setH(H);
 			}
@@ -1036,7 +1035,6 @@ public class SecStrucCalc {
 
 		Atom h = Calc.subtract(c,o);
 		double dist = Calc.getDistance(o,c);
-		//System.out.println(dist);
 		double x = n.getX() + h.getX() / dist;
 		double y = n.getY() + h.getY() / dist;
 		double z = n.getZ() + h.getZ() / dist;

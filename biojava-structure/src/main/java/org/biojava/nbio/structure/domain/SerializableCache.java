@@ -102,7 +102,6 @@ public class SerializableCache <K,V>{
 	}
 
 	public void disableCache(){
-		//flushCache();
 		serializedCache = null;
 	}
 
@@ -139,7 +138,6 @@ public class SerializableCache <K,V>{
 			return null;
 		}
 
-		//if ( debug )
 		logger.info("Reloaded from cache: " + f.getName()+ " size: " + serializedCache.keySet().size() + " cached records.");
 		return serializedCache;
 	}

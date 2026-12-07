@@ -209,7 +209,5 @@ public class GeneIDGFF2Reader {
 		for(FeatureI feature : listGenes){
 			logger.info("Gene Feature: {}", feature);
 		}
-//        logger.info(listGenes);
-		//	GeneMarkGTF.write( list, args[1] );
 	}
 }

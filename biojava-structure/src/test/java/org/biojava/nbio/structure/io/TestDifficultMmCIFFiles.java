@@ -114,7 +114,6 @@ public class TestDifficultMmCIFFiles {
 		assertTrue(sCif.isNmr());
 
 		// no more revision records since v5 - JD 2017-07-13
-		//assertTrue(sCif.getPDBHeader().getRevisionRecords().size() > 1);
 
 
 	}

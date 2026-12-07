@@ -35,10 +35,6 @@ public class DemoBerkeleyScop {
 	public static void main(String[]args){
 
 
-		//ScopDatabase berkeley = new BerkeleyScopInstallation();
-
-		//ScopFactory.setScopDatabase(berkeley);
-
 		AtomCache cache = new AtomCache();
 		// whenever you want to get access to SCOP now request it like this:
 		ScopDatabase scop = ScopFactory.getSCOP("1.75");

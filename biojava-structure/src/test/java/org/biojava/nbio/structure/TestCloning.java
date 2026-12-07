@@ -167,9 +167,6 @@ public class TestCloning {
 			Iterator<Group> it = test.getAtomGroups().iterator();
 			for (final Group g : chain.getAtomGroups()) {
 				final Group testGroup = it.next();
-				// if (g.hasAltLoc()) {
-				// System.out.println(g.toString());
-				// }
 				assertEquals(g.getAltLocs().size(), testGroup.getAltLocs().size());
 			}
 

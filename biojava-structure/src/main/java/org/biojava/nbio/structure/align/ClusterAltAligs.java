@@ -90,8 +90,6 @@ public class ClusterAltAligs {
 					}
 				}
 				float perpos = (samepos / (float)idxA.length) * 100;
-				//System.out.println("aa " + i + " samepos:"+ samepos +
-				//		" l1:"+ idxA.length + " l2:" + idxB.length + " perpos:" + perpos);
 
 				if ( perpos > cutoff){
 					currentCluster.add(j);
@@ -113,7 +111,6 @@ public class ClusterAltAligs {
 		int cpos = 0;
 		while (iter.hasNext()){
 			cpos++;
-			//System.out.println("cluster "+cpos+":");
 			List<Integer> cluster = iter.next();
 			Iterator<Integer> iter2 = cluster.iterator();
 			while (iter2.hasNext()){
@@ -121,7 +118,6 @@ public class ClusterAltAligs {
 
 				AlternativeAlignment alig = aligs[i];
 				alig.setCluster(cpos);
-				//System.out.println( " ("+ aligs[i.intValue()]+")");
 
 			}
 

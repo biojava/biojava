@@ -194,7 +194,6 @@ public class StructureImpl implements Structure {
 
 			for (Group g : groups) {
 				String rnum = g.getResidueNumber().toString();
-				//System.out.println(g + " >" + rnum + "< >" + pdbResnum + "<");
 				// we only mutate amino acids
 				// and ignore hetatoms and nucleotides in this case
 				if (rnum.equals(pdbResnum)) {
@@ -304,7 +303,6 @@ public class StructureImpl implements Structure {
 		for (Chain c: modelChains)
 			c.setStructure(this);
 
-		//System.out.println("model size:" + models.size());
 		Model model = new Model();
 		model.setChains(modelChains);
 

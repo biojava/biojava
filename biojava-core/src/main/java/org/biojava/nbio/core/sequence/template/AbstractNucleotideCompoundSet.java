@@ -80,10 +80,6 @@ public abstract class AbstractNucleotideCompoundSet<C extends NucleotideCompound
 					NucleotideCompound lcSourceCompound = toLowerCase(sourceCompound);
 					NucleotideCompound lcTargetCompound = toLowerCase(targetCompound);
 
-				//equivalentsMap.put(sourceCompound, targetCompound);
-			//      equivalentsMap.put(sourceCompound, lcTargetCompound);
-
-
 					checkAdd(equivalentsMap, sourceCompound, targetCompound);
 					checkAdd(equivalentsMap, sourceCompound, lcTargetCompound);
 

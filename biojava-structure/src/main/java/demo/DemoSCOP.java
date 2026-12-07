@@ -56,7 +56,6 @@ public class DemoSCOP
 		ScopDatabase scop = new ScopInstallation();
 
 		// an alternative would be this one, which fetches data dynamically
-		//ScopDatabase scop = new RemoteScopInstallation();
 
 		ScopFactory.setScopDatabase(scop);
 
@@ -144,10 +143,6 @@ public class DemoSCOP
 				Atom[] ca2 = StructureTools.getAtomCAArray(s2);
 				StructureAlignment ce = StructureAlignmentFactory.getAlgorithm(CeMain.algorithmName);
 				AFPChain afpChain = ce.align(ca1, ca2);
-
-				//System.out.println(afpChain.toCE(ca1, ca2));
-
-				//StructureAlignmentDisplay.display(afpChain, ca1, ca2);
 
 				System.out.println(dom1.getScopId() + " vs. " + dom2.getScopId()+ " :" + afpChain.getProbability());
 				double tmScore = AFPChainScorer.getTMScore(afpChain, ca1, ca2);

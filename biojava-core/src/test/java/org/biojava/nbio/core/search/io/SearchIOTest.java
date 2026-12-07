@@ -68,9 +68,8 @@ public class SearchIOTest {
 		URL resourceURL = getClass().getResource(resource);
 		File file = new File(resourceURL.getFile());
 
-		final SearchIO instance;
 		try {
-			instance = new SearchIO(file);
+			new SearchIO(file);
 		} catch (Exception e) {
 			fail("test failed:\n"+e.getMessage());
 		}
@@ -85,9 +84,8 @@ public class SearchIOTest {
 		File file = new File(resourceURL.getFile());
 
 		ResultFactory blastResultFactory = new BlastXMLParser();
-		final SearchIO instance;
 		try {
-			instance = new SearchIO(file, blastResultFactory);
+			new SearchIO(file, blastResultFactory);
 		} catch (Exception e) {
 			fail("test failed:\n"+e.getMessage());
 		}
@@ -103,9 +101,8 @@ public class SearchIOTest {
 		File file = new File(resourceURL.getFile());
 
 		ResultFactory blastResultFactory = new BlastXMLParser();
-		final SearchIO instance;
 		try {
-			instance = new SearchIO(file, blastResultFactory, 10e-10);
+			new SearchIO(file, blastResultFactory, 10e-10);
 		} catch (Exception e) {
 			fail("test failed:\n"+e.getMessage());
 		}

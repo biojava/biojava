@@ -444,7 +444,6 @@ public class DownloadChemCompProvider implements ChemCompProvider {
                 // wait half a second
                 Thread.sleep(500);
             } catch (InterruptedException e) {
-                //e.printStackTrace();
                 logger.error("Thread interrupted "+e.getMessage());
             }
 

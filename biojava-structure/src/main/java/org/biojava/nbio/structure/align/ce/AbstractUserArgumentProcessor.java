@@ -403,12 +403,7 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 						System.err.println(e.getMessage());
 						e.printStackTrace();
 					}
-					//StructureAlignmentJmol jmol = algorithm.display(afpChain,ca1,ca2,hetatms1, nucs1, hetatms2, nucs2);
 
-					//String result = afpChain.toFatcat(ca1, ca2);
-					//String rot = afpChain.toRotMat();
-
-					//DisplayAFP.showAlignmentImage(afpChain, ca1,ca2,jmol);
 				}
 			}
 
@@ -492,9 +487,6 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 			}
 
 			//
-			//else {
-			//	fileName = getAutoFileName(afpChain);
-			//}
 		} else
 
 			if ( params.getOutFile() != null) {
@@ -505,7 +497,6 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 			System.err.println("Can't write outputfile. Either provide a filename using -outFile or set -autoOutputFile to true .");
 			System.exit(1); return;
 		}
-		//System.out.println("writing results to " + fileName + " " + params.getSaveOutputDir());
 
 		FileOutputStream out; // declare a file output object
 		PrintStream p; // declare a print stream object

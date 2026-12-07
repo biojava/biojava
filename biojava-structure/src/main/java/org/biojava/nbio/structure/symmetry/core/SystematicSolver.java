@@ -126,15 +126,11 @@ public class SystematicSolver implements QuatSymmetrySolver {
 		}
 		g.completeGroup();
 
-//   	System.out.println("Completing rotation group from: " +symmetryOperations.getSymmetryOperationCount() + " to " + g.getPermutationCount());
-
 		// the group is complete, nothing to do
 		if (g.getOrder() == rotations.getOrder()) {
 			return;
 		}
 
-//  	System.out.println("complete group: " +  rotations.getOrder() +"/" + g.getOrder());
-		// try to complete the group
 		for (int i = 0; i < g.getOrder(); i++) {
 			List<Integer> permutation = g.getPermutation(i);
 			if (isValidPermutation(permutation)) {

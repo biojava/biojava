@@ -71,10 +71,6 @@ public class NonstandardProteinCompoundTest  {
 
 		AminoAcidCompoundSet compoundSet = AminoAcidCompoundSet.getAminoAcidCompoundSet();
 
-/*		for (AminoAcidCompound compound : seq) {
-			System.out.println(compound.getShortName() + " " + compound.getLongName() + " " + compound.getDescription() + " | " + compoundSet.getEquivalentCompounds(compound) + " " + compound.getMolecularWeight() + " " + compound.getBase());
-		}
-		*/
 		assertTrue(compoundSet.isValidSequence(seq));
 
 

@@ -836,7 +836,6 @@ public class Calc {
 		y *= s;
 		z *= s;
 
-		//Atom b = new AtomImpl();
 		a.setX(x);
 		a.setY(y);
 		a.setZ(z);
@@ -881,7 +880,6 @@ public class Calc {
 		double yc = s*x.getY() + b.getY();
 		double zc = s*x.getZ() + b.getZ();
 
-		//Atom a = new AtomImpl();
 		b.setX(xc);
 		b.setY(yc);
 		b.setZ(zc);

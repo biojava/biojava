@@ -121,18 +121,13 @@ public class GeneFeatureHelper {
 				GeneSequence geneSeq = chromosomeSequence.addGene(new AccessionID(geneaccession), bioStart, bioEnd, strand);
 				geneSeq.addNote(note);
 				geneSeq.setSource(uppercaseFastaFile.getName());
-				//String transcriptName = geneaccession + "-transcript";
-				//TranscriptSequence transcriptSequence = geneSeq.addTranscript(new AccessionID(transcriptName), bioStart, bioEnd);
 
 				int runningFrameLength = 0;
 				for (int i = 0; i < exonBoundries.size() - 1; i = i + 2) {
 					int cdsBioStart = exonBoundries.get(i) + bioStart;
 					int cdsBioEnd = exonBoundries.get(i + 1) + bioStart;
 					runningFrameLength = runningFrameLength + Math.abs(cdsBioEnd - cdsBioStart) + 1;
-					//String cdsName = transcriptName + "-cds-" + cdsBioStart + "-" + cdsBioEnd;
 
-					//AccessionID cdsAccessionID = new AccessionID(cdsName);
-					//ExonSequence exonSequence = geneSeq.addExon(cdsAccessionID, cdsBioStart, cdsBioEnd);
 					int remainder = runningFrameLength % 3;
 					//int frame = 0;
 					if (remainder == 1) {
@@ -140,7 +135,6 @@ public class GeneFeatureHelper {
 					} else if (remainder == 2) {
 						//frame = 1;
 					}
-					//CDSSequence cdsSequence = transcriptSequence.addCDS(cdsAccessionID, cdsBioStart, cdsBioEnd, frame);
 				}
 
 
@@ -216,13 +210,8 @@ public class GeneFeatureHelper {
 
 
 
-				//      String seqName = feature.seqname();
-				//FeatureI startCodon = null;
-				//FeatureI stopCodon = null;
 				Integer startCodonBegin = null;
 				Integer stopCodonEnd = null;
-				//String startCodonName = "";
-				//String stopCodonName = "";
 
 
 				// now select only the coding regions of this gene
@@ -283,20 +272,6 @@ public class GeneFeatureHelper {
 
 				}
 				TranscriptSequence transcriptSequence = geneSequence.addTranscript(transcriptAccessionID, startCodonBegin, stopCodonEnd);
-				/*
-				if (startCodon != null) {
-					if (startCodonName == null || startCodonName.length() == 0) {
-						startCodonName = transcriptid + "-start_codon-" + startCodon.location().bioStart() + "-" + startCodon.location().bioEnd();
-					}
-					transcriptSequence.addStartCodonSequence(new AccessionID(startCodonName), startCodon.location().bioStart(), startCodon.location().bioEnd());
-				}
-				if (stopCodon != null) {
-					if (stopCodonName == null || stopCodonName.length() == 0) {
-						stopCodonName = transcriptid + "-stop_codon-" + stopCodon.location().bioStart() + "-" + stopCodon.location().bioEnd();
-					}
-					transcriptSequence.addStopCodonSequence(new AccessionID(stopCodonName), stopCodon.location().bioStart(), stopCodon.location().bioEnd());
-				}
-				*/
 
 				for (FeatureI cdsFeature : cdsFeatures) {
 					Feature cds = (Feature) cdsFeature;
@@ -305,7 +280,6 @@ public class GeneFeatureHelper {
 						cdsName = transcriptid + "-cds-" + cds.location().bioStart() + "-" + cds.location().bioEnd();
 					}
 					AccessionID cdsAccessionID = new AccessionID(cdsName);
-					//ExonSequence exonSequence = geneSequence.addExon(cdsAccessionID, cdsFeature.location().bioStart(), cdsFeature.location().bioEnd());
 					CDSSequence cdsSequence = transcriptSequence.addCDS(cdsAccessionID, cdsFeature.location().bioStart(), cdsFeature.location().bioEnd(), cds.frame());
 					cdsSequence.setSequenceScore(cds.score());
 				}
@@ -373,7 +347,6 @@ public class GeneFeatureHelper {
 			String mRNANote = mRNAFeature.getAttribute("Note");
 			String mRNAParent = mRNAFeature.getAttribute("Parent");
 			if (mRNAParent != null && mRNAParent.length() > 0) {
-			   // FeatureList geneFeatureList = listGenes.selectByAttribute("ID", mRNAParent);
 				FeatureList geneFeatureList = featureIDHashMap.get(mRNAParent);
 				Feature geneFeature = (Feature) geneFeatureList.get(0);
 				geneID = geneFeature.getAttribute("ID");
@@ -393,7 +366,6 @@ public class GeneFeatureHelper {
 
 			AccessionID geneAccessionID = new AccessionID(geneID);
 
-		  //  FeatureList mRNAChildren = listGenes.selectByAttribute("Parent", mRNAID);
 			FeatureList mRNAChildren = featureParentHashMap.get(mRNAID);
 			FeatureList cdsFeatures = mRNAChildren.selectByType("CDS");
 			FeatureI feature = cdsFeatures.get(0);
@@ -410,7 +382,6 @@ public class GeneFeatureHelper {
 
 
 
-			//String seqName = feature.seqname();
 			FeatureI startCodon = null;
 			FeatureI stopCodon = null;
 			Integer startCodonBegin = null;
@@ -569,7 +540,6 @@ public class GeneFeatureHelper {
 
 
 
-			//String seqName = feature.seqname();
 			FeatureI startCodon = null;
 			FeatureI stopCodon = null;
 			Integer startCodonBegin = null;
@@ -638,17 +608,6 @@ public class GeneFeatureHelper {
 				geneSequence = seq.addGene(geneAccessionID, startCodonBegin, stopCodonEnd, strand);
 				geneSequence.setSource(source);
 			}
-			/*
-			else {
-
-				if (startCodonBegin < geneSequence.getBioBegin()) {
-					geneSequence.setBioBegin(startCodonBegin);
-				}
-				if (stopCodonEnd > geneSequence.getBioBegin()) {
-					geneSequence.setBioEnd(stopCodonEnd);
-				}
-			}
-			*/
 			TranscriptSequence transcriptSequence = geneSequence.addTranscript(transcriptAccessionID, startCodonBegin, stopCodonEnd);
 			if (startCodon != null) {
 				if (startCodonName == null || startCodonName.length() == 0) {
@@ -670,7 +629,6 @@ public class GeneFeatureHelper {
 					cdsName = geneid + "-cds-" + cds.location().bioStart() + "-" + cds.location().bioEnd();
 				}
 				AccessionID cdsAccessionID = new AccessionID(cdsName);
-				//ExonSequence exonSequence = geneSequence.addExon(cdsAccessionID, cdsFeature.location().bioStart(), cdsFeature.location().bioEnd());
 				transcriptSequence.addCDS(cdsAccessionID, cdsFeature.location().bioStart(), cdsFeature.location().bioEnd(), cds.frame());
 			}
 
@@ -689,9 +647,6 @@ public class GeneFeatureHelper {
 	static public void addGeneMarkGTFGeneFeatures(Map<String, ChromosomeSequence> chromosomeSequenceList, FeatureList listGenes) throws Exception {
 		Collection<String> geneIds = listGenes.attributeValues("gene_id");
 		for (String geneid : geneIds) {
-			//       if(geneid.equals("45_g")){
-			//           int dummy =1;
-			//       }
 			FeatureList gene = listGenes.selectByAttribute("gene_id", geneid);
 			FeatureI geneFeature = gene.get(0);
 			ChromosomeSequence seq = chromosomeSequenceList.get(geneFeature.seqname());
@@ -715,7 +670,6 @@ public class GeneFeatureHelper {
 					strand = Strand.NEGATIVE;
 				}
 
-				//String seqName = feature.seqname();
 				FeatureI startCodon = null;
 				FeatureI stopCodon = null;
 				Integer startCodonBegin = null;
@@ -828,7 +782,6 @@ public class GeneFeatureHelper {
 						cdsName = transcriptid + "-cds-" + cds.location().bioStart() + "-" + cds.location().bioEnd();
 					}
 					AccessionID cdsAccessionID = new AccessionID(cdsName);
-					//ExonSequence exonSequence = geneSequence.addExon(cdsAccessionID, cdsFeature.location().bioStart(), cdsFeature.location().bioEnd());
 					transcriptSequence.addCDS(cdsAccessionID, cdsFeature.location().bioStart(), cdsFeature.location().bioEnd(), frame);
 				}
 			}
@@ -842,13 +795,10 @@ public class GeneFeatureHelper {
 			for (GeneSequence geneSequence : dnaSequence.getGeneSequences().values()) {
 				for (TranscriptSequence transcriptSequence : geneSequence.getTranscripts().values()) {
 					//TODO remove?
-//                    DNASequence dnaCodingSequence = transcriptSequence.getDNACodingSequence();
-//                    logger.info("CDS={}", dnaCodingSequence.getSequenceAsString());
 
 					try {
 						ProteinSequence proteinSequence = transcriptSequence.getProteinSequence();
 
-//                        logger.info("{} {}", proteinSequence.getAccession().getID(), proteinSequence);
 						if (proteinSequenceHashMap.containsKey(proteinSequence.getAccession().getID())) {
 							throw new Exception("Duplicate protein sequence id=" + proteinSequence.getAccession().getID() + " found at Gene id=" + geneSequence.getAccession().getID());
 						} else {
@@ -877,32 +827,10 @@ public class GeneFeatureHelper {
 	}
 
 	public static void main(String[] args) throws Exception {
-/*        if (false) {
-			LinkedHashMap<String, ChromosomeSequence> chromosomeSequenceList = GeneFeatureHelper.loadFastaAddGeneFeaturesFromGeneMarkGTF(new File("Scaffolds.fna"), new File("genemark_hmm.gtf"));
-			LinkedHashMap<String, ProteinSequence> proteinSequenceList = GeneFeatureHelper.getProteinSequences(chromosomeSequenceList.values());
-		}
-
-		if (false) {
-			LinkedHashMap<String, ChromosomeSequence> chromosomeSequenceList = GeneFeatureHelper.loadFastaAddGeneFeaturesFromGlimmerGFF3(new File("Scaffolds.fna"), new File("glimmerhmm.gff"));
-			LinkedHashMap<String, ProteinSequence> proteinSequenceList = GeneFeatureHelper.getProteinSequences(chromosomeSequenceList.values());
-			//  for (ProteinSequence proteinSequence : proteinSequenceList.values()) {
-			//      logger.info(proteinSequence.getAccession().getID() + " " + proteinSequence);
-			//  }
-			FastaWriterHelper.writeProteinSequence(new File("predicted_glimmer.faa"), proteinSequenceList.values());
-
-		}
-		if (false) {
-			GeneFeatureHelper.outputFastaSequenceLengthGFF3(new File("Scaffolds.fna"), new File("scaffolds.gff3"));
-		}
-
- */
 
 		try {
 
 			if (true) {
-				//File fastaSequenceFile = new File("Scaffolds.fna");
-				//File gff3File = new File("geneid-v6.gff3");
-				//LinkedHashMap<String, ChromosomeSequence> chromosomeSequenceHashMap = GeneFeatureHelper.loadFastaAddGeneFeaturesFromGmodGFF3(fastaSequenceFile, gff3File,true);
 			}
 
 		} catch (Exception e) {

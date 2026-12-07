@@ -182,7 +182,6 @@ public class TestSymmetryAxes {
 		symmetryAxes.get(axisNum).getOperator().transform(x);
 		assertTrue(String.format("SymmAxis %d of %s=%s not %s",axisNum,round(repeats[7]),round(x),round(repeats[6])),x.epsilonEquals(repeats[6], 1e-5));
 		assertEquals(6,symmetryAxes.get(axisNum).getFirstRepeat());
-		axisNum++;
 	}
 	private static Point3d round(Point3d p) {
 		return new Point3d(Math.round(p.x*100)/100.,Math.round(p.y*100)/100.,Math.round(p.z*100)/100.);
@@ -321,7 +320,6 @@ public class TestSymmetryAxes {
 		x = new Point3d(repeats[7]);
 		symmetryAxes.get(axisNum).getOperator().transform(x);
 		assertTrue(String.format("SymmAxis %d of %s=%s not %s",axisNum,round(repeats[7]),round(x),round(repeats[6])),x.epsilonEquals(repeats[6], 1e-5));
-		axisNum++;
 	}
 
 }

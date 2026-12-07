@@ -24,7 +24,6 @@ package org.biojava.nbio.structure.basepairs;
 import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.StructureIO;
-import org.biojava.nbio.structure.basepairs.BasePairParameters;
 import org.junit.Test;
 
 import java.io.IOException;
@@ -48,7 +47,6 @@ public class TestBasePairParameters {
 
 	BasePairParameters bp = new BasePairParameters(structure);
 	bp.analyze();
-	//String sequence = bp.getPairSequence();
 
 	assertEquals(147, bp.getLength());
 	// below all this set of comparator data was from an external program, 3DNA.

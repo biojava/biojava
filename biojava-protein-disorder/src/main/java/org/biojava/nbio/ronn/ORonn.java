@@ -26,7 +26,6 @@ package org.biojava.nbio.ronn;
 
 import org.biojava.nbio.data.sequence.FastaSequence;
 import org.biojava.nbio.data.sequence.SequenceUtil;
-import org.biojava.nbio.ronn.ModelLoader.Model;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,7 +38,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.*;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 
@@ -112,7 +110,6 @@ IOException {
 			if (layout == ResultLayout.VERTICAL) {
 				for (int i = 0; i < meanScores.length; i++) {
 					out.printf(Locale.US, "%c\t%.2f%n", seqs[i], meanScores[i]);
-					//out.printf(Locale.US, "%c\t%f%n", seqs[i], meanScores[i]);
 				}
 			} else {
 				final StringBuilder seqLine = new StringBuilder();

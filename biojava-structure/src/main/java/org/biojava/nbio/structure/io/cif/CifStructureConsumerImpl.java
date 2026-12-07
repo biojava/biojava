@@ -128,7 +128,6 @@ public class CifStructureConsumerImpl implements CifStructureConsumer {
     private List<Chain> currentModel;
     private PDBHeader pdbHeader;
     private String currentNmrModelNumber;
-	private Em3dReconstruction em3dReconstruction;
     private List<Chain> entityChains;
 
     private Entity entity;
@@ -653,8 +652,6 @@ public class CifStructureConsumerImpl implements CifStructureConsumer {
 
     @Override
     public void consumeEm3dReconstruction(Em3dReconstruction em3dReconstruction) {
-    	this.em3dReconstruction = em3dReconstruction;
-
         for (int rowIndex = 0; rowIndex < em3dReconstruction.getRowCount(); rowIndex++) { //can it have more than 1 value?
         	final FloatColumn resolution = em3dReconstruction.getResolution();
 			if (ValueKind.PRESENT.equals(resolution.getValueKind(rowIndex)))
@@ -697,7 +694,6 @@ public class CifStructureConsumerImpl implements CifStructureConsumer {
             // TODO some of this code is analogous to getNewGroup() and we should try to unify them - JD 2016-03-08
 
             Group g = ChemCompGroupFactory.getGroupFromChemCompDictionary(entityPolySeq.getMonId().get(rowIndex));
-            //int seqId = Integer.parseInt(entityPolySeq.getNum());
             if (g != null && !g.getChemComp().isEmpty()) {
                 if (g instanceof AminoAcidImpl) {
                     AminoAcidImpl aa = (AminoAcidImpl) g;
@@ -1693,7 +1689,6 @@ public class CifStructureConsumerImpl implements CifStructureConsumer {
     private void linkEntities() {
         for (List<Chain> allModel : allModels) {
             for (Chain chain : allModel) {
-                //logger.info("linking entities for " + chain.getId() + " "  + chain.getName());
                 String entityId = asymId2entityId.get(chain.getId());
 
                 if (entityId == null) {

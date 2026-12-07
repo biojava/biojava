@@ -181,15 +181,10 @@ public class HelixAxisAligner extends AxisAligner {
 
 		Point3d geometricCenter = new Point3d();
 		Vector3d translation = new Vector3d();
-//		reverseTransformationMatrix.get(translation);
 
 		// TODO does this apply to the helic case?
 		// calculate adjustment around z-axis and transform adjustment to
 		//  original coordinate frame with the reverse transformation
-
-//		Vector3d corr = new Vector3d(0,minBoundary.y+getDimension().y, 0);
-//		reverseTransformationMatrix.transform(corr);
-//		geometricCenter.set(corr);
 
 		reverseTransformationMatrix.transform(translation);
 		geometricCenter.add(translation);
@@ -245,8 +240,6 @@ public class HelixAxisAligner extends AxisAligner {
 			calcCenterOfRotation();
 
 			// orient helix along Y axis by rotating 90 degrees around X-axis
-//			transformationMatrix = reorientHelix(0);
-//			calcReverseTransformation();
 
 			modified = false;
 		}
@@ -281,7 +274,6 @@ public class HelixAxisAligner extends AxisAligner {
 		centerOfRotation.y = 0;
 		// transform center of rotation to the original coordinate frame
 		reverseTransformationMatrix.transform(centerOfRotation);
-//		System.out.println("center of rotation: " + centerOfRotation);
 		return centerOfRotation;
 	}
 
@@ -325,18 +317,15 @@ public class HelixAxisAligner extends AxisAligner {
 		double rise = p2.y - p1.y;
 		// use phythagorean theoremm to calculate chord length between two subunit centers
 		double chord = Math.sqrt(dTotal*dTotal - rise*rise);
-//		System.out.println("Chord d: " + dTotal + " rise: " + rise + "chord: " + chord);
 		double angle = helixLayers.getByLargestContacts().getAxisAngle().angle;
 
 		// using the axis angle and the chord length, we can calculate the radius of the helix
 		// http://en.wikipedia.org/wiki/Chord_%28geometry%29
 		double radius = chord/Math.sin(angle/2)/2; // can this go to zero?
-//		System.out.println("Radius: " + radius);
 
 		// project the radius onto the vector that points toward the helix axis
 		v3.scale(radius);
 		v3.add(p2);
-//		System.out.println("Angle: " + Math.toDegrees(helixLayers.getByLowestAngle().getAxisAngle().angle));
 		Point3d cor = new Point3d(v3);
 		return cor;
 	}
@@ -372,7 +361,6 @@ public class HelixAxisAligner extends AxisAligner {
 			if (depthMap.get(meanDepth) != null) {
 				meanDepth += 0.01;
 			}
-//			System.out.println("calcAlignedOrbits: " + meanDepth + " orbit: " + orbit);
 			depthMap.put(meanDepth, orbit);
 		}
 
@@ -382,7 +370,6 @@ public class HelixAxisAligner extends AxisAligner {
 			// order subunit in a clockwise rotation around the z-axis
 			/// starting at the 12 O-clock position (+y position)
 			// TODO how should this be aligned??
-	//		alignWithReferenceAxis(orbit);
 			alignedOrbits.add(orbit);
 		}
 	}
@@ -539,9 +526,6 @@ public class HelixAxisAligner extends AxisAligner {
 				xzRadiusMax = Math.max(xzRadiusMax, Math.sqrt(probe.x*probe.x + probe.z * probe.z));
 			}
 		}
-//		System.out.println("MinBoundary: " + minBoundary);
-//		System.out.println("MaxBoundary: " + maxBoundary);
-//		System.out.println("zxRadius: " + xzRadiusMax);
 	}
 
 	/*
@@ -599,7 +583,6 @@ public class HelixAxisAligner extends AxisAligner {
 	 * @return principal rotation vector
 	 */
 	private void calcPrincipalRotationVector() {
-//		AxisAngle4d axisAngle = helixLayers.getByLowestAngle().getAxisAngle();
 		AxisAngle4d axisAngle = helixLayers.getByLargestContacts().getAxisAngle();
 		principalRotationVector = new Vector3d(axisAngle.x, axisAngle.y, axisAngle.z);
 	}
@@ -623,8 +606,6 @@ public class HelixAxisAligner extends AxisAligner {
 	private Vector3d orthogonalize(Vector3d vector1, Vector3d vector2) {
 		double dot = vector1.dot(vector2);
 		Vector3d ref = new Vector3d(vector2);
-//		System.out.println("p.r: " + dot);
-//		System.out.println("Orig refVector: " + referenceVector);
 		if (dot < 0) {
 			vector2.negate();
 		}
@@ -632,15 +613,12 @@ public class HelixAxisAligner extends AxisAligner {
 			logger.info("HelixAxisAligner: reference axis parallel");
 		}
 		vector2.cross(vector1, vector2);
-//		System.out.println("Intermed. refVector: " + vector2);
 		vector2.normalize();
-//		referenceVector.cross(referenceVector, principalRotationVector);
 		vector2.cross(vector1, vector2);
 		vector2.normalize();
 		if (ref.dot(vector2) < 0) {
 			vector2.negate();
 		}
-//		System.out.println("Mod. refVector: " + vector2);
 		return vector2;
 	}
 	/**

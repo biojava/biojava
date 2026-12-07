@@ -42,12 +42,6 @@ public class TestEntityHeuristics {
 
 
 
-	//public void testCompoundHeuristics() throws IOException {
-	//	for (String fileName:FILES_TO_TEST) {
-	//		testFile(fileName);
-	//	}
-	//}
-
 	@Test
 	public void test1b8gRaw() throws IOException, StructureException {
 

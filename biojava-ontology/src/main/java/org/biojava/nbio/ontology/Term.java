@@ -141,9 +141,6 @@ public interface Term extends Annotatable {
 				throw new NullPointerException("Name must not be null");
 			}
 			// by AP - description can change from now on...
-			//if (description == null) {
-			//    throw new NullPointerException("Description must not be null");
-			//}
 			if (ontology == null) {
 				throw new NullPointerException("Ontology must not be null");
 			}

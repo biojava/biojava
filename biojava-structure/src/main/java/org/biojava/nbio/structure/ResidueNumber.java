@@ -160,10 +160,6 @@ public class ResidueNumber implements Serializable, Comparable<ResidueNumber>
 	public String toString() {
 
 		StringWriter writer = new StringWriter();
-		//	   if ( chainName != null){
-		//		   writer.append(chainName);
-		//		   writer.append(":");
-		//	   }
 		writer.append(String.valueOf(seqNum));
 		if (  insCode != null && ( insCode != ' '))
 			writer.append(insCode);

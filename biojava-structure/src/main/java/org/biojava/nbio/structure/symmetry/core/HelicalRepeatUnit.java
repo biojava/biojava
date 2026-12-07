@@ -86,14 +86,11 @@ private List<Point3d> calcRepeatUnitCenters() {
 	List<Point3d> repeatCenters = new ArrayList<Point3d>();
 	List<Point3d> centers = subunits.getCenters();
 
-//	if (modelCount == maxFold && subunits.getSubunitCount() > 3) {
 	if (maxFold%modelCount == 0 && modelCount > 1 && subunits.getSubunitCount() > 3) {
-//		System.out.println("calcRepeatUnitCenters case 1");
 		for (int i = 0; i < modelCount; i++) {
 			List<Integer> subunitIndices = new ArrayList<>();
 			Point3d p = new Point3d();
 			int count = 0;
-//			System.out.println("Models: " + models.size());
 			for (int j = 0; j < models.size(); j++) {
 				if (models.get(j) == i) {
 					p.add(centers.get(j));
@@ -101,14 +98,11 @@ private List<Point3d> calcRepeatUnitCenters() {
 					count++;
 				}
 			}
-//			System.out.println("count: " + count);
 			p.scale(1.0/count);
-//			System.out.println("Orig Repeat unit: " + p);
 			repeatCenters.add(p);
 			repeatUnitIndices.add(subunitIndices);
 		}
 	} else {
-//		System.out.println("calcRepeatUnitCenters case21");
 		// TODO need to group subunits into repeating groups
 		// Case of 3B5U: A14, but seems to form (A2)*7 and symmetry related subunits don't have direct contact
 		List<Integer> sequenceClusterIds = subunits.getClusterIds();
@@ -116,7 +110,6 @@ private List<Point3d> calcRepeatUnitCenters() {
 			List<Integer> subunitIndices = new ArrayList<>(1);
 			if (sequenceClusterIds.get(i) == 0) {
 				repeatCenters.add(new Point3d(centers.get(i)));
-//				System.out.println("Orig Repeat unit: " + centers.get(i));
 				subunitIndices.add(i);
 				repeatUnitIndices.add(subunitIndices);
 			}
@@ -124,7 +117,6 @@ private List<Point3d> calcRepeatUnitCenters() {
 	}
 
 	// helixes should have at least 3 repeat centers
-//	System.out.println("Number of repeat centers: " + repeatCenters.size());
 	if (repeatCenters.size() < 3) {
 		repeatCenters.clear();
 	}
@@ -148,7 +140,6 @@ private List<Point3d[]> calcRepeatUnits() {
 	List<Point3d[]> repeatTraces = new ArrayList<Point3d[]>();
 	List<Point3d[]> traces = subunits.getTraces();
 
-//	if (modelCount == maxFold && subunitCount > 3) {
 	if (maxFold%modelCount == 0 && modelCount > 1 && subunits.getSubunitCount() > 3) {
 		for (int i = 0; i < modelCount; i++) {
 			List<Point3d> coords = new ArrayList<Point3d>();
@@ -172,10 +163,6 @@ private List<Point3d[]> calcRepeatUnits() {
 		}
 	}
 
-//	for (int i = 0; i < repeatTraces.size(); i++) {
-//		System.out.println("Repeat " + i);
-//		System.out.println(Arrays.toString(repeatTraces.get(i)));
-//	}
 	return repeatTraces;
 }
 
@@ -200,13 +187,11 @@ private Map<Integer, List<Integer[]>> findClosestPairs(int maxNeighbors) {
 
 	Map<Integer, List<Integer[]>>  distanceMap = new TreeMap<>();
 	int nCenters = repeatUnitCenters.size();
-//	System.out.println("repeatUnitCenters: " + repeatUnitCenters);
 
 	for (int i = 0; i < nCenters-1; i++) {
 		for (int j = i+1; j < nCenters; j++) {
 			float dist = (float)repeatUnitCenters.get(i).distance(repeatUnitCenters.get(j));
 			// round to 2 digits precision
-//			System.out.println("dist pair: " + i + "-" + j + ": " + dist);
 			dist *= 100;
 			int intDist = Math.round(dist);
 			List<Integer[]> pairs = distanceMap.get(intDist);
@@ -226,7 +211,6 @@ private Map<Integer, List<Integer[]>> findClosestPairs(int maxNeighbors) {
 	for (Entry<Integer, List<Integer[]>> entry: distanceMap.entrySet()) {
 		if (! (reducedMap.containsKey(entry.getKey())) ) {
 			reducedMap.put(entry.getKey(), entry.getValue());
-//			System.out.println("dist pair: " + entry.getValue() + ": " + entry.getKey());
 			count++;
 			if (count == maxNeighbors) {
 				break;

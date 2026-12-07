@@ -214,7 +214,6 @@ public class SiftsXMLParser {
 				observed = false;
 			}
 			res.setNotObserved(! observed);
-			//else if ( detail != null && detail.trim().equalsIgnoreCase("Conflict")){
 				//
 			//}
 
@@ -230,8 +229,6 @@ public class SiftsXMLParser {
 					String dbResNum = crossRefEl.getAttribute("dbResNum");
 					String dbResName = crossRefEl.getAttribute("dbResName");
 					String dbChainId = crossRefEl.getAttribute("dbChainId");
-
-				//	System.out.println(dbSource + " " + dbCoordSys + " " + dbAccessionId + " " + dbResNum + " " + dbResName + " " + dbChainId);
 
 					if ( "PDB".equals(dbSource) && "PDBresnum".equals(dbCoordSys)){
 						res.setPdbResNum(dbResNum);

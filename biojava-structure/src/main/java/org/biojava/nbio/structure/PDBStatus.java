@@ -128,9 +128,6 @@ public class PDBStatus {
 
 	private static Status parseStatusRecord(JsonNode jsonNode) {
 		// e.g.
-		// "rcsb_repository_holdings_combined": {
-		//"id_code_replaced_by_latest": "4HHB",
-		//"status": "REMOVED",
 		//"status_code": "OBS"
 		//},
 		JsonNode rcsbRepoHoldingsNode = jsonNode.get("rcsb_repository_holdings_combined");

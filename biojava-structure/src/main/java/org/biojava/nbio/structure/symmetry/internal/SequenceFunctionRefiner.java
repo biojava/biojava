@@ -124,34 +124,8 @@ public class SequenceFunctionRefiner implements SymmetryRefiner {
 		List<Integer> eligible = null;
 		eligible = initializeEligible(alignment,scores,eligible,k,forwardLoops,backwardLoops);
 
-		/* For future heap implementation
-		Comparator<Integer> scoreComparator = new Comparator<Integer>() {
-			@Override public int compare(Integer o1, Integer o2) {
-				if(scores.containsKey(o1)) {
-					if(scores.containsKey(o2)) {
-						// If both have defined scores, compare the scores
-						return scores.get(o1).compareTo(scores.get(o2));
-					} else {
-						// o2 has infinite score, so o1 < o2
-						return -1;
-					}
-				} else {
-					//o1 has infinite score
-					if(scores.containsKey(o2)) {
-						// o1 > o2
-						return 1;
-					} else {
-						//both undefined
-						return 0;
-					}
-				}
-			}
-		};
-		PriorityQueue<Integer> heap = new PriorityQueue<Integer>(alignment.size(), scoreComparator);
-		 */
 		//int step = 0;
 		while (!eligible.isEmpty()) {
-			//System.out.format("Step %d: %s%n", ++step, AlignmentTools.toConciseAlignmentString(alignment));
 
 			// Find eligible residue with lowest scores
 			Integer bestRes = null;
@@ -195,9 +169,7 @@ public class SequenceFunctionRefiner implements SymmetryRefiner {
 			// TODO only update residues which could become ineligible
 			eligible = initializeEligible(alignment, scores, eligible, k, forwardLoops, backwardLoops);
 
-			// System.out.format("Modifying %d -> %d. %d now eligible.%n", resK1,bestRes,eligible.size());
 		}
-		//System.out.format("Step %d: %s%n", ++step, AlignmentTools.toConciseAlignmentString(alignment));
 
 		// Remove remaining edges
 		Iterator<Integer> alignmentIt = alignment.keySet().iterator();
@@ -208,7 +180,6 @@ public class SequenceFunctionRefiner implements SymmetryRefiner {
 				alignmentIt.remove();
 			}
 		}
-		//System.out.format("Step %d: %s%n", ++step, AlignmentTools.toConciseAlignmentString(alignment));
 
 		return alignment;
 	}
@@ -244,7 +215,6 @@ public class SequenceFunctionRefiner implements SymmetryRefiner {
 		}
 
 		// Precalculate f^K-1(x)
-		// Map<Integer, Integer> alignK1 = AlignmentTools.applyAlignment(alignment, k-1);
 		Map<Integer, Integer> alignK1 = applyAlignmentAndCheckCycles(alignment, k - 1, eligible);
 
 		// Remove ineligible residues

@@ -37,8 +37,6 @@ import org.biojava.nbio.structure.geometry.SuperPositions;
 public class StructureAlignmentOptimizer
 {
 
-	//private static final boolean showAlig = false;
-
 	private int pro1Len;
 	private int pro2Len;
 	private int maxLen;
@@ -78,13 +76,8 @@ public class StructureAlignmentOptimizer
 	public StructureAlignmentOptimizer(int b1, int end1, Atom[] c1, int b2, int end2, Atom[] c2,
 			int iniLen, int[][] iniSet) throws StructureException{
 
-		//System.err.println("optimizing range:" + b1 + "-" + end1 + "("+ (end1-b1) + ") b2:  " + b2 + "-" + end2+ "("+ (end2-b2) + ") iniLen " + iniLen);
-		//System.out.println("ca1: " + c1.length + " ca2: " + c2.length);
-
 		int len1 = end1-b1;
 		int len2 = end2-b2;
-
-		//System.err.println("len1: " + len1 + " len2:" + len2);
 
 		pro1Len = len1;
 		pro2Len = len2;
@@ -96,7 +89,6 @@ public class StructureAlignmentOptimizer
 			Atom a = c1[i+b1];
 			//cod1[i] = (Atom)a.clone();
 			Group parent = (Group)a.getGroup().clone();
-			//cod1[i].setParent(parent);
 			cod1[i] = parent.getAtom(a.getName());
 			//cod1[i] = c1[i];
 		}
@@ -104,7 +96,6 @@ public class StructureAlignmentOptimizer
 			Atom a = c2[i+b2];
 			//cod2[i]= (Atom)a.clone();
 			Group parent = (Group)a.getGroup().clone();
-			//cod2[i].setParent(parent);
 			cod2[i] = parent.getAtom(a.getName());
 			//cod2[i] = c2[i];
 		}
@@ -130,14 +121,8 @@ public class StructureAlignmentOptimizer
 
 		sij =  new double[pro1Len][pro2Len];
 
-//      if (showAlig)
-//         showCurrentAlignment(iniLen, equSet, "initial alignment");
-
 	}
 
-//   private void showCurrentAlignment(int len, int[][]set, String title){
-//      BiojavaJmol jmol = new BiojavaJmol();
-//      jmol.setTitle(title);
 //
 //      Chain c1 = new ChainImpl();
 //      c1.setName("A");
@@ -201,9 +186,6 @@ public class StructureAlignmentOptimizer
 		if ( debug)
 			System.err.println("   initial rmsd " + rmsd);
 
-//      if (showAlig)
-//         showCurrentAlignment(equLen, equSet, "after initial superimposeBySet Len:" +equLen + " rmsd:" +rmsd);
-
 		maxKeepStep = 4;
 		keepStep = 0;
 
@@ -251,11 +233,6 @@ public class StructureAlignmentOptimizer
 			//tmp2[i] = cod2[ r2 ];
 
 
-			/*try {
-				System.out.println("before superimpos: " + equSet[0][i]+"-"+ equSet[1][i]+ " dist:" + Calc.getDistance(tmp1[i], cod2[equSet[1][i]]));
-			} catch (Exception e){
-				e.printStackTrace();
-			}*/
 		}
 
 		//superimpose the equivalent residues
@@ -268,18 +245,8 @@ public class StructureAlignmentOptimizer
 		// the rmsd is only for the subset contained in the tmp arrays.
 		rmsd = Calc.rmsd(tmp1,tmp2);
 
-		//System.err.println("rmsd after superimpose by set: " + rmsd);
-
 		//transform structure 2 according to the superimposition of the equivalent residues
 		Calc.transform(cod2, trans);
-
-//      for(i = 0; i < equLen; i ++)    {
-//         try {
-//            System.err.println("after superimpos: " + equSet[0][i]+"-"+ equSet[1][i]+ " dist:" + Calc.getDistance(tmp1[i], cod2[equSet[1][i]]));
-//         } catch (Exception e){
-//            e.printStackTrace();
-//         }
-//      }
 
 	}
 
@@ -296,15 +263,10 @@ public class StructureAlignmentOptimizer
 		int[][]     alnList =  new int[2][maxLen];
 		for(i = 0; i < maxi; i ++)      {
 
-			//if ( debug){
-			//   System.out.println("optimize iteration: " + i);
-			//}
-
 			calMatrix();
 
 			FCAlignHelper aln = new FCAlignHelper(sij,pro1Len,pro2Len,gapIni, gapExt);
 
-			//ALIGN0 *aln = new ALIGN0(sij, pro1Len, pro2Len, gapIni, gapExt);
 			alnLen = aln.getAlignPos(alnList);
 			if(alnLen < 3)  ifstop = true; //very rare, mark by Y.Y on 5/1/03
 			else    ifstop = defineEquPos(alnLen, alnList);
@@ -312,9 +274,6 @@ public class StructureAlignmentOptimizer
 			if(ifstop)      break;
 			Dc += increase;
 
-//         if (showAlig)
-//            if ( i == 0 )
-//               showCurrentAlignment(alnLen, alnList,  "optimizing alignment - after " + i + " iterations alnLen:" + alnLen + " rmsd " + rmsd);
 		}
 
 		if  (debug){
@@ -325,8 +284,6 @@ public class StructureAlignmentOptimizer
 			System.out.println("optimization time: " + (System.currentTimeMillis() - optStart) + " ms.");
 		}
 
-//      if (showAlig)
-//         showCurrentAlignment(alnLen, alnList,  "optimizing alignment - after " + i + " iterations alnLen:" + alnLen + " rmsd " + rmsd);
 	}
 
 	//--------------------------------------------------------------------------------------------------------
@@ -369,14 +326,11 @@ public class StructureAlignmentOptimizer
 		double  rmsdOld = rmsd;
 		double  dis;
 		equLen = 0;
-		//if (debug)
-		//   System.out.println(String.format(" OPT: Dc %f, equLenOld %d, rmsdOld %f, alnLen %d", Dc, equLenOld, rmsdOld, alnLen));
 		for(i = 0; i < alnLen; i ++)    {
 			r1 = alnList[0][i];
 			r2 = alnList[1][i];
 			dis = Calc.getDistance(cod1[r1],cod2[r2]);
 			if(dis <= Dc)   {
-				//System.out.println(r1 + "-"  + r2 + " d:" + dis);
 				equSet[0][equLen] = r1;
 				equSet[1][equLen] = r2;
 				equLen ++;
@@ -385,18 +339,7 @@ public class StructureAlignmentOptimizer
 
 		superimposeBySet();
 
-		//if (debug)
-		//   System.out.println(String.format(" OPT: new equLen %d rmsd %f", equLen, rmsd));
-
 		boolean     ifstop = false;
-
-//      if (debug) {
-//         System.out.print(" OPT: rmsd diff: " + Math.abs(rmsd - rmsdOld) + " equLens: " + equLenOld + ":"+ equLen);
-//         if ( Math.abs(rmsd - rmsdOld) < 1e-10)
-//            System.out.println(" NO DIFF!");
-//         else
-//            System.out.println(" DIFF!");
-//      }
 
 		if((Math.abs(rmsd - rmsdOld) < 1e-10 ) && (equLenOld == equLen)) keepStep ++;
 		else    keepStep = 0;
@@ -416,7 +359,6 @@ public class StructureAlignmentOptimizer
 
 
 		if((stopRmsd <0) && (equLen >= stopLenPer * equLen0))    {
-			//System.err.println("stopRmsd: " + stopRmsd + " setting to rmsd:" + rmsd);
 			stopRmsd = rmsd; //condition 1
 		}
 

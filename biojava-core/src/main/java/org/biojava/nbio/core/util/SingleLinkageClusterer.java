@@ -85,8 +85,6 @@ public class SingleLinkageClusterer {
 
 	private LinkedPair[] dendrogram;
 
-	//private Set<Integer> toSkip;
-
 	private List<Integer> indicesToCheck;
 
 
@@ -145,10 +143,6 @@ public class SingleLinkageClusterer {
 			merge(pair);
 			dendrogram[m] = pair;
 
-			//if (debug) {
-			//	System.out.println("Matrix after iteration "+m+" (merged "+pair.getFirst()+","+pair.getSecond()+")");
-			//	printMatrix();
-			//}
 		}
 
 	}
@@ -257,8 +251,6 @@ public class SingleLinkageClusterer {
 		for (int i=0;i<numItems-1;i++) {
 
 			if (isWithinCutoff(i, cutoff)) {
-
-				//int containingClusterId = getContainingCluster(clusters, dendrogram[i]);
 
 				int firstClusterId = -1;
 				int secondClusterId = -1;

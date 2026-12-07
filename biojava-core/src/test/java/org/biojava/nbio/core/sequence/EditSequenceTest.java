@@ -53,7 +53,6 @@ public class EditSequenceTest {
 		assertSeq(new Edit.Delete<NucleotideCompound>(2,3).edit(seq), "AT");
 
 		//disabling this test, because we can't create a CompoundSet if we have no sequences...
-		// assertSeq(new Edit.Delete<NucleotideCompound>(1,4).edit(seq), "");
 	}
 
 	@Test

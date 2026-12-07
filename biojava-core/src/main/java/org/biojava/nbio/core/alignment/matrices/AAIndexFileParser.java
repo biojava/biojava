@@ -121,7 +121,6 @@ public class AAIndexFileParser {
 			matrix[currentRowPos][i] = s;
 
 			if ( values.length < cols.size() || ( symmetricMatrix)){
-				//System.out.println(values.length + " " + cols.size() + " " + currentRowPos + " " + i + " " +  line);
 				matrix[i][currentRowPos] = s;
 				symmetricMatrix = true;
 			}
@@ -160,7 +159,6 @@ public class AAIndexFileParser {
 		rows = new ArrayList<>();
 		cols = new ArrayList<>();
 
-		//System.out.println(">" + currentRows+"<");
 		AminoAcidCompoundSet compoundSet = AminoAcidCompoundSet.getAminoAcidCompoundSet();
 		for ( int i = 0 ; i < currentRows.length() ; i ++){
 			char c = currentRows.charAt(i);
@@ -185,7 +183,6 @@ public class AAIndexFileParser {
 		currentMatrix.setName(line.substring(2));
 
 
-		//System.out.println("new Matrix " + currentMatrix.getName());
 	}
 
 	//

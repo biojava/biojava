@@ -123,8 +123,6 @@ public class TestQuaternaryStructureProviders {
 			// mmcif list can be longer due to the use of internal chain IDs
 			List<BiologicalAssemblyTransformation> mL = mBioAssemb.getTransforms();
 
-			//assertEquals(pL.size(), mL.size());
-
 			for (BiologicalAssemblyTransformation m1 : pL) {
 				boolean found = false;
 				for (BiologicalAssemblyTransformation m2 : mL) {

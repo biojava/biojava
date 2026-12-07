@@ -161,7 +161,6 @@ public enum Element {
 	// should these be declared final?
 	private int atomicNumber;
 	private int period;
-	//private int hillOrder;
 	private float VDWRadius; // in Angstroms
 	private float covalentRadius; // in Angstroms
 	private int valenceElectronCount;
@@ -177,14 +176,8 @@ public enum Element {
 	private float paulingElectronegativity;
 	// Element type: http://www.ptable.com/
 	private ElementType elementType;
-	//private static final Element[] hillOrderIndex;
 
 //
-//    static {
-//        hillOrderIndex = new Element[Element.values().length + 1];
-//        for (Element e : Element.values()) {
-//            hillOrderIndex[e.getHillOrder()] = e;
-//        }
 //        hillOrderIndex[Element.H.getHillOrder()] = Element.H; // special case for hydrogen
 //    }
 
@@ -215,7 +208,6 @@ public enum Element {
 
 		this.atomicNumber = atomicNumber;
 		this.period = period;
-		//this.hillOrder = hillOrder;
 		this.VDWRadius = VDWRadius;
 		this.covalentRadius = covalentRadius;
 		this.valenceElectronCount = valenceElectronCount;
@@ -278,8 +270,6 @@ public enum Element {
 	 */
 	public int getHillOrder() {
 		throw new RuntimeException("Not implemented, yet!");
-		//throw new NotImplementedYetException();
-		//return hillOrder;
 	}
 
 	/**
@@ -476,6 +466,5 @@ public enum Element {
 	 */
 	public static Element getElementFromHillIndex(int index) {
 		throw new UnsupportedOperationException("Not implemented, yet!");
-		//return hillOrderIndex[index];
 	}
 }

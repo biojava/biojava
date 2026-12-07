@@ -60,7 +60,6 @@ public class DemoChangeChemCompProvider {
 
 		// Set the system wide property where PDB and chemcomp files are being cached.
 		// you can set the path to the local PDB installation either like this
-//		reader.setPath(PDB_PATH);
 		// or via
 		// by setting the PDB_PATH environmental variable or system property
 		// when running the demo (e.g. -DPDB_DIR=/path/to/pdb)

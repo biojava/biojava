@@ -55,7 +55,6 @@ public class TestParsingCalcium {
 		Group g2 = m.getNonPolyChainsByPDB("A").get(0).getGroupByPDB(new ResidueNumber("A",995,null));
 
 		// can't do that! the atom index is not the same!
-		//assertEquals(g1.getAtom(0).toPDB(),g2.getAtom(0).toPDB());
 
 		assertEquals(g1.getAtom(0).getName(),"CA");
 		assertEquals(g1.getAtom(0).getElement(),Element.Ca);

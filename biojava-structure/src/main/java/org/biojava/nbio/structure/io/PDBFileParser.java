@@ -289,7 +289,6 @@ public class PDBFileParser  {
 		parseCAonly = false;
 
 		// this SHOULD not be done
-		// DONOT:setFileParsingParameters(params);
 		// set the correct max values for parsing...
 		loadMaxAtoms = params.getMaxAtoms();
 		atomCAThreshold = params.getAtomCaThreshold();
@@ -323,7 +322,6 @@ public class PDBFileParser  {
 			group = aa ;
 		}
 
-		//		System.out.println("new resNum type: "+ resNum.getType() );
 		return  group ;
 	}
 
@@ -483,9 +481,6 @@ public class PDBFileParser  {
 		String endSeqNum   = line.substring(33,37).trim();
 		String endICode    = line.substring(37,38);
 
-		//System.out.println(initResName + " " + initChainId + " " + initSeqNum + " " + initICode + " " +
-		//        endResName + " " + endChainId + " " + endSeqNum + " " + endICode);
-
 		Map<String,String> m = new HashMap<>();
 
 		m.put("initResName",initResName);
@@ -570,9 +565,6 @@ public class PDBFileParser  {
 		String endSeqNum   = line.substring(33,37).trim();
 		String endICode    = line.substring(37,38);
 
-		//System.out.println(initResName + " " + initChainId + " " + initSeqNum + " " + initICode + " " +
-		//        endResName + " " + endChainId + " " + endSeqNum + " " + endICode);
-
 		Map<String,String> m = new HashMap<>();
 
 		m.put("initResName",initResName);
@@ -634,9 +626,6 @@ public class PDBFileParser  {
 		String endChainId  = line.substring(30,31);
 		String endSeqNum   = line.substring(31,35).trim();
 		String endICode    = line.substring(35,36);
-
-		//System.out.println(initResName + " " + initChainId + " " + initSeqNum + " " + initICode + " " +
-		//        endResName + " " + endChainId + " " + endSeqNum + " " + endICode);
 
 		Map<String,String> m = new HashMap<>();
 
@@ -802,7 +791,6 @@ public class PDBFileParser  {
 
 			aminoCode1 = StructureTools.get1LetterCode(threeLetter);
 
-			//if (aminoCode1 == null) {
 			// could be a nucleotide...
 			// but getNewGroup takes care of that and converts ATOM records with aminoCode1 == nnull to nucleotide...
 			//}
@@ -830,10 +818,6 @@ public class PDBFileParser  {
 		currentChain = null;
 
 		//		 the current chain is finished!
-		//if ( current_chain.getLength() != lengthCheck ){
-		//	System.err.println("the length of chain " + current_chain.getName() + "(" +
-		//			current_chain.getLength() + ") does not match the expected " + lengthCheck);
-		//}
 
 		lengthCheck = Integer.parseInt(newLength);
 
@@ -925,12 +909,7 @@ public class PDBFileParser  {
 
 		// In legacy PDB files the line ends with the PDB code and a serial number, chop those off!
 		//format version 3.0 onwards will have 80 characters in a line
-		//		if (line.length() > 72) {
 		if (isLegacyFormat) {
-			//                    if (DEBUG) {
-			//                        System.out.println("We have a legacy file - truncating line length to 71 characters:");
-			//                        System.out.println(line);
-			//                    }
 			line = line.substring(0, 72);
 		}
 
@@ -962,8 +941,6 @@ public class PDBFileParser  {
 		line = line.replace(continuationField, "").trim();
 
 		StringTokenizer compndTokens = new StringTokenizer(line);
-
-		//		System.out.println("PDBFileParser.pdb_COMPND_Handler: Tokenizing '" + line + "'");
 
 		while (compndTokens.hasMoreTokens()) {
 			String token = compndTokens.nextToken();
@@ -997,12 +974,10 @@ public class PDBFileParser  {
 				}
 			} else if (ignoreCompndFieldValues.contains(token)) {
 				// this field shall be ignored
-				//continuationField = token;
 			}
 		}
 		if (isLastCompndLine) {
 			// final line in the section - finish off the compound
-			//			System.out.println("[pdb_COMPND_Handler] Final COMPND line - Finishing off final MolID header.");
 			compndValueSetter(continuationField, continuationString);
 			continuationString = "";
 			if (current_compound!=null) entities.add(current_compound);
@@ -1053,7 +1028,6 @@ public class PDBFileParser  {
 
 		}
 		if ("CHAIN:".equals(field)) {
-			//System.out.println(value);
 			StringTokenizer chainTokens = new StringTokenizer(value, ",");
 			List<String> chains = new ArrayList<>();
 
@@ -1163,14 +1137,12 @@ public class PDBFileParser  {
 
 		if (!"".equals(fieldList[0])
 				&& sourceFieldValues.contains(fieldList[0])) {
-			//			System.out.println("[PDBFileParser.pdb_COMPND_Handler] Setting continuationField to '" + fieldList[0] + "'");
 			continuationField = fieldList[0];
 			if ("".equals(previousContinuationField)) {
 				previousContinuationField = continuationField;
 			}
 
 		} else if ((fieldList.length > 1) && ( sourceFieldValues.contains(fieldList[1]))) {
-			//			System.out.println("[PDBFileParser.pdb_COMPND_Handler] Setting continuationField to '" + fieldList[1] + "'");
 			continuationField = fieldList[1];
 			if ("".equals(previousContinuationField)) {
 				previousContinuationField = continuationField;
@@ -1193,13 +1165,10 @@ public class PDBFileParser  {
 
 		StringTokenizer compndTokens = new StringTokenizer(line);
 
-		//		System.out.println("PDBFileParser.pdb_COMPND_Handler: Tokenizing '" + line + "'");
-
 		while (compndTokens.hasMoreTokens()) {
 			String token = compndTokens.nextToken();
 
 			if ("".equals(previousContinuationField)) {
-				//				System.out.println("previousContinuationField is empty. Setting to : " + continuationField);
 				previousContinuationField = continuationField;
 			}
 
@@ -1226,12 +1195,10 @@ public class PDBFileParser  {
 				}
 			} else if (ignoreCompndFieldValues.contains(token)) {
 				// this field shall be ignored
-				//continuationField = token;
 			}
 		}
 		if (isLastSourceLine) {
 			// final line in the section - finish off the compound
-			//			System.out.println("[pdb_SOURCE_Handler] Final SOURCE line - Finishing off final MolID header.");
 			sourceValueSetter(continuationField, continuationString);
 			continuationString = "";
 			//compounds.add(current_compound);
@@ -1249,7 +1216,6 @@ public class PDBFileParser  {
 	private void sourceValueSetter(String field, String value) {
 
 		value = value.trim().replace(";", "");
-		//		System.out.println("[sourceValueSetter] " + field);
 		if ("MOL_ID:".equals(field)) {
 
 			try {
@@ -1259,8 +1225,6 @@ public class PDBFileParser  {
 				return;
 			}
 
-
-			//			System.out.println("[sourceValueSetter] Fetching compound " + value + " " + current_compound.getMolId());
 
 		}
 		if ("SYNTHETIC:".equals(field)) {
@@ -1798,7 +1762,6 @@ public class PDBFileParser  {
 			// yes , user wants to get CA only
 			// only parse CA atoms...
 			if (! " CA ".equals(fullname)){
-				//System.out.println("ignoring " + line);
 				atomCount--;
 				return;
 			}
@@ -1808,7 +1771,6 @@ public class PDBFileParser  {
 
 			boolean found = false;
 			for (String ok : params.getAcceptedAtomNames()){
-				//System.out.println(ok + "< >" + fullname +"<");
 
 				if ( ok.equals(fullname.trim())) {
 					found = true;
@@ -1941,7 +1903,6 @@ public class PDBFileParser  {
 	private Group getCorrectAltLocGroup( Character altLoc,
 			String recordName, Character aminoCode1, String groupCode3) {
 
-		// see if we know this altLoc already;
 		List<Atom> atoms = currentGroup.getAtoms();
 		if (!atoms.isEmpty()) {
 			Atom a1 = atoms.get(0);
@@ -1971,10 +1932,8 @@ public class PDBFileParser  {
 
 		if ( groupCode3.equals(currentGroup.getPDBName())) {
 			if ( currentGroup.getAtoms().isEmpty()) {
-				//System.out.println("current group is empty " + current_group + " " + altLoc);
 				return currentGroup;
 			}
-			//System.out.println("cloning current group " + current_group + " " + current_group.getAtoms().get(0).getAltLoc() + " altLoc " + altLoc);
 			Group altLocG = (Group) currentGroup.clone();
 			// drop atoms from cloned group...
 			// https://redmine.open-bio.org/issues/3307
@@ -1984,7 +1943,6 @@ public class PDBFileParser  {
 			return altLocG;
 		}
 
-		//	System.out.println("new  group " + recordName + " " + aminoCode1 + " " +groupCode3);
 		Group altLocG = getNewGroup(recordName,aminoCode1,groupCode3);
 
 
@@ -2077,8 +2035,6 @@ public class PDBFileParser  {
 			Integer hyd4       = conect_helper(line,51,56);
 			Integer salt2      = conect_helper(line,56,61);
 
-			//System.out.println(atomserial+ " "+ bond1 +" "+bond2+ " " +bond3+" "+bond4+" "+
-			//		   hyd1+" "+hyd2 +" "+salt1+" "+hyd3+" "+hyd4+" "+salt2);
 			HashMap<String, Integer> cons = new HashMap<>();
 			cons.put("atomserial",atomserial);
 
@@ -2199,7 +2155,6 @@ public class PDBFileParser  {
 		dbref.setDbSeqEnd(intFromString(dbseqEnd));
 		dbref.setIdbnsEnd(dbinsEnd.charAt(0));
 
-		//System.out.println(dbref.toPDB());
 		dbrefs.add(dbref);
 	}
 
@@ -2417,15 +2372,11 @@ public class PDBFileParser  {
 
 			//this is already in the right format, so no need to fiddle with it...
 			//pdbCode = 'H 221A'
-			//                    String pdbCode = groupString.substring(4, 10).trim();
 			String chainId = groupString.substring(4, 5);
 			Integer resNum = Integer.valueOf(groupString.substring(5, 9).trim());
 			Character insCode = groupString.substring(9, 10).charAt(0);
 			//set insCode to null as a measure to prevent storing thousands of empty Strings
 			//- the empty value is returned using Group.getInsCode()
-			//                    if (insCode.equals(" ")) {
-			//                        insCode = null;
-			//                    }
 
 			logger.debug(String.format("Site: %s: 'resName:%s resNum:%s insCode:%s'", siteID, residueName, resNum, insCode));
 
@@ -2750,17 +2701,14 @@ public class PDBFileParser  {
 	 */
 	private void makeCompounds(List<String> compoundList,
 			List<String> sourceList) {
-		//		System.out.println("[makeCompounds] making compounds from compoundLines");
 
 		for (String line : compoundList) {
 			if (compoundList.indexOf(line) + 1 == compoundList.size()) {
-				//				System.out.println("[makeCompounds] Final line in compoundLines.");
 				isLastCompndLine = true;
 			}
 			pdb_COMPND_Handler(line);
 
 		}
-		//		System.out.println("[makeCompounds] adding sources to compounds from sourceLines");
 		// since we're starting again from the first compound, reset it here
 		if ( entities.isEmpty()){
 			current_compound = new EntityInfo();
@@ -2769,7 +2717,6 @@ public class PDBFileParser  {
 		}
 		for (String line : sourceList) {
 			if (sourceList.indexOf(line) + 1 == sourceList.size()) {
-				//				System.out.println("[makeCompounds] Final line in sourceLines.");
 				isLastSourceLine = true;
 			}
 			pdb_SOURCE_Handler(line);
@@ -2979,11 +2926,9 @@ public class PDBFileParser  {
 				Map<String,String> m = iter.next();
 
 				// assign all residues in this range to this secondary structure type
-				// String initResName = (String)m.get("initResName");
 				String initChainId = m.get("initChainId");
 				String initSeqNum  = m.get("initSeqNum" );
 				String initICode   = m.get("initICode" );
-				// String endResName  = (String)m.get("endResName" );
 				String endChainId  = m.get("endChainId" );
 				String endSeqNum   = m.get("endSeqNum");
 				String endICode    = m.get("endICode");
@@ -3303,8 +3248,6 @@ public class PDBFileParser  {
 	 */
 	private void linkSitesToGroups() {
 
-		//System.out.println("LINK SITES TO GROUPS:" + siteToResidueMap.keySet().size());
-
 		//link the map of siteIds : <ResidueNumber> with the sites by using ResidueNumber to get the correct group back.
 		//the return list
 
@@ -3340,9 +3283,6 @@ public class PDBFileParser  {
 
 				String pdbCode = residueNumber.toString();
 				String chain = residueNumber.getChainName();
-				//                    System.out.println("chain: '" + chain + "'");
-				//                    String resNum = resNum.getSeqNum().toString();
-				//                    System.out.println("resNum: '" + resNum + "'");
 
 				Group linkedGroup = null;
 				try {
@@ -3353,29 +3293,18 @@ public class PDBFileParser  {
 					continue;
 				}
 
-				//                    System.out.println("Adding group: " + linkedGroup.getSeqNum() + " to site " + site.getSiteID());
 				currentSite.getGroups().add(linkedGroup);
 			}
 		}
 
-		//System.out.println("SITEMAP: " + siteMap);
-
 		sites = new ArrayList<>(siteMap.values());
 		structure.setSites(sites);
-		//System.out.println("STRUCTURE SITES: " + structure.getSites().size());
-		//            for (Site site : structure.getSites()) {
-		//                System.out.println(site);
-		//            }
-		//            System.out.println("Linked Site Groups with Chains");
 
 	}
 
 	private void buildjournalArticle() {
 
 		logger.debug("building new JournalArticle");
-		//            for (String line : journalLines) {
-		//                System.out.println(line);
-		//            }
 
 		this.journalArticle = new JournalArticle();
 		//        JRNL        AUTH   M.HAMMEL,G.SFYROERA,D.RICKLIN,P.MAGOTTI,
@@ -3400,9 +3329,7 @@ public class PDBFileParser  {
 				logger.info("can not process Journal line: " + line);
 				continue;
 			}
-			//            System.out.println("'" + line + "'");
 			String subField = line.substring(12, 16);
-			//            System.out.println("'" + subField + "'");
 			if ("AUTH".equals(subField)) {
 				auth.append(line.substring(19, line.length()).trim());
 
@@ -3542,17 +3469,12 @@ public class PDBFileParser  {
 			logger.debug(String.format("Parsing volumeInformation: '%s'", volumeInformation));
 
 			//volumeInformation: 'V. 293    53 1981 '
-			//                      String dateString = ref.substring(ref.length() - 5 , ref.length() - 1).trim();
-			//			String startPageString = ref.substring(ref.length() - 11 , ref.length() - 6).trim();
-			//			String volumeString = ref.substring(ref.length() - 16 , ref.length() - 12).trim();
-			//			String journalString = ref.substring(0 , ref.length() - 18).trim();
 			String dateString = volumeInformation.substring(volumeInformation.length() - 5 , volumeInformation.length() - 1).trim();
 			String startPageString = volumeInformation.substring(volumeInformation.length() - 11 , volumeInformation.length() - 6).trim();
 			String volumeString = volumeInformation.substring(volumeInformation.length() - 16 , volumeInformation.length() - 12).trim();
 			//for the journal string we need to remove the volume information which might be in the middle of the string (e.g. 1gpb, 3pfk)
 			String journalString = ref.substring(0 , 29).trim() + " " + ref.substring(30, ref.length() - 1).replace(volumeInformation.trim(), "").trim();
 			journalString = journalString.trim();
-			//                        System.out.println("journalString: " + journalString);
 
 			logger.debug(String.format("JournalParser found volumeString '%s'", volumeString));
 			logger.debug(String.format("JournalParser found startPageString '%s'", startPageString));
@@ -3566,23 +3488,14 @@ public class PDBFileParser  {
 				} catch (NumberFormatException nfe) {
 					logger.info(dateString + " is not a valid integer for a date in JRNL sub-section REF line 1");
 				}
-				//				if (DEBUG) {
-				//					System.out.println("JournalParser set date " + publicationDate);
-				//				}
 			}
 
 			if (!"    ".equals(startPageString)) {
 				startPage = startPageString;
-				//				if (DEBUG) {
-				//					System.out.println("JournalParser set startPage " + startPage);
-				//				}
 			}
 
 			if (!"    ".equals(volumeString)) {
 				volume = volumeString;
-				//				if (DEBUG) {
-				//					System.out.println("JournalParser set volume " + volume);
-				//				}
 			}
 
 			if (!"    ".equals(journalString)) {
@@ -3618,12 +3531,6 @@ public class PDBFileParser  {
 		}
 
 		String[] authors = authorString.split(",");
-		//        if (DEBUG) {
-		//            for (int i = 0; i < authors.length; i++) {
-		//                String string = authors[i];
-		//                System.out.println("authorBuilder author: '" + string + "'");
-		//            }
-		//        }
 		//        AUTH   SEATTLE STRUCTURAL GENOMICS CENTER FOR INFECTIOUS
 		//        AUTH 2 DISEASE (SSGCID)
 		//        or
@@ -3650,11 +3557,6 @@ public class PDBFileParser  {
 				Author author = new Author();
 				String regex = "\\.";
 				String[] authorNames = authorFullName.split(regex);
-				//                if (DEBUG) {
-				//                    System.out.println("authorNames size " + authorNames.length);
-				//                    for (int j = 0; j < authorNames.length; j++) {
-				//                        String name = authorNames[j];
-				//                        System.out.println("split authName '" + name + "'");
 				//
 				//                    }
 				//                }
@@ -3675,9 +3577,6 @@ public class PDBFileParser  {
 					String initials = "";
 					for (int j = 0; j < authorNames.length - 1; j++) {
 						String initial = authorNames[j];
-						//                        if (DEBUG) {
-						//                            System.out.println("adding initial '" + initial + "'");
-						//                        }
 						//build the initials back up again
 						initials += initial + ".";
 					}

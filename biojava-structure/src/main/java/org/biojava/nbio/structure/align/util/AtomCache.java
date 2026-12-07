@@ -170,13 +170,9 @@ public class AtomCache {
 	public Atom[] getAtoms(StructureIdentifier name) throws IOException, StructureException {
 		Atom[] atoms;
 
-		// System.out.println("loading " + name);
 		Structure s = getStructure(name);
 		atoms = StructureTools.getAtomCAArray(s);
 
-		/*
-		 * synchronized (cache){ cache.put(name, atoms); }
-		 */
 		return atoms;
 	}
 
@@ -199,9 +195,6 @@ public class AtomCache {
 		Structure s = getStructure(name);
 		atoms = StructureTools.getRepresentativeAtomArray(s);
 
-		/*
-		 * synchronized (cache){ cache.put(name, atoms); }
-		 */
 		return atoms;
 	}
 

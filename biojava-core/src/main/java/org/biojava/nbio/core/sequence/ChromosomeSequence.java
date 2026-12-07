@@ -45,7 +45,6 @@ public class ChromosomeSequence extends DNASequence {
 	 * sequence data to be set after construction. Not recommended
 	 */
 	public ChromosomeSequence() {
-//        throw new UnsupportedOperationException("Null constructor not supported");
 	}
 
 	/**

@@ -822,7 +822,6 @@ declare a column header are read by column name rather than by position.
 											logger.info("Deprecated 'IS_DOMAIN_ASSEMBLY' value ignored in line {}. Not printing future similar warnings.",lineNum);
 											warnIsDomainAssembly--;
 										}
-										//assemblyId = null;
 									} else {
 										assemblyId = Long.parseLong(assemblyStr);
 									}
