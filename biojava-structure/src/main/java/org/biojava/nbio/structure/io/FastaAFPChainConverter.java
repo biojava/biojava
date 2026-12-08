@@ -162,23 +162,6 @@ public class FastaAFPChainConverter {
 			CasePreservingProteinSequenceCreator.setLowercaseToNull(second, nonpermutedResidues);
 		}
 
-//		for (int i = 0; i < residues.length; i++) {
-//			if (residues[i] == null) {
-//				System.out.print("=");
-//			} else {
-//				System.out.print(sequence.getSequenceAsString().charAt(i));
-//			}
-//		}
-//		System.out.println();
-//		for (int i = 0; i < residues.length; i++) {
-//			if (nonpermutedResidues[i] == null) {
-//				System.out.print("=");
-//			} else {
-//				System.out.print(second.getSequenceAsString().charAt(i));
-//			}
-//		}
-//		System.out.println();
-
 		return buildAlignment(ca1, ca2, residues, nonpermutedResidues);
 
 	}

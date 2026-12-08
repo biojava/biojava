@@ -59,12 +59,6 @@ public class HetatomImplTest {
 //     * Test of has3D method, of class HetatomImpl.
 //     */
 //    @Test
-//    public void testHas3D() {
-//        System.out.println("has3D");
-//        HetatomImpl instance = new HetatomImpl();
-//        boolean expResult = false;
-//        boolean result = instance.has3D();
-//        assertEquals(expResult, result);
 //        // TODO review the generated test code and remove the default call to fail.
 //        fail("The test case is a prototype.");
 //    }
@@ -474,7 +468,6 @@ public class HetatomImplTest {
 	 */
 	@Test
 	public void testSetGetChain() {
-//        System.out.println("setGetChain");
 		Chain chain = new ChainImpl();
 		chain.setId("A");
 		HetatomImpl instance = new HetatomImpl();
@@ -489,7 +482,6 @@ public class HetatomImplTest {
 	 */
 	@Test
 	public void testGetChainId() {
-//        System.out.println("getChainName");
 		Chain chain = new ChainImpl();
 		chain.setId("A");
 
@@ -507,7 +499,6 @@ public class HetatomImplTest {
 	 */
 	@Test
 	public void testSetGetResidueNumber() {
-//        System.out.println("setGetResidueNumber");
 		ResidueNumber residueNumber = new ResidueNumber("A", 42, ' ');
 		HetatomImpl instance = new HetatomImpl();
 		instance.setResidueNumber(residueNumber);
@@ -519,7 +510,6 @@ public class HetatomImplTest {
 
 	@Test
 	public void testGetResidueNumberUsage() {
-//        System.out.println("testGetResidueNumberUsage");
 		List<Group> resNumgroups = new ArrayList<Group>();
 
 		for (int i = 0; i < bigTestNumber; i++) {

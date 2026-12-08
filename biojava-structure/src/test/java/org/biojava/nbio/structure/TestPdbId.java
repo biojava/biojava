@@ -168,17 +168,14 @@ public class TestPdbId {
 		id1 = new PdbId("1abc");
 		id2 = new PdbId("PDB_00001ABC");
 		id3 = new PdbId("1ABC");
-//		id4 = new PdbId("pdb_00001abc");
 		other = new PdbId("2ABC");
 		
 		assertEquals(id1.hashCode(), id2.hashCode());
 		assertEquals(id1.hashCode(), id3.hashCode());
-//		assertEquals(id1.hashCode(), id4.hashCode());
 		assertNotEquals(id1.hashCode(), other.hashCode());
 		
 		assertTrue(id1.equals(id2));
 		assertTrue(id1.equals(id3));
-//		assertTrue(id1.equals(id4));
 		assertFalse(id1.equals(other));
 	}
 
@@ -222,11 +219,8 @@ public class TestPdbId {
 		id5 = new PdbId("1ABA");
 		
 		array = new PdbId[] {id1, id2, id3, id4, id5};
-//		System.out.println(Arrays.deepToString(array));
 		Arrays.sort(array);
-//		System.out.println(Arrays.deepToString(array));
 		expected = new PdbId[] {id5, id4, id1, id3, id2};
-//		System.out.println(Arrays.deepToString(expected));
 		assertArrayEquals(expected, array); // They should be.
 		//Now let the real test begins
 		for (int i = 0; i < 2; i++) {

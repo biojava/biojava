@@ -22,9 +22,6 @@
 package org.biojava.nbio.core.sequence.io;
 
 import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
-import org.biojava.nbio.core.sequence.ProteinSequence;
-import org.biojava.nbio.core.sequence.compound.AminoAcidCompound;
-import org.biojava.nbio.core.sequence.compound.AminoAcidCompoundSet;
 import org.biojava.nbio.core.sequence.io.template.SequenceCreatorInterface;
 import org.biojava.nbio.core.sequence.io.template.SequenceHeaderParserInterface;
 import org.biojava.nbio.core.sequence.template.Compound;
@@ -158,7 +155,6 @@ public class FastaReader<S extends Sequence<?>, C extends Compound> {
 
 					if (sb.length() > 0) {
 						//i.e. if there is already a sequence before
-						//logger.info("Sequence index=" + sequenceIndex);
 
 						try {
 							@SuppressWarnings("unchecked")
@@ -195,7 +191,6 @@ public class FastaReader<S extends Sequence<?>, C extends Compound> {
 					logger.warn("header: {}", header);
 					header = null;
 				} else if ( sb.length() > 0 ) {
-					//logger.info("Sequence index=" + sequenceIndex + " " + fileIndex );
 					try {
 						@SuppressWarnings("unchecked")
 						S sequence = (S)sequenceCreator.getSequence(sb.toString(), sequenceIndex);

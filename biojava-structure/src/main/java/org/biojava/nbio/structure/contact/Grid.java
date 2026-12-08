@@ -294,7 +294,6 @@ public class Grid {
 	private void fillGrid() {
 
 		if (jbounds!=null && !ibounds.overlaps(jbounds, cutoff)) {
-			//System.out.print("-");
 			noOverlap = true;
 			return;
 		}

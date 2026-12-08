@@ -21,6 +21,8 @@
 package org.biojava.nbio.structure.io.mmcif;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -141,7 +143,6 @@ public class TestChemCompProvider {
 		Structure s = pdbreader.getStructure(testPDB);
 		assertEquals(3, s.getChainByIndex(0).getAtomGroups().size());
 		// Not wanted here for testing, but useful for cleaning up downloaded .cif.gz files.
-		// ZipChemCompProvider.purgeTempFiles(pdbdir.toString());
 	}
 
 	@Test
@@ -162,28 +163,19 @@ public class TestChemCompProvider {
 		FileParsingParameters params = cache.getFileParsingParams();
 		params.setParseBioAssembly(true);
 
-		/*
-		ChemCompGroupFactory.setChemCompProvider(new DownloadChemCompProvider());
-		StructureIO.setAtomCache(cache);
-		cache.setUseMmCif(true);
-		long startTime = System.currentTimeMillis();
-		Structure sCif = StructureIO.getStructure("4HHM");
-		long finishTime = System.currentTimeMillis();
-		s_logger.info("DownloadChemComp time: "+(finishTime-startTime)+ " ms");
-		*/
-
 		ZipChemCompProvider zp = new ZipChemCompProvider(chemComp.toString(), pdbdir.toString());
 		// Keep the .cif.gz files - avoid re-downloading for unit testing.
 		zp.setRemoveCif(false);
 		ChemCompGroupFactory.setChemCompProvider(zp);
 
 		long startTime = System.currentTimeMillis();
-		StructureIO.getStructure("4HHM");
+		Structure s4hhm = StructureIO.getStructure("4HHM");
 		long finishTime = System.currentTimeMillis();
 		s_logger.info("ZipChemComp time: {} ms", finishTime - startTime);
+		assertNotNull(s4hhm);
+		assertFalse(s4hhm.getChains().isEmpty());
 
 		// Not wanted here for testing, but useful for cleaning up downloaded .cif.gz files.
-		// ZipChemCompProvider.purgeTempFiles(pdbdir.toString());
 	}
 
 	@Test

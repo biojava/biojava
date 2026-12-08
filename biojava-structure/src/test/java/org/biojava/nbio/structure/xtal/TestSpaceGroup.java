@@ -28,7 +28,10 @@ import javax.vecmath.AxisAngle4d;
 import javax.vecmath.Matrix3d;
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Vector3d;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
+import java.util.TreeMap;
 
 /**
  * Testing of space group symop.lib parsing and for crystal operator calculation correctness
@@ -88,12 +91,6 @@ public class TestSpaceGroup {
 								 Math.abs(diffy)<0.000001 &&
 								 Math.abs(diffz)<0.000001)
 								 )) {
-
-							//System.out.printf("DIFF NOT 0: \n" +
-							//		" primitive (%5.2f,%5.2f,%5.2f), multiple (%5.2f,%5.2f,%5.2f), difference (%5.2f,%5.2f,%5.2f)\n",
-							//		primitive.x, primitive.y, primitive.z,
-							//		cellTransl.x ,cellTransl.y, cellTransl.z,
-							//		diffx, diffy, diffz);
 
 							// they are positive and not larger than 1
 							Assert.assertFalse(diffx>1 && diffx<0);
@@ -201,6 +198,8 @@ public class TestSpaceGroup {
 					case 6:
 						Assert.assertEquals(Math.PI/3.0, axisAngle.angle, DELTA);
 						break;
+					default:
+						Assert.fail("Unexpected fold type " + foldType);
 					}
 
 				} else { // i.e. determinant -1
@@ -229,7 +228,8 @@ public class TestSpaceGroup {
 						// no glide planes
 						Assert.assertTrue(ct.getTranslScrewComponent().epsilonEquals(new Vector3d(0,0,0), DELTA));
 						break;
-
+					default:
+						Assert.fail("Unexpected fold type " + foldType);
 					}
 
 				}
@@ -313,10 +313,86 @@ public class TestSpaceGroup {
 		}
 
 
-		Assert.assertEquals(266, allSGs.size()); // the total count must be 266
+		Assert.assertEquals(268, allSGs.size()); // the total count in CCP4's symop.lib
 		Assert.assertEquals(65, countEn);        // enantiomorphic groups (protein crystallography groups)
-		Assert.assertEquals(165, countNonEn);    // i.e. 266-65-36
-		Assert.assertEquals(36, countSpecial);   // the rest of the groups present un symop.lib (sometimes used in PDB)
+		Assert.assertEquals(165, countNonEn);    // i.e. 268-65-38
+		Assert.assertEquals(38, countSpecial);   // the rest of the groups present in symop.lib (non-standard settings, sometimes used in PDB)
+	}
+
+	/**
+	 * Pn-3n used to be stored with a garbled symbol (a missing quote in an old symop.lib),
+	 * so neither of its names could be looked up.
+	 */
+	@Test
+	public void testLookupPn3n() {
+		SpaceGroup sg = SymoplibParser.getSpaceGroup("P n -3 n");
+		Assert.assertNotNull(sg);
+		Assert.assertEquals(222, sg.getId());
+		Assert.assertEquals("P n -3 n", sg.getShortSymbol());
+		Assert.assertEquals("P 4/n -3 2/n", sg.getAltShortSymbol());
+		Assert.assertSame(sg, SymoplibParser.getSpaceGroup("P 4/n -3 2/n"));
+	}
+
+	/**
+	 * Non-standard settings of P 21/c added to CCP4's symop.lib in 2016 and 2019.
+	 */
+	@Test
+	public void testP21nAndP21aSettings() {
+		SpaceGroup p21n = SymoplibParser.getSpaceGroup("P 1 21/n 1");
+		Assert.assertNotNull(p21n);
+		Assert.assertEquals(2014, p21n.getId());
+		Assert.assertEquals(4, p21n.getNumOperators());
+		Assert.assertEquals(BravaisLattice.MONOCLINIC, p21n.getBravLattice());
+
+		SpaceGroup p21a = SymoplibParser.getSpaceGroup("P 1 21/a 1");
+		Assert.assertNotNull(p21a);
+		Assert.assertEquals(3014, p21a.getId());
+		Assert.assertEquals(4, p21a.getNumOperators());
+	}
+
+	/**
+	 * Space groups built through the public constructor (as parseSymopLib does) must get
+	 * their centring translations computed, not left as nulls.
+	 */
+	@Test
+	public void testParseSymopLibInitializesCellTranslations() {
+		String symopLib =
+				"5 4 2 C2 PG2 MONOCLINIC 'C 1 2 1'\n" +
+				" X,Y,Z\n" +
+				" -X,Y,-Z\n" +
+				" 1/2+X,1/2+Y,Z\n" +
+				" 1/2-X,1/2+Y,-Z\n";
+		SpaceGroup sg = SymoplibParser.parseSymopLib(
+				new ByteArrayInputStream(symopLib.getBytes(StandardCharsets.US_ASCII))).get(5);
+
+		Assert.assertEquals(2, sg.getCellTranslations().length);
+		Assert.assertEquals(new Vector3d(0, 0, 0), sg.getCellTranslation(0));
+		Assert.assertEquals(new Vector3d(0.5, 0.5, 0), sg.getCellTranslation(1));
+
+		// parsing a user-supplied file must not replace the bundled name lookup
+		Assert.assertNotNull(SymoplibParser.getSpaceGroup("P 21 21 21"));
+	}
+
+	/**
+	 * Lines starting with '#' and blank lines are ignored, so the bundled file can carry its attribution.
+	 */
+	@Test
+	public void testParseSymopLibSkipsComments() {
+		String symopLib =
+				"# a comment\n" +
+				"\n" +
+				"1 1 1 P1 PG1 TRICLINIC 'P 1'\n" +
+				" X,Y,Z\n" +
+				"# another comment\n" +
+				"2 2 2 P-1 PG1bar TRICLINIC 'P -1'\n" +
+				" X,Y,Z\n" +
+				" -X,-Y,-Z\n";
+		TreeMap<Integer, SpaceGroup> sgs = SymoplibParser.parseSymopLib(
+				new ByteArrayInputStream(symopLib.getBytes(StandardCharsets.US_ASCII)));
+
+		Assert.assertEquals(2, sgs.size());
+		Assert.assertEquals(1, sgs.get(1).getNumOperators());
+		Assert.assertEquals(2, sgs.get(2).getNumOperators());
 	}
 
 	private static void assertMatrixEquals(Matrix3d m1, Matrix3d m2) {

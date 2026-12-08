@@ -124,12 +124,12 @@ public class ScopDescription implements Serializable,Cloneable{
 			return null;
 		}
 
-		int numParts = 0;
+		int numParts;
 		switch(category) {
-		case Family:      numParts++;
-		case Superfamily: numParts++;
-		case Fold:        numParts++;
-		case Class:       numParts++; break;
+		case Family:      numParts = 4; break;
+		case Superfamily: numParts = 3; break;
+		case Fold:        numParts = 2; break;
+		case Class:       numParts = 1; break;
 		default:
 			throw new IllegalArgumentException("Only Class, Fold, Superfamily, and Family are supported.");
 		}

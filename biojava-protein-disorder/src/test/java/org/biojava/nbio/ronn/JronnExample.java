@@ -24,88 +24,68 @@ import org.biojava.nbio.data.sequence.FastaSequence;
 import org.biojava.nbio.data.sequence.SequenceUtil;
 import org.biojava.nbio.ronn.Jronn.Range;
 import org.junit.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.Assert.fail;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 
 public class JronnExample {
 
-	private static final Logger logger = LoggerFactory.getLogger(JronnExample.class);
+	private static final FastaSequence SINGLE = new FastaSequence("name", "LLRGRHLMNGTMIMRPWNFLNDHHFPKFFPHLIEQQAIWLADWWRKKHC" +
+				"RPLPTRAPTMDQWDHFALIQKHWTANLWFLTFPFNDKWGWIWFLKDWTPGSADQAQRACTWFFCHGHDTN" +
+				"CQIIFEGRNAPERADPMWTGGLNKHIIARGHFFQSNKFHFLERKFCEMAEIERPNFTCRTLDCQKFPWDDP");
 
-	/*
-	@Test
-	public void highPerformanceDisorderCalculation() {
-		try {
-			Jronn.calculateDisorder("src/test/resources/fasta.in", "src/test/resources/result.txt", 4, ResultLayout.HORIZONTAL);
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-			fail(e.getMessage());
-		} catch (IOException e) {
-			e.printStackTrace();
-			fail(e.getMessage());
+	private static void assertScores(FastaSequence sequence, float[] scores) {
+		assertEquals(sequence.getLength(), scores.length);
+		for (float score : scores) {
+			assertTrue("score " + score + " should be a probability", score >= 0 && score <= 1);
 		}
 	}
-	*/
+
+	private static void assertRanges(FastaSequence sequence, Range[] ranges) {
+		int previousTo = 0;
+		for (Range range : ranges) {
+			assertTrue("range " + range + " should start after the previous one", range.from > previousTo);
+			assertTrue("range " + range + " should not be empty", range.from <= range.to);
+			assertTrue("range " + range + " should lie on the sequence", range.to <= sequence.getLength());
+			previousTo = range.to;
+		}
+	}
 
 	@Test
-	public void rawScoresForMultipleSequences() {
-		try {
+	public void rawScoresForMultipleSequences() throws IOException {
 		final List<FastaSequence> sequences = SequenceUtil.readFasta(new FileInputStream("src/test/resources/fasta.in"));
-		@SuppressWarnings("unused")
-		Map<FastaSequence, float[]>	rawProbabilityScores = Jronn.getDisorderScores(sequences);
-		} catch (FileNotFoundException e) {
-			logger.error("FileNotFoundException: ", e);
-			fail(e.getMessage());
-		} catch (IOException e) {
-			logger.error("IOException: ", e);
-			fail(e.getMessage());
+		Map<FastaSequence, float[]> rawProbabilityScores = Jronn.getDisorderScores(sequences);
+		assertEquals(sequences.size(), rawProbabilityScores.size());
+		for (FastaSequence sequence : sequences) {
+			assertScores(sequence, rawProbabilityScores.get(sequence));
 		}
 	}
 
 	@Test
 	public void rawScoresForSingleSequence() {
-		@SuppressWarnings("unused")
-		float[]	rawProbabilityScores = Jronn.getDisorderScores(new FastaSequence("name", "LLRGRHLMNGTMIMRPWNFLNDHHFPKFFPHLIEQQAIWLADWWRKKHC" +
-				"RPLPTRAPTMDQWDHFALIQKHWTANLWFLTFPFNDKWGWIWFLKDWTPGSADQAQRACTWFFCHGHDTN" +
-				"CQIIFEGRNAPERADPMWTGGLNKHIIARGHFFQSNKFHFLERKFCEMAEIERPNFTCRTLDCQKFPWDDP" ));
+		assertScores(SINGLE, Jronn.getDisorderScores(SINGLE));
 	}
 
-
 	@Test
-	public void disorderForMultipleSequences() {
-		try {
-			final List<FastaSequence> sequences = SequenceUtil.readFasta(new FileInputStream("src/test/resources/fasta.in"));
-		 	@SuppressWarnings("unused")
-			Map<FastaSequence, Range[]> ranges = Jronn.getDisorder(sequences);
-
-		} catch (FileNotFoundException e) {
-			logger.error("FileNotFoundException: ", e);
-			fail(e.getMessage());
-		} catch (IOException e) {
-			logger.error("IOException: ", e);
-			fail(e.getMessage());
+	public void disorderForMultipleSequences() throws IOException {
+		final List<FastaSequence> sequences = SequenceUtil.readFasta(new FileInputStream("src/test/resources/fasta.in"));
+		Map<FastaSequence, Range[]> ranges = Jronn.getDisorder(sequences);
+		assertEquals(sequences.size(), ranges.size());
+		for (FastaSequence sequence : sequences) {
+			assertRanges(sequence, ranges.get(sequence));
 		}
 	}
 
-
 	@Test
 	public void disorderForSingleSequence() {
-		@SuppressWarnings("unused")
-		Range[]	ranges = Jronn.getDisorder(new FastaSequence("name", "LLRGRHLMNGTMIMRPWNFLNDHHFPKFFPHLIEQQAIWLADWWRKKHC" +
-				"RPLPTRAPTMDQWDHFALIQKHWTANLWFLTFPFNDKWGWIWFLKDWTPGSADQAQRACTWFFCHGHDTN" +
-				"CQIIFEGRNAPERADPMWTGGLNKHIIARGHFFQSNKFHFLERKFCEMAEIERPNFTCRTLDCQKFPWDDP" ));
-
+		Range[] ranges = Jronn.getDisorder(SINGLE);
+		assertTrue("this sequence has disordered regions", ranges.length > 0);
+		assertRanges(SINGLE, ranges);
 	}
-
-
-
-
 }

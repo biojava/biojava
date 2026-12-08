@@ -63,7 +63,6 @@ public class AlignmentProgressListener
 		System.out.println("got: " + fragments.size() + " fragments");
 
 		String title = "Initial FragmentPairs for:" +  n1 + "("+l1+")"+ " vs. " + n2 + " ("+l2+")";
-		// ScaleableMatrixPanel panel = new ScaleableMatrixPanel();
 
 
 		Matrix m = new Matrix(l1,l2,99);
@@ -72,11 +71,8 @@ public class AlignmentProgressListener
 			for (FragmentPair pair2: fragments){
 
 
-				//Atom v2 = tmpfidx[j].getCenter2();
 				Atom v1 = p.getUnitv();
 				Atom v2 = pair2.getUnitv();
-				//System.out.println("v1: "+v1);
-				//System.out.println("v2: "+v2);
 
 				double dist = Calc.getDistance(v1,v2);
 				for (int i =0 ; i < p.getLength(); i++){
@@ -94,7 +90,6 @@ public class AlignmentProgressListener
 			}
 
 		}
-		//  panel.setMatrix(m);
 		JFrame frame = new JFrame();
 
 		frame.setTitle(title);
@@ -110,7 +105,6 @@ public class AlignmentProgressListener
 
 
 		});
-		//frame.getContentPane().add(panel);
 		frame.pack();
 		frame.setVisible(true);
 
@@ -123,7 +117,6 @@ public class AlignmentProgressListener
 		System.out.println("numberof Joint fragments: " + fragments.length);
 
 		String title = "JointFragment for:" +  n1 + "("+l1+")"+ " vs. " + n2 + " ("+l2+")";
-		// ScaleableMatrixPanel panel = new ScaleableMatrixPanel();
 
 		Matrix m = new Matrix(l1,l2,99);
 
@@ -132,7 +125,6 @@ public class AlignmentProgressListener
 				m.set(idx[0],idx[1],p.getRms());
 			}
 		}
-		// panel.setMatrix(m);
 		JFrame frame = new JFrame();
 
 		frame.setTitle(title);
@@ -148,7 +140,6 @@ public class AlignmentProgressListener
 
 
 		});
-		// frame.getContentPane().add(panel);
 		frame.pack();
 		frame.setVisible(true);
 

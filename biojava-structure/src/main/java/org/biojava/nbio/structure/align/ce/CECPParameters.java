@@ -53,7 +53,6 @@ public class CECPParameters extends CeParameters {
 
 	public CECPParameters() {
 		super();
-		// super calls reset();
 	}
 
 	@Override

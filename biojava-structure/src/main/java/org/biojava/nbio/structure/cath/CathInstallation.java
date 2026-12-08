@@ -462,8 +462,6 @@ public class CathInstallation implements CathDatabase{
 				int startStart = line.indexOf("=",10) + 1;
 				int startStop = line.indexOf(" ",10);
 				int stopStart = line.indexOf("=",startStop) + 1;
-//                Integer start = Integer.parseInt( line.substring(startStart,startStop) );
-//                Integer stop = Integer.parseInt( line.substring(stopStart, line.length()) );
 				segment.setStart( line.substring(startStart,startStop) );
 				segment.setStop( line.substring(stopStart) );
 			} else if ( line.startsWith("SLENGTH") ) {
@@ -500,16 +498,7 @@ public class CathInstallation implements CathDatabase{
 
 			}
 		}
-//        transposeDomainData();
 	}
-
-/*    private void transposeDomainData() {
-		ensureDomainListInstalled();
-		for (String k : domainMap.keySet() ) {
-			cathMap.get(k).getDomain().setResolution(domainMap.get(k).getResolution());
-			cathMap.get(k).getDomain().setSOLID(domainMap.get(k).getSOILD());
-		}
-	}*/
 
 	private CathDomain parseCathListFileLine(String line) {
 		String [] token = line.trim().split("\\s+");
@@ -561,6 +550,9 @@ public class CathInstallation implements CathDatabase{
 			if ( line.startsWith("#") ) continue;
 			if ( line.trim().isEmpty() ) continue;
 			String[] token = line.trim().split("\\s+");
+			if (token.length < 3) {
+				throw new IOException("Malformed CathDomall line, expected at least 3 fields: " + line);
+			}
 			String chainId = token[0];
 			Integer numberOfDomains = Integer.parseInt( token[1].substring(1) );
 			Integer numberOfFragments = Integer.parseInt( token[2].substring(1) );
@@ -645,7 +637,6 @@ public class CathInstallation implements CathDatabase{
 				}
 				fragmentMap.put(chainId, fragments);
 			}
-//            if ( domIdx != token.length ); // Problems.
 		}
 	}
 

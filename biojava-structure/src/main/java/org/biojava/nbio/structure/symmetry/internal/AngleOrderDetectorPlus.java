@@ -25,8 +25,6 @@ import static java.lang.Math.*;
 import org.biojava.nbio.structure.Atom;
 import org.biojava.nbio.structure.align.model.AFPChain;
 import org.biojava.nbio.structure.align.util.RotationAxis;
-import org.biojava.nbio.structure.symmetry.internal.OrderDetector;
-import org.biojava.nbio.structure.symmetry.internal.RefinerFailedException;
 
 /**
  * Guesses an order of rotational symmetry from the angle.

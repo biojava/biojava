@@ -63,7 +63,6 @@ public enum CathCategory {
 			return LikeSequenceFamily;
 		} else if ( "I".equals(type) ) {
 			return IdenticalSequenceFamily;
-//        } else if ( type.equals("D") ) {
 		} else {
 			return DomainCounter;
 		}

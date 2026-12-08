@@ -141,7 +141,6 @@ public class TestInterfaceClustering {
 		List<StructureInterfaceCluster> ncsClusterShouldbeKept = new ArrayList<>();
 		for (StructureInterfaceCluster ncsCluster : interfaces.getClustersNcs()) {
 			if (ncsCluster.getMembers().get(0).getTotalArea()>=StructureInterfaceList.DEFAULT_MINIMUM_INTERFACE_AREA) {
-				//System.out.println("NCS cluster is above cutoff area and has "+ncsCluster.getMembers().size()+ " members");
 				ncsClusterShouldbeKept.add(ncsCluster);
 				numInterfacesShouldbeKept += ncsCluster.getMembers().size();
 			}

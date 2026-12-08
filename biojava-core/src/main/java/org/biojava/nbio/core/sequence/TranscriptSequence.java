@@ -159,7 +159,6 @@ public class TranscriptSequence extends DNASequence {
 		for (int i = 0; i < cdsSequenceList.size(); i++) {
 			CDSSequence cdsSequence = cdsSequenceList.get(i);
 			String codingSequence = cdsSequence.getCodingSequence();
-			//          logger.debug("CDS {} {} = {}", getStrand(), cdsSequence.getPhase(), codingSequence);
 			if (this.getStrand() == Strand.NEGATIVE) {
 				if (cdsSequence.phase == 1) {
 					codingSequence = codingSequence.substring(1, codingSequence.length());
@@ -194,8 +193,6 @@ public class TranscriptSequence extends DNASequence {
 				}
 			}
 
-
-			//    logger.debug("Coding Sequence: {}", codingSequence);
 
 			DNASequence dnaCodingSequence = null;
 			try {

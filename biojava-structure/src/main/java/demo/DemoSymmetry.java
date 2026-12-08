@@ -72,7 +72,6 @@ public class DemoSymmetry {
 		System.out.println("There are "+globalResults.getSubunitClusters().size()+" subunit clusters");
 		int i = 1;
 		for (SubunitCluster suc : globalResults.getSubunitClusters()) {
-			//System.out.println(suc.getClustererMethod());
 			MultipleAlignment ma = suc.getMultipleAlignment();
 
 			System.out.printf("Cluster %d (clustered by %s), RMSD = %4.2f\n", i, suc.getClustererMethod(), ma.getScore("RMSD"));
@@ -96,7 +95,6 @@ public class DemoSymmetry {
 		System.out.println("There are "+globalResults.getSubunitClusters().size()+" subunit clusters");
 		i = 1;
 		for (SubunitCluster suc : globalResults.getSubunitClusters()) {
-			//System.out.println(suc.getClustererMethod());
 			MultipleAlignment ma = suc.getMultipleAlignment();
 
 			System.out.printf("Cluster %d (clustered by %s), RMSD = %4.2f\n", i, suc.getClustererMethod(), ma.getScore("RMSD"));

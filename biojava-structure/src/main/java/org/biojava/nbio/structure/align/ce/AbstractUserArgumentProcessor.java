@@ -28,12 +28,16 @@ package org.biojava.nbio.structure.align.ce;
 import org.biojava.nbio.structure.Atom;
 import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.StructureException;
+import org.biojava.nbio.structure.StructureIO;
 import org.biojava.nbio.structure.StructureTools;
 import org.biojava.nbio.structure.align.StructureAlignment;
 import org.biojava.nbio.structure.align.model.AFPChain;
 import org.biojava.nbio.structure.align.util.*;
 import org.biojava.nbio.structure.align.xml.AFPChainXMLConverter;
+import org.biojava.nbio.structure.io.LocalPDBDirectory;
 import org.biojava.nbio.structure.io.LocalPDBDirectory.FetchBehavior;
+import org.biojava.nbio.structure.io.BcifFileReader;
+import org.biojava.nbio.structure.io.CifFileReader;
 import org.biojava.nbio.structure.io.PDBFileReader;
 
 import java.beans.Introspector;
@@ -229,63 +233,60 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 
 		File f = new File(alignPairs);
 
-		BufferedReader is = new BufferedReader (new InputStreamReader(new FileInputStream(f)));
+		try (BufferedReader is = new BufferedReader (new InputStreamReader(new FileInputStream(f)));
+				BufferedWriter out = new BufferedWriter(new FileWriter(outputFile, true))) {
 
-		BufferedWriter out = new BufferedWriter(new FileWriter(outputFile, true));
+			StructureAlignment algorithm =  getAlgorithm();
 
-		StructureAlignment algorithm =  getAlgorithm();
+			String header = "# algorithm:" + algorithm.getAlgorithmName();
+			out.write(header);
+			out.write(newline);
 
-		String header = "# algorithm:" + algorithm.getAlgorithmName();
-		out.write(header);
-		out.write(newline);
+			out.write("#Legend: " + newline );
+			String legend = getDbSearchLegend();
+			out.write(legend + newline );
+			System.out.println(legend);
+			String line = null;
+			while ( (line = is.readLine()) != null){
+				if ( line.startsWith("#"))
+					continue;
 
-		out.write("#Legend: " + newline );
-		String legend = getDbSearchLegend();
-		out.write(legend + newline );
-		System.out.println(legend);
-		String line = null;
-		while ( (line = is.readLine()) != null){
-			if ( line.startsWith("#"))
-				continue;
+				String[] spl = line.split(" ");
 
-			String[] spl = line.split(" ");
+				if ( spl.length != 2) {
+					System.err.println("wrongly formattted line. Expected format: 4hhb.A 4hhb.B but found " + line);
+					continue;
+				}
 
-			if ( spl.length != 2) {
-				System.err.println("wrongly formattted line. Expected format: 4hhb.A 4hhb.B but found " + line);
-				continue;
+				String pdb1 = spl[0];
+				String pdb2 = spl[1];
+
+
+				Structure structure1 = cache.getStructure(pdb1);
+				Structure structure2 = cache.getStructure(pdb2);
+
+				Atom[] ca1;
+				Atom[] ca2;
+
+
+				ca1 = StructureTools.getRepresentativeAtomArray(structure1);
+				ca2 = StructureTools.getRepresentativeAtomArray(structure2);
+
+				Object jparams = getParameters();
+
+				AFPChain afpChain;
+
+				afpChain = algorithm.align(ca1, ca2, jparams);
+				afpChain.setName1(pdb1);
+				afpChain.setName2(pdb2);
+
+				String result = getDbSearchResult(afpChain);
+				out.write(result);
+				System.out.print(result);
+
+				checkWriteFile(afpChain,ca1,ca2,true);
 			}
-
-			String pdb1 = spl[0];
-			String pdb2 = spl[1];
-
-
-			Structure structure1 = cache.getStructure(pdb1);
-			Structure structure2 = cache.getStructure(pdb2);
-
-			Atom[] ca1;
-			Atom[] ca2;
-
-
-			ca1 = StructureTools.getRepresentativeAtomArray(structure1);
-			ca2 = StructureTools.getRepresentativeAtomArray(structure2);
-
-			Object jparams = getParameters();
-
-			AFPChain afpChain;
-
-			afpChain = algorithm.align(ca1, ca2, jparams);
-			afpChain.setName1(pdb1);
-			afpChain.setName2(pdb2);
-
-			String result = getDbSearchResult(afpChain);
-			out.write(result);
-			System.out.print(result);
-
-			checkWriteFile(afpChain,ca1,ca2,true);
 		}
-
-		out.close();
-		is.close();
 	}
 
 
@@ -406,12 +407,7 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 						System.err.println(e.getMessage());
 						e.printStackTrace();
 					}
-					//StructureAlignmentJmol jmol = algorithm.display(afpChain,ca1,ca2,hetatms1, nucs1, hetatms2, nucs2);
 
-					//String result = afpChain.toFatcat(ca1, ca2);
-					//String rot = afpChain.toRotMat();
-
-					//DisplayAFP.showAlignmentImage(afpChain, ca1,ca2,jmol);
 				}
 			}
 
@@ -495,9 +491,6 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 			}
 
 			//
-			//else {
-			//	fileName = getAutoFileName(afpChain);
-			//}
 		} else
 
 			if ( params.getOutFile() != null) {
@@ -508,7 +501,6 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 			System.err.println("Can't write outputfile. Either provide a filename using -outFile or set -autoOutputFile to true .");
 			System.exit(1); return;
 		}
-		//System.out.println("writing results to " + fileName + " " + params.getSaveOutputDir());
 
 		FileOutputStream out; // declare a file output object
 		PrintStream p; // declare a print stream object
@@ -534,11 +526,15 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 		return fileName;
 	}
 
-	private Structure getStructure(AtomCache cache, String name1, String file)
+	/**
+	 * Loads a structure either from a file or URL (if {@code file} is not null)
+	 * or from the given cache. The file format is guessed from the file name.
+	 */
+	Structure getStructure(AtomCache cache, String name1, String file)
 	{
 
-		PDBFileReader reader = new PDBFileReader();
 		if ( file != null ){
+			LocalPDBDirectory reader = getReader(file);
 			try {
 				// check if it is a URL:
 				try {
@@ -571,6 +567,21 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 			return null;
 		}
 
+	}
+
+	/**
+	 * Picks the file reader from the file name's extension: mmCIF and BinaryCIF
+	 * files get their own readers, anything else is read as a PDB file.
+	 */
+	private static LocalPDBDirectory getReader(String file) {
+		switch (StructureIO.guessFiletype(file)) {
+			case CIF:
+				return new CifFileReader();
+			case BCIF:
+				return new BcifFileReader();
+			default:
+				return new PDBFileReader();
+		}
 	}
 
 	/** apply a number of rules to fix the name of the structure if it did not get set during loading.

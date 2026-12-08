@@ -33,7 +33,7 @@ public class FCAlignHelper
 	private int     N; //length of protein 2
 	private double  g; //gap-create
 	private double  h; //gap-extend
-	private double  m; //g + h
+	private double  gapOpen; //g + h: cost of the first residue of a gap
 	private double[][]  sij;
 	private char[][]    trace; //trace-record
 	private char[][]    etrace; //trace-record
@@ -43,16 +43,12 @@ public class FCAlignHelper
 	private int     E1; //end position of protein 1 in alignment
 	private int     E2; //end position of protein 2 in alignment
 	private double  alignScore;
-	private double  identity;
 	private double  similarity;
 	private int[]   sapp;
 	private int[]     sapp0;
 	private int sappPos;
 	private int     last;
 
-	private char[]    seq1;
-	private char[]    seq2;
-	private char[]    aln1;
 	private char[]    aln2;
 	private char[]    mark;
 
@@ -71,7 +67,6 @@ public class FCAlignHelper
 		for(i = 0; i < M; i ++) {
 			for(j = 0; j < N; j ++){
 				sij[i][j] = sij0[i][j];
-				//System.out.println(i+"-"+j+":" +sij[i][j]);
 			}
 		}
 
@@ -85,7 +80,7 @@ public class FCAlignHelper
 		N = N0;
 		g = g0; //gap-create
 		h = h0; //gap-extend
-		m = g + h; //gap-create + gap-extend
+		gapOpen = g + h; //gap-create + gap-extend
 		trace  = new char[M+1][N+1];
 		etrace = new char[M+1][N+1];
 		dtrace = new char[M+1][N+1];
@@ -96,10 +91,8 @@ public class FCAlignHelper
 		sapp0 = sapp;
 		sappPos = 0;
 		sij = new double[M][N];
-		seq1 = new char[M+1];
-		seq2 = new char[N+1];
-		aln1 = aln2 = mark = null;
-		identity = similarity = 0;
+		aln2 = mark = null;
+		similarity = 0;
 	}
 
 	//trace-back strategy
@@ -127,11 +120,11 @@ public class FCAlignHelper
 			e = -g;
 			for(j = 1; j <= N; j ++)        {
 				trace_e = 'e';
-				if ((c =   c   - m) > (e =   e   - h)) {
+				if ((c =   c   - gapOpen) > (e =   e   - h)) {
 					e = c;  trace_e = 'E';
 				}//insertion
 				trace_d = 'd';
-				if ((c = CC[j] - m) > (d = DD[j] - h)) {
+				if ((c = CC[j] - gapOpen) > (d = DD[j] - h)) {
 					d = c;  trace_d = 'D';
 				}//deletion
 				//ie   CC[j]==CC[i-1][j]   DD[j]==DD[i-1][j]
@@ -166,7 +159,6 @@ public class FCAlignHelper
 			}
 		}
 		alignScore = maxs;
-		//printf("alignment score %f\n", alignScore);
 
 
 		//trace-back
@@ -223,8 +215,6 @@ public class FCAlignHelper
 	//-----------------------------------------------------------------------------
 	private void del(int k)
 	{
-		//if(last < 0)    last = sapp[-1] -= (k);
-		//else            last = *sapp++ = -(k);
 
 		if(last < 0)    last = sapp[sappPos-1]   -=  (k);
 		else            last = sapp[(sappPos++)]  = -(k);
@@ -235,8 +225,6 @@ public class FCAlignHelper
 	private void ins(int k)
 	{
 
-		//if(last > 0)    last = sapp[-1] += k;
-		//else            last = *sapp++ = (k);
 		if(last > 0)    last = sapp[sappPos-1]   +=  k;
 		else            last = sapp[(sappPos++)]  = (k);
 	}
@@ -279,8 +267,6 @@ public class FCAlignHelper
 			op = sapp0[s ++];
 			if (op == 0)    {
 				sco += sij[i - 1][j - 1];
-				//if (debug)
-					//System.err.println(String.format("%d-%d %f\n", i - 1, j - 1, sij[i - 1][j - 1]));
 				i ++;
 				j ++;
 			}

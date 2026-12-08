@@ -64,7 +64,6 @@ public class TestAltLocs {
 					PolymerType.POLYNUCLEOTIDE_ONLY.contains(cc.getPolymerType())
 					){
 				if (! g.isWater()) {
-					//System.out.println(g);
 					groupCount ++;
 				}
 			} else {
@@ -77,8 +76,6 @@ public class TestAltLocs {
 				// there will be CIT, which is not a peptide, but
 				// should still be counted as a valid HETATOM group...
 				if (! g.isWater()) {
-					//System.out.println(cc);
-					//System.out.println(g);
 					groupCount++;
 				}
 			}
@@ -147,9 +144,7 @@ public class TestAltLocs {
 		Chain c = s.getPolyChainByPDB("B");
 
 		Group g = c.getGroupByPDB(ResidueNumber.fromString("314"));
-		//System.out.println("== original group ==");
 		ensureAllAtomsSameAltCode(g, g);
-		//System.out.println("== alternate group ==");
 		for ( Group altGroup : g.getAltLocs() ) {
 			ensureAllAtomsSameAltCode(altGroup, g);
 		}
@@ -166,7 +161,6 @@ public class TestAltLocs {
 
 		Group g = chain.getAtomGroups().get(1); // 1JXX  THR A   2
 		ensureAllAtomsSameAltCode(g, g);
-		//System.out.println("== alternate group ==");
 		for ( Group altGroup : g.getAltLocs() ) {
 			ensureAllAtomsSameAltCode(altGroup, g);
 		}
@@ -242,7 +236,6 @@ public class TestAltLocs {
 		boolean cbInMain = false;
 
 		for (Atom atom : g.getAtoms()) {
-			//System.out.print(atom.toPDB());
 			if ( atom.getName().equals(StructureTools.CB_ATOM_NAME)){
 
 				cbInMain = true;
@@ -272,8 +265,6 @@ public class TestAltLocs {
 		assertNotNull(structure);
 
 		Atom[] ca = StructureTools.getAtomCAArray(structure);
-
-		//System.out.println(structure.getPdbId() + " has # CA atoms: " + ca.length);
 
 		List<Atom> caList = new ArrayList<Atom>();
 		for ( Chain c: structure.getChains()){
@@ -500,8 +491,6 @@ public class TestAltLocs {
 
 		Atom[] ca = StructureTools.getAtomCAArray(structure);
 
-		//System.out.println(structure.getPdbId() + " has # CA atoms: " + ca.length);
-
 		List<Atom> caList = new ArrayList<Atom>();
 		for ( Chain c: structure.getChains()){
 			for (Group g: c.getAtomGroups()){
@@ -562,8 +551,6 @@ public class TestAltLocs {
 		assertNotNull(structure);
 
 		Atom[] ca = StructureTools.getRepresentativeAtomArray(structure);
-
-		//System.out.println(structure.getPdbId() + " has # CA atoms: " + ca.length);
 
 		List<Atom> caList = new ArrayList<Atom>();
 		for ( Chain c: structure.getChains()){
@@ -675,8 +662,6 @@ public class TestAltLocs {
 		}
 
 		// TODO reimpl
-//		List<AtomSite> atomSites = MMCIFFileTools.convertChainToAtomSites(c, 1, "A", "A");
-//		assertEquals(17, atomSites.size());
 
 	}
 
@@ -738,8 +723,6 @@ public class TestAltLocs {
 		}
 
 		// TODO reimpl
-//		List<AtomSite> atomSites = MMCIFFileTools.convertChainToAtomSites(c, 1, "A", "A");
-//		assertEquals(14, atomSites.size());
 
 	}
 
@@ -817,11 +800,6 @@ public class TestAltLocs {
 		boolean foundCEHE3bond = false;
 		for (Atom a : g.getAtoms()) {
 			for (Bond b : a.getBonds()) {
-//				if (b.getAtomA().getAltLoc() != b.getAtomB().getAltLoc()) {
-//					System.out.println(
-//							b.getAtomA().toString() + ": '" + b.getAtomA().getAltLoc() + "' --- " +
-//							b.getAtomB().toString() + ": '" + b.getAtomB().getAltLoc() + "'");
-//				}
 				// no bonds between atoms with different alt locs
 				assertEquals(b.getAtomA().toString() + " --- " + b.getAtomB().toString(),
 						b.getAtomA().getAltLoc(), b.getAtomB().getAltLoc());

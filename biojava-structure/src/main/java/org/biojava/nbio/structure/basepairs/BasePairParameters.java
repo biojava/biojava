@@ -129,7 +129,6 @@ public class BasePairParameters implements Serializable {
 	protected static final String[] BASE_LIST_RNA = {"A", "G", "U", "C"};
 	protected static final Map<String, Integer> BASE_MAP;
 	// private static List<String> RNAspecific = Arrays.asList("U", "URA"),
-	//        DNAspecific = Arrays.asList("DC", "C", "CYT");
 	protected static final Map<Integer, List<String>> RING_MAP;
 	static {
 		BASE_MAP = new HashMap<>();

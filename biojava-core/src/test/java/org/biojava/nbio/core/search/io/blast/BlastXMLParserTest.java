@@ -61,14 +61,13 @@ public class BlastXMLParserTest {
 	}
 
 	/**
-	 * Test of setFile method, of class BlastXMLParser.
+	 * Parsing without a file set is an error.
 	 */
 	@Test
-	public void testSetFile() {
-		System.out.println("setFile");
-		File f = null;
+	public void testCreateObjectsWithoutFile() {
 		BlastXMLParser instance = new BlastXMLParser();
-		instance.setFile(f);
+		instance.setFile(null);
+		assertThrows(IllegalStateException.class, () -> instance.createObjects(1e-10));
 	}
 
 	protected  File getFileForResource(String resource){
@@ -96,8 +95,6 @@ public class BlastXMLParserTest {
 		BlastXMLParser instance = new BlastXMLParser();
 		instance.setFile(file);
 
-		//instance.setQueryReferences(null);
-		//instance.setDatabaseReferences(null);
 		List<Result> result = instance.createObjects(1e-10);
 
 		// test with random manual selected results
@@ -150,7 +147,6 @@ public class BlastXMLParserTest {
 		Hsp expHsp1hit1res1 = expHit1res1.iterator().next();
 
 		// result not testable without all hits and hsp
-		//assertEquals(expRes1, res1);
 
 		// hit test
 		assertEquals(expHit1res1, hit1res1);
@@ -200,7 +196,8 @@ public class BlastXMLParserTest {
 	 * Test of storeObjects method, of class BlastXMLParser.
 	 */
 	@Test
-	public void testStoreObjects() throws Exception {
-		// not implemented yet
+	public void testStoreObjects() {
+		BlastXMLParser instance = new BlastXMLParser();
+		assertThrows(UnsupportedOperationException.class, () -> instance.storeObjects(new ArrayList<>()));
 	}
 }

@@ -25,12 +25,6 @@ import static org.junit.Assert.*;
 import java.io.IOException;
 import java.util.NoSuchElementException;
 
-import org.biojava.nbio.structure.Atom;
-import org.biojava.nbio.structure.AtomIterator;
-import org.biojava.nbio.structure.Structure;
-import org.biojava.nbio.structure.StructureException;
-import org.biojava.nbio.structure.StructureIO;
-import org.biojava.nbio.structure.StructureTools;
 import org.junit.Test;
 
 public class TestAtomIterator {

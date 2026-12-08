@@ -54,7 +54,6 @@ class SoftHashMapTest {
         // Using a regular Map with hard references will probably
         // cause an OOM error if running with -Xmx=5M. Uncomment this
         // and comment out the next line to observe this.
-        // Map<String, TestObject> map =new HashMap<>(1);
 
         // set the maximum number of hard references to 1 (minimum)
         // to expose behaviour of soft references better. 

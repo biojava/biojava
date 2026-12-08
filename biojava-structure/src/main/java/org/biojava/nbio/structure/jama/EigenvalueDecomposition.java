@@ -714,7 +714,7 @@ public class EigenvalueDecomposition implements java.io.Serializable {
 					}  // (s != 0)
 				}  // k loop
 			}  // check convergence
-		}  // while (n >= low)
+		}
 
 		// Backsubstitute to find vectors of upper triangular form
 

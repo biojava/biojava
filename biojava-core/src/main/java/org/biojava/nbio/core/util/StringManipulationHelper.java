@@ -159,12 +159,14 @@ public class StringManipulationHelper  {
 	 * @param actual
 	 * @return
 	 * @throws UnsupportedOperationException in most cases
+	 * @deprecated not implemented: it never returns true. To be removed.
 	 */
+	@Deprecated
 	public static boolean equalsToXml(String expected, String actual) {
 		Document expectedDocument=null;
 		Document actualDocument=null;
 		try {
-			DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilderFactory documentBuilderFactory = XMLHelper.newSecureDocumentBuilderFactory();
 			DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
 			expectedDocument = documentBuilder.parse(new ByteArrayInputStream(expected.getBytes()));
 			actualDocument = documentBuilder.parse(new ByteArrayInputStream(actual.getBytes()));

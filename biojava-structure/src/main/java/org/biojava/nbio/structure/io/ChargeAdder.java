@@ -31,15 +31,12 @@ import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.chem.ChemComp;
 import org.biojava.nbio.structure.chem.ChemCompAtom;
 import org.biojava.nbio.structure.chem.ChemCompGroupFactory;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * A class to add appropriate charge information to a structure.
  * @author Anthony Bradley
  */
 public class ChargeAdder {
-	private static final Logger logger = LoggerFactory.getLogger(ChargeAdder.class);
 
 	/**
 	 * Function to add the charges to a given structure.

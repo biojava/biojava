@@ -47,7 +47,7 @@ public class GOParser {
 		try {
 			Ontology onto = factory.createOntology(ontoName, ontoDescription);
 			Term isa = onto.importTerm(OntoTools.IS_A, null);
-			Term partof = null; // fixme: onto.importTerm(OntoTools.PART_OF, null);
+			Term partof = null;
 			List<Term> termStack = new ArrayList<>();
 			String line;
 			while ((line = goFile.readLine()) != null) {

@@ -21,6 +21,7 @@
 package org.biojava.nbio.structure.align.xml;
 
 
+import org.biojava.nbio.core.util.XMLHelper;
 import org.biojava.nbio.structure.*;
 import org.biojava.nbio.structure.align.ce.CeCPMain;
 import org.biojava.nbio.structure.align.model.AFP;
@@ -75,10 +76,8 @@ public class AFPChainXMLParser
 				if ( n2 == null)
 					n2 = "";
 
-				//System.out.println("from AFPCHAIN: " + n1 + " " + n2);
 				if ( n1.equals(name2) && n2.equals(name1)){
 					// flipped order
-					//System.out.println("AfpChain in wrong order, flipping...");
 					afpChain  = AFPChainFlipper.flipChain(afpChain);
 				}
 				rebuildAFPChain(afpChain, ca1, ca2);
@@ -177,13 +176,11 @@ public class AFPChainXMLParser
 		}
 		for (int blockNr = 0 ; blockNr < blockNum ; blockNr++){
 
-			//System.out.println("got block " + blockNr + " size: " + optLen[blockNr]);
 			int verifiedEQR = -1;
 			for ( int eqrNr = 0 ; eqrNr < optLen[blockNr] ; eqrNr++ ){
 				String pdbResnum1 = pdbAln[blockNr][0][eqrNr];
 				String pdbResnum2 = pdbAln[blockNr][1][eqrNr];
 
-				//System.out.println(blockNr + " " + eqrNr + " got resnum: " + pdbResnum1 + " " + pdbResnum2);
 				String[] spl1 = pdbResnum1.split(":");
 				String[] spl2 = pdbResnum2.split(":");
 
@@ -205,7 +202,6 @@ public class AFPChainXMLParser
 				}
 
 				verifiedEQR++;
-				//System.out.println(blockNr + " " + eqrNr + " " + pos1 + " " + pos2);
 				optAln[blockNr][0][verifiedEQR] = pos1;
 				optAln[blockNr][1][verifiedEQR] = pos2;
 				blockResList[blockNr][0][verifiedEQR] = pos1;
@@ -228,7 +224,7 @@ public class AFPChainXMLParser
 		try
 		{
 			//Convert string to XML document
-			DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+			DocumentBuilderFactory factory = XMLHelper.newSecureDocumentBuilderFactory();
 			DocumentBuilder db = factory.newDocumentBuilder();
 			InputSource inStream = new InputSource();
 			inStream.setCharacterStream(new StringReader(xml));
@@ -238,10 +234,7 @@ public class AFPChainXMLParser
 			doc.getDocumentElement().normalize();
 
 
-			//Element rootElement = doc.getDocumentElement();
-
 			NodeList listOfAFPChains = doc.getElementsByTagName("AFPChain");
-			//int numArrays = listOfArrays.getLength();
 			// go over the blocks
 			for(int afpPos=0; afpPos<listOfAFPChains.getLength() ; afpPos++)
 			{
@@ -328,10 +321,7 @@ public class AFPChainXMLParser
 				a.setFocusRes2(new int[minLength]);
 
 
-				//NodeList listOfBlocks = doc.getElementsByTagName("block");
 				NodeList listOfBlocks = rootElement.getChildNodes();
-
-				//int numArrays = listOfArrays.getLength();
 
 				// go over the blocks
 				for(int i=0; i<listOfBlocks.getLength() ; i++)
@@ -381,7 +371,6 @@ public class AFPChainXMLParser
 		if ( pdbAln == null)
 			pdbAln         = new String[blockNum][2][minLength];
 
-		//int[][][] optAln 			= new int[blockNum][2][minLength];
 		int[]     blockGap = a.getBlockGap();
 		if ( blockGap == null )
 			blockGap = new int[blockNum];
@@ -432,19 +421,11 @@ public class AFPChainXMLParser
 				String pdbres2 = atts.getNamedItem("pdbres2").getTextContent();
 				String chain2 = atts.getNamedItem("chain2").getTextContent();
 
-				//System.out.println(blockNr + " " + eqrNr + " " + chain1+" " + pdbres1 + ":" + chain2 + " " + pdbres2);
-
 				pdbAln[blockNr][0][eqrNr] = chain1+":"+pdbres1;
 				pdbAln[blockNr][1][eqrNr] = chain2+":"+pdbres2;
 
 				//  A WORK AROUND FOR THE PROBLEM THAT WE DON:T HAVE PDBs LOADED AT THIS TIME...
 
-				/* int pos1 = getPositionForPDBresunm(pdbres1,chain1,ca1);
-				int pos2 = getPositionForPDBresunm(pdbres2,chain2,ca2);
-				//System.out.println("settion optAln " + blockNr + " " + eqrNr + " " + pos1);
-				optAln[blockNr][0][eqrNr] = pos1;
-				optAln[blockNr][1][eqrNr] = pos2;
-				 */
 			} else if ( "matrix".equals(eqr.getNodeName())){
 				// process Matrix
 				Matrix m = new Matrix(3,3);
@@ -472,13 +453,11 @@ public class AFPChainXMLParser
 			}
 
 		}
-		//System.out.println("setting block " + blockNr + " eqr: " + nrEqr);
 		optLen[blockNr] = nrEqr;
 
 
 
 		a.setOptLen(optLen);
-		//a.setOptAln(optAln);
 		a.setPdbAln(pdbAln);
 		a.setBlockGap(blockGap);
 		a.setBlockSize(blockSize);
@@ -530,9 +509,7 @@ public class AFPChainXMLParser
 				residueNumber.setChainName(g.getChain().getName());
 			}
 
-			//System.out.println(g.getResidueNumber() + "< ? >" + residueNumber +"<");
 			if ( g.getResidueNumber().equals(residueNumber)){
-				//System.out.println(g + " == " + residueNumber );
 				Chain c = g.getChain();
 				if ( blankChain || c.getName().equals(authId)){
 					return i;

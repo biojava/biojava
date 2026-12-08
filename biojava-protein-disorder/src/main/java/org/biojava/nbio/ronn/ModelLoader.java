@@ -82,17 +82,17 @@ public final class ModelLoader {
 	 *
 	 * 190 is a maximum length of the sequence in the model
 	 */
-	final short[][] dbAA;// = new short[RonnConstraint.maxD][190];
+	final short[][] dbAA;
 	/**
 	 * This array contains the length of each sequence from the model file
 	 * The length of this array vary with the number of sequences in the
 	 * mode
 	 */
-	final short[] Length;// = new int[RonnConstraint.maxD];
+	final short[] Length;
 	/**
 	 * Holds the values from the second column of model file
 	 */
-	final float[] W;// = new float[RonnConstraint.maxD];
+	final float[] W;
 
 	int numOfDBAAseq;
 	int modelNum = -1;
@@ -173,7 +173,7 @@ public final class ModelLoader {
 			final int numberOfSeqs = Integer.parseInt(line);
 			final Model model = new Model(i, numberOfSeqs);
 			// ignore this one, its always 19 defined in RonnConstrain
-			line = bfr.readLine();
+			bfr.readLine();
 			for (int j = 0; j < numberOfSeqs; j++) {
 				line = bfr.readLine();
 				final char[] dbseq = line.trim().toCharArray();

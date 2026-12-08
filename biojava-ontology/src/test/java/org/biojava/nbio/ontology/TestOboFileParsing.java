@@ -27,8 +27,6 @@ package org.biojava.nbio.ontology;
 import org.biojava.nbio.ontology.io.OboParser;
 import org.junit.Assert;
 import org.junit.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -39,7 +37,6 @@ import org.biojava.nbio.ontology.utils.Annotation;
 
 public class TestOboFileParsing {
 
-	private static final Logger logger = LoggerFactory.getLogger(TestOboFileParsing.class);
 
 	@Test
 	public void testParsingBioSapiensOBO() throws Exception {

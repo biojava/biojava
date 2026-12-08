@@ -121,7 +121,6 @@ public class AAIndexFileParser {
 			matrix[currentRowPos][i] = s;
 
 			if ( values.length < cols.size() || ( symmetricMatrix)){
-				//System.out.println(values.length + " " + cols.size() + " " + currentRowPos + " " + i + " " +  line);
 				matrix[i][currentRowPos] = s;
 				symmetricMatrix = true;
 			}
@@ -141,8 +140,11 @@ public class AAIndexFileParser {
 	}
 
 	// process a line of type >M rows = ARNDCQEGHILKMFPSTWYV, cols = ARNDCQEGHILKMFPSTWYV<
-	private void initMatrix(String line) {
+	private void initMatrix(String line) throws IOException {
 		String[] spl = line.split(" ");
+		if (spl.length < 7) {
+			throw new IOException("Malformed AAindex matrix header, expected \"M rows = ..., cols = ...\": " + line);
+		}
 
 		// trim off the final , character
 		currentRows = spl[3].substring(0, spl[3].length()-1);
@@ -157,7 +159,6 @@ public class AAIndexFileParser {
 		rows = new ArrayList<>();
 		cols = new ArrayList<>();
 
-		//System.out.println(">" + currentRows+"<");
 		AminoAcidCompoundSet compoundSet = AminoAcidCompoundSet.getAminoAcidCompoundSet();
 		for ( int i = 0 ; i < currentRows.length() ; i ++){
 			char c = currentRows.charAt(i);
@@ -182,7 +183,6 @@ public class AAIndexFileParser {
 		currentMatrix.setName(line.substring(2));
 
 
-		//System.out.println("new Matrix " + currentMatrix.getName());
 	}
 
 	//

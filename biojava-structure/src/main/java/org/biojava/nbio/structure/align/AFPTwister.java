@@ -44,8 +44,6 @@ public class AFPTwister {
 	private final static Logger logger = LoggerFactory
 			.getLogger(AFPTwister.class);
 
-	// private static final boolean showAlignmentSteps = false;
-
 	/**
 	 * calculate the total rmsd of the blocks output a merged pdb file for both
 	 * proteins protein 1, in chain A protein 2 is twisted according to the
@@ -256,9 +254,6 @@ public class AFPTwister {
 
 		Atom[] cod1 = getAtoms(ca1, res1, n, false);
 		Atom[] cod2 = getAtoms(ca2, res2, n, false);
-
-		// double *cod1 = pro1->Cod4Res(n, res1);
-		// double *cod2 = pro2->Cod4Res(n, res2);
 
 		Matrix4d transform = SuperPositions.superpose(Calc.atomsToPoints(cod1),
 				Calc.atomsToPoints(cod2));

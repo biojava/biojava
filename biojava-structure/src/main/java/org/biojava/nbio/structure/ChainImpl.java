@@ -540,8 +540,6 @@ public class ChainImpl implements Chain {
 	public boolean isPureNonPolymer() {
 		for (Group g : getAtomGroups()) {
 
-			//ChemComp cc = g.getChemComp();
-
 			if ( 	g.isPolymeric() &&
 					!g.isHetAtomInFile() ) {
 

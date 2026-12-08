@@ -20,6 +20,7 @@
  */
 package org.biojava.nbio.structure.quaternary;
 
+import org.biojava.nbio.core.util.XMLHelper;
 import org.biojava.nbio.structure.xtal.CrystalCell;
 import org.biojava.nbio.structure.xtal.CrystalTransform;
 import org.biojava.nbio.core.util.PrettyXMLWriter;
@@ -239,7 +240,7 @@ public class BiologicalAssemblyTransformation implements Cloneable, Comparable<B
 		List<BiologicalAssemblyTransformation> transformations = new ArrayList<>();
 
 		// read the XML of a string and returns a ModelTransformationmatrix
-		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+		DocumentBuilderFactory factory = XMLHelper.newSecureDocumentBuilderFactory();
 		DocumentBuilder db = factory.newDocumentBuilder();
 
 		InputSource inStream = new InputSource();

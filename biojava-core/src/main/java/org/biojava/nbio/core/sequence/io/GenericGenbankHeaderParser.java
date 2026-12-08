@@ -80,14 +80,12 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	 * Word or phrase describing the sequence. If no keywords are included in the
 	 * entry, the field contains only a period.
 	 */
-	private List<String> keywords = new ArrayList<>();
 
 	/**
 	 * Free-format information including an abbreviated form of the organism name,
 	 * sometimes followed by a molecule type. (See section 3.4.10 of the GenBank
 	 * release notes for more info.)
 	 */	
-	private String source = null;
 
 	/**
 	 * The formal scientific name for the source organism (genus and species, where
@@ -97,12 +95,10 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	 * complete lineage will be available in the Taxonomy Database. (See also the
 	 * /db_xref=taxon:nnnn Feature qualifer, below.)
 	 */
-	private List<String> organism = new ArrayList<>();
 	
 	/**
 	 * GI sequence identifier
 	 */
-	private String gi = null;
 
 	/**
 	 * Parse the header and set the values in the sequence

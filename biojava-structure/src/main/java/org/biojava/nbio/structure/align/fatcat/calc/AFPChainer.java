@@ -47,7 +47,6 @@ import javax.vecmath.Matrix4d;
 public class AFPChainer
 {
 	public static final boolean debug = FatCatAligner.debug;
-	// private static final boolean showAlig = false;
 
 	/*
 	// Key function: chain (assembly) the AFPs
@@ -460,7 +459,6 @@ public class AFPChainer
 
 		boolean isConnected = false;
 		int     prevafp;
-		// int     alnlen = afpSet.get(afpchain[s]).getFragLen();
 
 		//Double  conn = new Double(0) ;
 		//Double dvar =  new Double(0);
@@ -477,7 +475,6 @@ public class AFPChainer
 			afptwilist[s - 1] = dvar;
 			//note s - 1: the transformation of prevafp-currafp is recorded in currafp
 			currafp = prevafp;
-			// alnlen += afpSet.get(currafp).getFragLen();
 			afpchain[s ++] = currafp;
 		}
 
@@ -489,9 +486,6 @@ public class AFPChainer
 			afptwibin[s - 1] = 1;
 		else
 			afptwibin[s - 1] = 0;
-
-		//if(debug)
-		//   System.out.println(String.format("including %d AFPs, %d residues\n", afpChainLen, alnlen));
 
 		//record the optimal alignment in afpChainList (afpChainLen)
 
@@ -569,13 +563,6 @@ public class AFPChainer
 				if (debug)
 					System.out.println(" ** calAfpTmsd : afpChainWtiBin == 1 : i: "+i+" i-b1: " + (i-b1) + " b1: " + b1 + " afpChainList.len: " + afpChainList.length);
 
-				//int len = afpChainList.length - b1 +1;
-				//int[] fakeList = new int[len];
-				//int pos = -1;
-				//for ( int fPos = b1 ; fPos< afpChainList.length ; fPos++){
-				//   pos++;
-				//   fakeList[pos] = afpChainList[fPos];
-				//}
 				if (debug )
 					System.err.println("calculation calAfpRmsd " + i + " " + b1 + " " );
 
@@ -587,7 +574,6 @@ public class AFPChainer
 				blockSize[bk] = i - b1;
 				b1 = i;
 
-				//System.out.println("block2Afp.length:"+ block2Afp.length + " " + bk + " " + i + " " + afpChain.getMaxTra() );
 				block2Afp[++bk] = i; //next-block
 			}
 		}
@@ -604,8 +590,6 @@ public class AFPChainer
 
 
 		// argh this is the block RMSD, not the chain RMSD!
-		//afpChain.setChainRmsd(rmsd);
-		//rmsd = calAfpRmsd(i - b1, afpChainList[b1]);
 		blockSize[bk] = i - b1;
 		blockRmsd[bk] = rmsd;
 
@@ -680,7 +664,6 @@ public class AFPChainer
 				System.err.println("tmp1 got null: " +i + " pos: " + focusRes2[i]);
 			}
 			//XX
-			//tmp2[i].setParent((Group) ca2[focusRes2[i]].getParent().clone());
 		}
 		double rmsd = 99;
 		try {
@@ -705,9 +688,6 @@ public class AFPChainer
 
 		Calc.transform(catmp2, trans);
 
-		//   if ( showAlig) {
-		//      StructureAlignmentJmol jmol = new StructureAlignmentJmol();
-		//      jmol.setTitle("AFPCHainer: getRmsd" + rmsd);
 		//
 		//      Chain c1 = new ChainImpl();
 		//      c1.setName("A");

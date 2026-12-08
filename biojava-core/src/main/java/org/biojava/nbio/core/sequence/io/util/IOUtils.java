@@ -330,14 +330,9 @@ public class IOUtils {
 	 * @throws IOException If any I/O exception occurs while printing; this method does not catch any exceptions
 	 */
 	public static void print(String string, File file) throws IOException {
-		PrintWriter out = null;
-		try {
-			out = new PrintWriter(new BufferedWriter(new FileWriter(file)));
-			out.print(string);
-			out.flush();
-			out.close();
-		} finally {
-			if (out != null) out.close();
+		// a plain Writer, unlike PrintWriter, reports write errors as the javadoc promises
+		try (Writer out = new BufferedWriter(new FileWriter(file))) {
+			out.write(string);
 		}
 	}
 

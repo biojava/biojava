@@ -43,7 +43,6 @@ import org.biojava.nbio.structure.PDBStatus.Status;
 import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.align.util.UserConfiguration;
-import org.rcsb.mmtf.utils.CodecUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -223,7 +222,6 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 	 */
 	@Override
 	public void addExtension(String s){
-		//System.out.println("add Extension "+s);
 		extensions.add(s);
 	}
 
@@ -501,6 +499,8 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 					return existing;
 				}
 			}
+			// existing is null, downloadStructure(String,String,boolean,File) will download it
+			break;
 		case FORCE_DOWNLOAD:
 			// discard the existing file to force redownload
 			existing = null; // downloadStructure(String,String,boolean,File) will download it

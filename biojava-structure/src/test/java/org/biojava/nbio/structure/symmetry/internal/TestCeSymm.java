@@ -25,7 +25,6 @@ import static org.junit.Assume.assumeNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URL;
 
 import org.biojava.nbio.structure.Atom;
@@ -33,8 +32,6 @@ import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.StructureIO;
 import org.biojava.nbio.structure.StructureTools;
-import org.biojava.nbio.structure.io.PDBFileParser;
-import org.biojava.nbio.structure.symmetry.internal.CeSymm;
 import org.junit.Test;
 
 /**

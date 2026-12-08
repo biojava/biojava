@@ -39,7 +39,6 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.util.LinkedHashMap;
 import java.util.List;
 import org.biojava.nbio.core.sequence.features.Qualifier;
 import java.util.Map;
@@ -54,12 +53,6 @@ public class ProteinSequence extends AbstractSequence<AminoAcidCompound> {
 
 	private final static Logger logger = LoggerFactory.getLogger(ProteinSequence.class);
 
-	/*
-	 private ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>> features
-	 = new ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>>();
-	 private LinkedHashMap<String, ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>>> groupedFeatures
-	 = new LinkedHashMap<String, ArrayList<FeatureInterface<AbstractSequence<AminoAcidCompound>, AminoAcidCompound>>>();
-	 */
 	/**
 	 * Create a protein from a string
 	 *

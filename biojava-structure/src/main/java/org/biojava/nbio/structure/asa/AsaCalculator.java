@@ -663,11 +663,13 @@ public class AsaCalculator {
 				case 'E':
 					if ("CD".equals(atomCode)) return TRIGONAL_CARBON_VDW;
 					else if ("CG".equals(atomCode)) return TETRAHEDRAL_CARBON_VDW;
+					break;
 
 				default:
-					logger.info("Unexpected carbon atom {} for aminoacid {}, assigning its standard vdw radius", atomCode, aa);
-					return Element.C.getVDWRadius();
+					break;
 				}
+				logger.info("Unexpected carbon atom {} for aminoacid {}, assigning its standard vdw radius", atomCode, aa);
+				return Element.C.getVDWRadius();
 			}
 
 			// not any of the expected atoms

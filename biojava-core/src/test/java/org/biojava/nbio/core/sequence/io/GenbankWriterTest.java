@@ -46,7 +46,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -62,7 +61,6 @@ public class GenbankWriterTest {
 	public void testProcess() throws Exception {
 
 		InputStream inStream = GenbankWriterTest.class.getResourceAsStream("/NM_000266.gb");
-		//File dnaFile = new File("src/test/resources/NM_000266.gb");
 		Map<String, DNASequence> dnaSequences = GenbankReaderHelper.readGenbankDNASequence( inStream );
 		ByteArrayOutputStream fragwriter = new ByteArrayOutputStream();
 		ArrayList<DNASequence> seqs = new ArrayList<DNASequence>();
@@ -71,15 +69,12 @@ public class GenbankWriterTest {
 		}
 		GenbankWriterHelper.writeNucleotideSequence(fragwriter, seqs,
 				GenbankWriterHelper.LINEAR_DNA);
-		//System.out.println(fragwriter.toString());
-		ByteArrayInputStream fragreader = new ByteArrayInputStream(fragwriter.toByteArray());
 		/**
 		 * Hello Jacek
 		 * can you please investigate why this test fails? it seems that
 		 * fragreader at the line below is read with the last feature
 		 * in an invalid state: location = 2005..2004
 		 */
-		//dnaSequences = GenbankReaderHelper.readGenbankDNASequence( fragreader );
 		fragwriter.close();
 		Assert.assertEquals(seqs.get(0).getSequenceAsString(), dnaSequences.values().iterator().next().getSequenceAsString());
 	}
@@ -115,7 +110,6 @@ public class GenbankWriterTest {
 				Arrays.asList(seq), 
 				GenbankWriterHelper.LINEAR_DNA);
 		fragwriter.close();
-		//System.out.println(fragwriter.toString().replaceAll("\r\n", "\n"));
 		
 		// now read in the file that was created and check that the qualifiers were created correctly
 		InputStream readerInputStream = new ByteArrayInputStream(fragwriter.toByteArray());
@@ -217,8 +211,6 @@ public class GenbankWriterTest {
 				Arrays.asList(sequence));
 		fragwriter.close();
 		
-		//System.out.println(fragwriter.toString().replaceAll("\r\n", "\n"));
-		
 		// Read the output file and test that no information is lost
 		InputStream readerInputStream = new ByteArrayInputStream(fragwriter.toByteArray());
 		DNASequence newSequence = GenbankReaderHelper.readGenbankDNASequence(readerInputStream).values().iterator().next();
@@ -279,19 +271,11 @@ public class GenbankWriterTest {
 		InputStream readerInputStream = new ByteArrayInputStream(fragwriter.toByteArray());
 		DNASequence newSequence = GenbankReaderHelper.readGenbankDNASequence(readerInputStream).values().iterator().next();
 		
-		//System.out.println(fragwriter.toString().replaceAll("\r\n", "\n"));
-
 		assertEquals("getOriginalHeader()", sequence.getOriginalHeader(), newSequence.getOriginalHeader());
 		assertEquals("getLength()", sequence.getLength(), newSequence.getLength());
 		assertEquals("getAccession().getID()", sequence.getAccession().getID(), newSequence.getAccession().getID());
 		assertEquals("getAccession().getVersion()", sequence.getAccession().getVersion(), newSequence.getAccession().getVersion());
 		assertEquals("getDescription()", sequence.getDescription(), newSequence.getDescription());
-		//assertEquals("getSource()", sequence.getSource(), newSequence.getSource());
-		//assertEquals("getDNAType()", sequence.getDNAType(), newSequence.getDNAType());
-		//assertEquals("getTaxonomy()", sequence.getTaxonomy(), newSequence.getTaxonomy());		
-		//assertEquals("getReferences()", sequence.getReferences(), newSequence.getReferences());
-		//assertEquals("getComments()", sequence.getComments(), newSequence.getComments());
-		//assertEquals("getNotesList()", sequence.getNotesList(), newSequence.getNotesList());
 		
 		//Assuming the features will be in the same order
 		List<FeatureInterface<AbstractSequence<NucleotideCompound>, NucleotideCompound>> features = sequence.getFeatures();

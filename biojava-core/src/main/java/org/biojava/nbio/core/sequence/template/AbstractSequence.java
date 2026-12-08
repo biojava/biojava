@@ -138,7 +138,6 @@ public abstract class AbstractSequence<C extends Compound> implements Sequence<C
 				}
 			}
 			// success of next statement guaranteed because source is a compulsory field
-			//DBReferenceInfo dbQualifier = (DBReferenceInfo)ff.get("source").get(0).getQualifiers().get("db_xref");
 			// the source can have several db_xrefs (e.g. a culture collection): use the "taxon" one (#617)
 			List<DBReferenceInfo> dbQualifiers = (ArrayList)ff.get("source").get(0).getQualifiers().get("db_xref");
 			if (dbQualifiers != null) {
@@ -553,11 +552,6 @@ public abstract class AbstractSequence<C extends Compound> implements Sequence<C
 		}
 		// This is invalid since the parentSequence isn't guaranteed to have the same compound set as this sequence,
 		// e.g., the case where the parent sequence for a protein is a CDS.
-		/*
-		if (parentSequence != null) {
-			return parentSequence.getCompoundSet();
-		}
-		*/
 		return null;
 
 
@@ -611,8 +605,6 @@ public abstract class AbstractSequence<C extends Compound> implements Sequence<C
 			return sequenceStorage;
 		}
 		if (parentSequence != null) {
-
-			//return parentSequence.getSequenceStorage();
 
 			if ( this.compoundSet.equals(parentSequence.getCompoundSet())){
 				sequenceStorage = new ArrayListSequenceReader<>();

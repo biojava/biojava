@@ -67,17 +67,11 @@ public class AlternativeAlignment implements Serializable{
 	//short[] alig1;
 	//short[] alig2;
 
-	private int nfrags;
-	private Atom center;
-	private Matrix rot;
-	private Atom tr;
 
 
 	// the scores...
 	private int gaps0;
 	private int eqr0;
-	private int rms0;
-	private int joined;
 	private int percId;
 	private int cluster;
 	private float score;
@@ -96,19 +90,13 @@ public class AlternativeAlignment implements Serializable{
 	public AlternativeAlignment() {
 		super();
 
-		nfrags = 0;
 		aligpath = new IndexPair[0];
 		//alig1 = new short[0];
 		//alig2 = new short[0];
 		idx1 = new int[0];
 		idx2 = new int[0];
 
-		center = new AtomImpl();
-		rot = null;
-		tr = new AtomImpl();
 		eqr0 = -99;
-		rms0 = 99;
-		joined = 0;
 		gaps0 = -99;
 		fromia = 0;
 
@@ -129,7 +117,6 @@ public class AlternativeAlignment implements Serializable{
 	public String toString(){
 		DecimalFormat d2 = new DecimalFormat();
 		// the result can be localized. To change this and enforce UK local do...
-		//(DecimalFormat)NumberFormat.getInstance(java.util.Locale.UK);
 		d2.setMaximumIntegerDigits(3);
 		d2.setMinimumFractionDigits(2);
 		d2.setMaximumFractionDigits(2);
@@ -256,21 +243,18 @@ public class AlternativeAlignment implements Serializable{
 	 */
 	public void apairs_from_idxlst(JointFragments jf) {
 		List<int[]> il = jf.getIdxlist();
-		//System.out.println("Alt Alig apairs_from_idxlst");
 
 		aligpath = new IndexPair[il.size()];
 		idx1 = new int[il.size()];
 		idx2 = new int[il.size()];
 		for (int i =0 ; i < il.size();i++) {
 			int[] p = il.get(i);
-			//System.out.print(" idx1 " + p[0] + " idx2 " + p[1]);
 			idx1[i] = p[0];
 			idx2[i] = p[1];
 			aligpath[i] = new IndexPair((short)p[0],(short)p[1]);
 
 		}
 		eqr0  = idx1.length;
-		//System.out.println("eqr " + eqr0);
 		gaps0 = count_gaps(idx1,idx2);
 
 	}
@@ -299,10 +283,8 @@ public class AlternativeAlignment implements Serializable{
 
 			Calc.rotate(c,currentRotMatrix);
 			Calc.shift(c,currentTranMatrix);
-			//System.out.println("after " + c);
 			ca[i] = c;
 		}
-		//System.out.println("after " + ca[0]);
 	}
 
 	public void finish(StrucAligParameters params,Atom[]ca1,Atom[]ca2) throws StructureException{
@@ -366,8 +348,6 @@ public class AlternativeAlignment implements Serializable{
 
 		AligMatEl[][] aligmat = al.getAligMat();
 
-		//System.out.println(rows + " " + cols );
-
 		aligmat[0][cols]    = new AligMatEl();
 		aligmat[rows][0]    = new AligMatEl();
 		aligmat[rows][cols] = new AligMatEl();
@@ -376,10 +356,8 @@ public class AlternativeAlignment implements Serializable{
 			Atom a1 = ca1[i];
 
 			aligmat[i][0]    = new AligMatEl();
-			//aligmat[i][cols] = new AligMatEl();
 
 			for (int j = 0; j < cols; j++) {
-				//System.out.println("index " + i + " " + j);
 				aligmat[0][j] = new AligMatEl();
 
 				Atom b1 = ca2[j];
@@ -402,48 +380,6 @@ public class AlternativeAlignment implements Serializable{
 		return al;
 	}
 
-	/*private Alignable getAlignableFromSimMatrix (Matrix sim,StrucAligParameters params){
-		//System.out.println("align_NPE");
-
-		float gapOpen = params.getGapOpen();
-		float gapExtension = params.getGapExtension();
-
-		int rows = sim.getRowDimension();
-		int cols = sim.getColumnDimension();
-
-		Alignable al = new StrCompAlignment(rows,cols);
-		al.setGapExtCol(gapExtension);
-		al.setGapExtRow(gapExtension);
-		al.setGapOpenCol(gapOpen);
-		al.setGapOpenRow(gapOpen);
-		//System.out.println("size of aligmat: " + rows+1 + " " + cols+1);
-		//AligMatEl[][] aligmat = new AligMatEl[rows+1][cols+1];
-		AligMatEl[][] aligmat = al.getAligMat();
-
-		for (int i = 0; i < rows; i++) {
-			for (int j = 0; j < cols; j++) {
-
-				int e=0;
-				//if ( ( i < rows) &&
-				//        ( j < cols)) {
-				//TODO: the ALIGFACTOR calc should be hidden in Gotoh!!
-
-				e = (int)Math.round(Gotoh.ALIGFACTOR * sim.get(i,j));
-				//}
-				//System.out.println(e);
-				//AligMatEl am = new AligMatEl();
-				aligmat[i+1][j+1].setValue(e);
-				//.setValue(e);
-				//am.setTrack(new IndexPair((short)-99,(short)-99));
-				//igmat[i+1][j+1] = am;
-
-			}
-		}
-		//al.setAligMat(aligmat);
-
-
-		return al;
-	}*/
 	/** Refinement procedure based on superposition and dynamic programming.
 	 * Performs an iterative refinement. Several methods apply such a procedure,
 	 * e.g. CE or ProSup. Here we additionally test for circular permutation,
@@ -457,10 +393,6 @@ public class AlternativeAlignment implements Serializable{
 	 */
 
 	public void refine(StrucAligParameters params,Atom[]ca1,Atom[]ca2) throws StructureException{
-		// System.out.println("refine Alternative Alignment #"+ getAltAligNumber()+" l1:" + ca1.length + " l2:" + ca2.length);
-		//		for ( int i= 0 ; i < idx1.length;i++){
-		//		System.out.println(idx1[i] + " " + idx2[i]);
-		//		}
 
 		// avoid any operations on the original Atoms ...
 		Atom[] ca3 = new Atom[ca2.length];
@@ -474,14 +406,8 @@ public class AlternativeAlignment implements Serializable{
 
 		super_pos_alig(ca1,ca3,idx1,idx2,false);
 
-		//JmolDisplay jmol1 = new JmolDisplay(ca1,ca2,"after first alig " );
-		//jmol1.selectEquiv(idx1,idx2);
-		//int[] jmoltmp1 = idx1;
-		//int[] jmoltmp2 = idx2;
-
 		int lenalt =idx1.length;
 		int lenneu = aligpath.length;
-		//Matrix rmsalt = currentRotMatrix;
 
 
 
@@ -507,7 +433,6 @@ public class AlternativeAlignment implements Serializable{
 			new Gotoh(ali);
 
 			this.score = ali.getScore();
-			//System.out.println("score " + score);
 			IndexPair[] path = ali.getPath();
 
 			int pathsize = ali.getPathSize();
@@ -544,30 +469,23 @@ public class AlternativeAlignment implements Serializable{
 				Matrix submat = new Matrix(quada_end-quada_beg, quadb_end - quadb_beg) ;
 				//then we copy the score values of the quadrant into a new matrix
 
-				//System.out.println(quada_beg + " " + quada_end + " " +quadb_beg+" " + quadb_end);
-				//System.out.println(sim.getRowDimension() + " " + sim.getColumnDimension());
 				Atom[] tmp1 = new Atom[quada_end - quada_beg ];
 				Atom[] tmp2 = new Atom[quadb_end - quadb_beg ];
 
 				for ( int s = quada_beg; s < quada_end; s++){
-					//System.out.println(s + " " +( quada_end-s));
 					tmp1[quada_end - s -1] = ca1[s];
 					for ( int t = quadb_beg; t < quadb_end; t++){
 						if ( s == quada_beg )
 							tmp2[quadb_end - t -1 ] = ca3[t];
 
-						//System.out.println(s+" " +t);
-						//double val = sim.get(s,t);
 						double val = aligmat[s][t].getValue();
 						submat.set(s-quada_beg,t-quadb_beg,val);
 					}
 				}
 				// and perform a dp alignment again. (Note, that we fix the superposition).
 
-				//Alignable subali = getAlignableFromSimMatrix(submat,params);
 				Alignable subali = getInitalStrCompAlignment(tmp1, tmp2, params);
 				subscore = subali.getScore();
-				//System.out.println("join score" + score + " " + subscore);
 				this.score = score+subscore;
 
 				IndexPair[] subpath = subali.getPath();
@@ -597,17 +515,14 @@ public class AlternativeAlignment implements Serializable{
 
 
 			int j =0 ;
-			//System.out.println("pathsize,path " + pathsize + " " + path.length);
 
 			for (int i=0; i < pathsize; i++){
 				int x = path[i].getRow();
 				int y = path[i].getCol();
-				//System.out.println(x+ " " + y);
 				double d = Calc.getDistance(ca1[x], ca3[y]);
 				//double d = dismat.get(x,y);
 				// now we apply the evaluation distance cutoff
 				if ( d < params.getEvalCutoff()){
-					//System.out.println("j:"+j+ " " + x+" " + y + " " + d );
 
 					idx1[j] = x;
 					idx2[j] = y;
@@ -616,7 +531,6 @@ public class AlternativeAlignment implements Serializable{
 			}
 
 			lenneu = j;
-			//System.out.println("lenalt,neu:" + lenalt + " " + lenneu);
 
 
 			int[] tmpidx1 = new int[j];
@@ -629,12 +543,7 @@ public class AlternativeAlignment implements Serializable{
 				tmpidx1[i] = idx1[i];
 				tmpidx2[i] = idx2[i];
 			}
-			//System.out.println(idx1str);
-			//System.out.println(idx2str);
-			//jmol.selectEquiv(idx1,idx2);
 
-			//if ( j > 0)
-			//  System.out.println("do new superimpos " + idx1.length + " " + idx2.length + " " + idx1[0] + " " + idx2[0]);
 			super_pos_alig(ca1,ca3,tmpidx1,tmpidx2,false);
 
 			this.aligpath = path;
@@ -655,7 +564,6 @@ public class AlternativeAlignment implements Serializable{
 		gaps0 = count_gaps(idx1,idx2);
 
 		getPdbRegions(ca1,ca2);
-		//System.out.println("eqr " + eqr0 + " aligpath len:"+aligpath.length+ " gaps:" + gaps0 + " score " + score);
 	}
 
 	private void getPdbRegions(Atom[] ca1, Atom[] ca2){
@@ -767,12 +675,10 @@ public class AlternativeAlignment implements Serializable{
 
 	private void super_pos_alig(Atom[]ca1,Atom[]ca2,int[] idx1, int[] idx2, boolean getRMS) throws StructureException{
 
-		//System.out.println("superpos alig ");
 		Atom[] ca1subset = new Atom[idx1.length];
 		Atom[] ca2subset = new Atom[idx2.length];
 
 		for (int i = 0 ; i < idx1.length;i++){
-			//System.out.println("idx1 "+ idx1[i] + " " + idx2[i]);
 			int pos1 =  idx1[i];
 			int pos2 =  idx2[i];
 
@@ -784,7 +690,6 @@ public class AlternativeAlignment implements Serializable{
 				Calc.atomsToPoints(ca2subset));
 		this.currentRotMatrix  = Matrices.getRotationJAMA(trans);
 		this.currentTranMatrix = Calc.getTranslationVector(trans);
-		//currentRotMatrix.print(3,3);
 		if ( getRMS) {
 			rotateShiftAtoms(ca2subset);
 			this.rms = Calc.rmsd(ca1subset,ca2subset);

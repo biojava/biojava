@@ -129,9 +129,9 @@ public class GenericInsdcHeaderFormat<S extends AbstractSequence<C>, C extends C
 			for(Qualifier q : qualifiers){
 				if (q instanceof DBReferenceInfo) {
 					DBReferenceInfo db = (DBReferenceInfo) q;
-					line += _write_feature_qualifier(q.getName().replaceAll("%","%%"), db.getDatabase().replaceAll("%","%%") + ":" + db.getId().replaceAll("%","%%"), db.needsQuotes());	
+					line += _write_feature_qualifier(q.getName().replace("%","%%"), db.getDatabase().replace("%","%%") + ":" + db.getId().replace("%","%%"), db.needsQuotes());	
 				} else {
-					line += _write_feature_qualifier(q.getName().replaceAll("%","%%"), q.getValue().replaceAll("%","%%"), q.needsQuotes());
+					line += _write_feature_qualifier(q.getName().replace("%","%%"), q.getValue().replace("%","%%"), q.needsQuotes());
 				}
 			}
 		}

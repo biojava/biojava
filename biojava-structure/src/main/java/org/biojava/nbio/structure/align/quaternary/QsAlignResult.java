@@ -110,9 +110,11 @@ public class QsAlignResult {
 	 */
 	public void setSubunitMap(Map<Integer, Integer> subunitMap) {
 
-		// Check consistency of the map
-		if (Collections.max(subunitMap.keySet()) > subunits1.size()
-				| Collections.max(subunitMap.values()) > subunits2.size())
+		// Check consistency of the map: keys and values are 0-based indices
+		// into subunits1 and subunits2
+		if (!subunitMap.isEmpty()
+				&& (Collections.max(subunitMap.keySet()) >= subunits1.size()
+				|| Collections.max(subunitMap.values()) >= subunits2.size()))
 			throw new IndexOutOfBoundsException(
 					"Subunit Map index higher than Subunit List size.");
 

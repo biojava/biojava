@@ -27,7 +27,6 @@ import java.io.IOException;
 import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.align.multiple.MultipleAlignment;
 import org.biojava.nbio.structure.align.multiple.TestSampleGenerator;
-import org.biojava.nbio.structure.align.multiple.util.MultipleAlignmentWriter;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -183,6 +182,37 @@ public class TestMultipleAlignmentWriter {
 
 		String expected = stringBuilder.toString();
 		assertEquals(expected, result);
+	}
+
+	/**
+	 * A MultipleAlignment built from atom arrays alone, without structure
+	 * identifiers, can still be written (issue #613).
+	 */
+	@Test
+	public void testWriteWithoutStructureIdentifiers()
+			throws StructureException, IOException {
+
+		MultipleAlignment alignment = TestSampleGenerator.testAlignment1();
+		String expectedFasta = MultipleAlignmentWriter.toFASTA(alignment);
+		alignment.getEnsemble().setStructureIdentifiers(null);
+
+		String fasta = MultipleAlignmentWriter.toFASTA(alignment);
+		String[] lines = fasta.split("\n");
+		String[] expectedLines = expectedFasta.split("\n");
+		assertEquals(expectedLines.length, lines.length);
+		for (int i = 0; i < lines.length; i++) {
+			if (i % 2 == 0) {
+				// header: identifier recovered from the atoms, or a placeholder
+				assertTrue(lines[i].startsWith(">") && lines[i].length() > 1);
+			} else {
+				assertEquals(expectedLines[i], lines[i]);
+			}
+		}
+
+		assertNotNull(MultipleAlignmentWriter.toFatCat(alignment));
+		String alnRes = MultipleAlignmentWriter.toAlignedResidues(alignment);
+		assertTrue(alnRes.startsWith("#Struct1:\t"));
+		assertNotNull(MultipleAlignmentWriter.to3DFormat(alignment, 0, 1));
 	}
 
 }

@@ -75,8 +75,6 @@ public class CookbookMSAProfiler {
 			return;
 		}
 
-		// ConcurrencyTools.setThreadPoolSingle();
-
 		PrintStream fout = new PrintStream("msa.txt");
 		Profiler profiler = new Profiler();
 

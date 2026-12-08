@@ -70,7 +70,6 @@ public class OutputHitsGFF {
 			}
 		}
 
-	//    GeneMarkGTFReader.write(hitGenes, gffOutputFile.getAbsolutePath());
 	}
 
 

@@ -26,8 +26,8 @@ import java.util.List;
 import java.util.Locale;
 
 import org.biojava.nbio.structure.Atom;
-import org.biojava.nbio.structure.StructureException;
 import org.biojava.nbio.structure.StructureIdentifier;
+import org.biojava.nbio.structure.align.multiple.util.MultipleAlignmentTools;
 
 /**
  * A general implementation of a {@link MultipleAlignment}.
@@ -124,11 +124,7 @@ public class MultipleAlignmentImpl extends AbstractScoresCache implements
 
 	@Override
 	public String toString() {
-		List<String> ids = new ArrayList<>(parent
-				.getStructureIdentifiers().size());
-		for (StructureIdentifier i : parent.getStructureIdentifiers()) {
-			ids.add(i.getIdentifier());
-		}
+		List<String> ids = MultipleAlignmentTools.getStructureNames(this);
 		String resume = "Structures:" + ids + " \nAlgorithm:"
 				+ parent.getAlgorithmName() + "_" + parent.getVersion()
 				+ " \nBlockSets: " + getBlockSets().size() + " \nBlocks: "

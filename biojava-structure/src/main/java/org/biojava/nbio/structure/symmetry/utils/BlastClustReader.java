@@ -151,24 +151,13 @@ public class BlastClustReader implements Serializable {
 
 		String urlString = coreUrl + "bc-" + sequenceIdentity + ".out";
 
-		try {
-
-			URL u = new URL(urlString);
-			InputStream stream = u.openStream();
-
-			if (stream != null) {
-				BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
-
-				String line = null;
-				while ((line = reader.readLine()) != null) {
-					line = line.replaceAll("_", ".");
-					List<String> cluster = Arrays.asList(line.split(" "));
-					clusters.add(cluster);
-				}
-				reader.close();
-				stream.close();
-			} else {
-				throw new IOException("Got null stream for URL " + urlString);
+		try (InputStream stream = new URL(urlString).openStream();
+				BufferedReader reader = new BufferedReader(new InputStreamReader(stream))) {
+			String line = null;
+			while ((line = reader.readLine()) != null) {
+				line = line.replace("_", ".");
+				List<String> cluster = Arrays.asList(line.split(" "));
+				clusters.add(cluster);
 			}
 		} catch (IOException e) {
 			logger.error("Could not get sequence clusters from URL " + urlString + ". Error: " + e.getMessage());

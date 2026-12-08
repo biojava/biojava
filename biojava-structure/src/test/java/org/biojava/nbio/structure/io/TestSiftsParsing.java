@@ -45,7 +45,6 @@ public class TestSiftsParsing {
 		Assert.assertEquals(1, entities.size());
 
 		for (SiftsEntity e : entities) {
-			//System.out.println(e.getEntityId() + " " +e.getType());
 
 			Assert.assertFalse(e.getSegments().isEmpty());
 			for (SiftsSegment seg : e.getSegments()) {
@@ -77,15 +76,11 @@ public class TestSiftsParsing {
 		Assert.assertEquals(2, entities.size());
 
 		for (SiftsEntity e : entities) {
-			//System.out.println(e.getEntityId() + " " +e.getType());
 			Assert.assertFalse(e.getSegments().isEmpty());
 			for (SiftsSegment seg : e.getSegments()) {
 				Assert.assertFalse(seg.getResidues().isEmpty());
-				//System.out.println(seg.getResidues().size());
-				//System.out.println(" Segment: " + seg.getSegId() + " " + seg.getStart() + " " + seg.getEnd()) ;
 
 				for (SiftsResidue res : seg.getResidues()) {
-					//System.out.println("  " + res);
 					if (res.getUniProtResName() != null) {
 						Assert.assertNotNull(res.getUniProtAccessionId());
 						Assert.assertNotNull(res.getUniProtResName());
@@ -113,27 +108,19 @@ public class TestSiftsParsing {
 		Assert.assertEquals(1, entities.size());
 
 		for (SiftsEntity e : entities) {
-			//System.out.println(e.getEntityId() + " " +e.getType());
 
 			//	4DOU has 3 segments
 			Assert.assertEquals("SiftsEntity does not have 3 segments, but " + e.getSegments().size(), 3, e.getSegments().size());
 
 			// test segment 1:
 
-			//SiftsSegment seg1 = e.getSegments().get(0);
-			//System.out.println(" Segment: " + seg1.getSegId() + " " + seg1.getStart() + " " + seg1.getEnd() + " res. size: " + seg1.getResidues().size());
-			//assertTrue(seg1.getResidues().size() == 17);
-
 			for (SiftsSegment seg : e.getSegments()) {
 				Assert.assertFalse(seg.getResidues().isEmpty());
-
-				//System.out.println(" Segment: " + seg.getSegId() + " " + seg.getStart() + " " + seg.getEnd() + " res. size: " + seg.getResidues().size()) ;
 
 				for (SiftsResidue res : seg.getResidues()) {
 
 
 					if (res.getUniProtResName() != null) {
-						//System.out.println("  " + res);
 						Assert.assertNotNull(res.getUniProtAccessionId());
 						Assert.assertNotNull(res.getUniProtResName());
 
@@ -171,16 +158,11 @@ public class TestSiftsParsing {
 
 			SiftsSegment seg = e.getSegments().get(1);
 
-			//SiftsSegment seg1 = e.getSegments().get(0);
-			//System.out.println(" Segment: " + seg1.getSegId() + " " + seg1.getStart() + " " + seg1.getEnd() + " res. size: " + seg1.getResidues().size());
-			//assertTrue(seg1.getResidues().size() == 17);
-
 			Assert.assertFalse(seg.getResidues().isEmpty());
 
 			for (SiftsResidue res : seg.getResidues()) {
 
 				if (res.getUniProtResName() != null) {
-					//System.out.println("  " + res);
 					Assert.assertNotNull(res.getUniProtAccessionId());
 					Assert.assertNotNull(res.getUniProtResName());
 				}

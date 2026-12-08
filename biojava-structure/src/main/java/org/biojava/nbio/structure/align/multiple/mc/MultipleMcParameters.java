@@ -22,7 +22,7 @@ package org.biojava.nbio.structure.align.multiple.mc;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.biojava.nbio.structure.align.ce.ConfigStrucAligParams;
 
@@ -148,7 +148,7 @@ public class MultipleMcParameters implements ConfigStrucAligParams {
 	@Override
 	public void reset() {
 
-		randomSeed = new Random().nextInt(10000);
+		randomSeed = ThreadLocalRandom.current().nextInt(10000);
 		minBlockLen = 10;
 		minAlignedStructures = 0;
 		gapOpen = 20.0;

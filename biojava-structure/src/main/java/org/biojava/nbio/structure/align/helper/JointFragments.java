@@ -70,7 +70,6 @@ public class JointFragments {
 			return idxlist;
 		}
 		public void add(int p1, int p2,int start,int end){
-			//System.out.println("JointFragments add " +p1 + " " + p2 + " " + start + " " + end);
 			for ( int k = start;k< end ; k++){
 				//e = (f[0]+k,f[1]+k)
 				//e = (f[0]+k,f[1]+k);

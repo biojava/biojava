@@ -61,7 +61,6 @@ public class SequenceFileProxyLoader<C extends Compound> implements ProxySequenc
 	File file;
 	long sequenceStartIndex = -1;
 	int sequenceLength = -1;
-	//private boolean initialized = false;
 
 	/**
 	 *

@@ -243,7 +243,6 @@ public class SubstructureIdentifier implements StructureIdentifier {
 					ResidueNumber pdbresnum1 = range.getStart();
 					ResidueNumber pdbresnum2 = range.getEnd();
 
-//					StructureTools.addGroupsToStructure(newS, groups, modelNr, false);
 					Chain polyChain; //polymer
 					if("_".equals(chainName) ) {
 						// Handle special case of "_" chain for single-chain proteins

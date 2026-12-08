@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -41,10 +40,11 @@ class GeneSequenceTest {
         }
 
         @Test
-        void geneSequenceIsChromos2omeSequence() {
-            geneSequence.setStrand(Strand.NEGATIVE);
-            geneSequence.getSequenceAsString();
-            geneSequence.getBioBegin();
+        void negativeStrandSequence5PrimeTo3PrimeIsReverseComplement() throws CompoundNotFoundException {
+            // positions 1-10 are ATATCGACTT, which is not its own reverse complement
+            GeneSequence negative = new GeneSequence(chromosomeSequence, new AccessionID("neg"), 1, 10, Strand.NEGATIVE);
+            assertEquals("ATATCGACTT", chromosomeSequence.getSequenceAsString().substring(0, 10));
+            assertEquals("AAGTCGATAT", negative.getSequence5PrimeTo3Prime().getSequenceAsString());
         }
     }
 
@@ -67,7 +67,7 @@ class GeneSequenceTest {
     @Disabled("gives odd results for intron coords")
     void addIntronsUsingExonsNegativeStrand() throws Exception {
         geneSequence = new GeneSequence(chromosomeSequence,new AccessionID("geneId"), 150,10, Strand.NEGATIVE);
-        ExonSequence e1 = geneSequence.addExon( new AccessionID("c"), 120,100);
+        geneSequence.addExon( new AccessionID("c"), 120,100);
 
         geneSequence.addExon( new AccessionID("b"), 80,33);
         geneSequence.addExon( new AccessionID("a"), 29,10);
@@ -88,17 +88,6 @@ class GeneSequenceTest {
         // this must be set to avoid NPE
         assertEquals(chromosomeSequence.getSequenceAsString().substring(9,150),
                 geneSequence.getSequence5PrimeTo3Prime().getSequenceAsString());
-    }
-
-    @Test
-   @Disabled("not complementing - seems to complement twice???")
-    void getNegativeStrandSequence5To3Prime() throws CompoundNotFoundException {
-        ChromosomeSequence shortChrSeq= new ChromosomeSequence("TTTTTTTTTTTTTTT");
-        geneSequence = new GeneSequence(shortChrSeq, new AccessionID("geneId"),5,10, Strand.NEGATIVE);
-        // this must be set to avoid NPE
-        DNASequence seq = geneSequence.getSequence5PrimeTo3Prime();
-        //This should be sequence of A's ( as it's on complemetnary strand)but it is TTTTTTTT
-        System.err.println(  geneSequence.getSequence5PrimeTo3Prime().getSequenceAsString());
     }
 
     @Test

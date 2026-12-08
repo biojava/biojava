@@ -96,16 +96,15 @@ public class GeneNamesParser {
 		BufferedReader reader = new BufferedReader(new InputStreamReader(inStream));
 
 		// skip reading first line (it is the legend)
-		String line = reader.readLine();
+		reader.readLine();
+		String line;
 
 		while ((line = reader.readLine()) != null) {
 			// process line...
-			//System.out.println(Arrays.toString(line.split("\t")));
 
 			GeneName  geneName = getGeneName(line);
 			if ( geneName != null)
 				geneNames.add(geneName);
-				//System.out.println(geneName);
 
 		}
 

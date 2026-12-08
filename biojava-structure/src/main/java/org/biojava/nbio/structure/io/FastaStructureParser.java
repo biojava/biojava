@@ -34,7 +34,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 
@@ -121,7 +120,6 @@ public class FastaStructureParser {
 			for(int i=0;i<sequences.length;i++) {
 				accessions[i] = sequences[i].getAccession().getID();
 
-				//System.out.println("Fetching "+accession);
 				structures[i] = cache.getStructure(accessions[i]);
 
 				residues[i] = StructureSequenceMatcher.matchSequenceToStructure(sequences[i], structures[i]);

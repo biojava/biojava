@@ -112,7 +112,6 @@ public class GuiWrapper {
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void showAlignmentGUI()
 			throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-		// proxy for AlignmentGui.getInstance();
 
 
 		Class c = Class.forName(alignmentGUI);

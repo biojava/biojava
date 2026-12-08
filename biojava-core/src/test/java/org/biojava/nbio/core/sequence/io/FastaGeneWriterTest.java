@@ -63,6 +63,7 @@ class FastaGeneWriterTest {
         assertEquals(">gene1", lines[0]);
         assertEquals("ATATATATATaTATAtatat", lines[1]);
         assertEquals(">gene2", lines[2]);
-        assertEquals("tatatATATaTATATATATA", lines[3]);
+        // reverse complement of positions 1-20, exons (1-10, 12-15) in upper case
+        assertEquals("atataTATAtATATATATAT", lines[3]);
     }
 }

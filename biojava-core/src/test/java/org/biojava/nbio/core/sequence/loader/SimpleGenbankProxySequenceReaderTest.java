@@ -51,6 +51,6 @@ public class SimpleGenbankProxySequenceReaderTest {
 						wrongGi,
 						AminoAcidCompoundSet.getAminoAcidCompoundSet());
 
-		ProteinSequence seq = new ProteinSequence(genbankReader);
+		new ProteinSequence(genbankReader);
 	}
 }

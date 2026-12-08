@@ -155,44 +155,6 @@ public class GeneMarkGTFReader {
 		return new Feature(seqname, source, type, location, score, frame, attributes);
 
 	}
-/*
-
-	public static void write(FeatureList features, String filename) throws IOException {
-		logger.info("Writing: {}", filename);
-
-		BufferedWriter bw = new BufferedWriter(new FileWriter(filename));
-
-		ListIterator iter = features.listIterator();
-		while (iter.hasNext()) {
-			Feature feature = (Feature) iter.next();
-			writeLine(feature, bw);
-		}
-
-		bw.close();
-	}
-
-	private static void writeLine(Feature f, BufferedWriter bw) throws IOException {
-		String s = f.seqname() + '\t';
-		s += f.source() + '\t';
-		s += f.type() + '\t';
-
-		s += f.location().bioStart() + "\t";
-		s += f.location().bioEnd() + "\t";
-		s += Double.toString(f.score()) + "\t";
-		s += f.location().bioStrand() + "\t";
-
-		if (f.frame() == -1) {
-			s += ".\t";
-		} else {
-			s += f.frame() + "\t";
-		}
-
-		s += f.attributes();
-
-		bw.write(s);
-		bw.newLine();
-	}
- */
 
 	public static void main(String[] args) throws Exception {
 
@@ -201,7 +163,5 @@ public class GeneMarkGTFReader {
 		for(FeatureI feature : listGenes){
 			logger.info("Gene Feature: {}", feature);
 		}
-//        logger.info(listGenes);
-		//	GeneMarkGTFReader.write( list, args[1] );
 	}
 }

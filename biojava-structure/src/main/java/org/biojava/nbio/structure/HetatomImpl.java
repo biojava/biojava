@@ -134,9 +134,6 @@ public class HetatomImpl implements Group {
 	@Override
 	public void setPDBName(String s) {
 		// hetatoms can have pdb_name length < 3. e.g. CU (see 1a4a position 1200 )
-		//if (s.length() != 3) {
-		//throw new PDBParseException("amino acid name is not of length 3!");
-		//}
 		if ("?".equals(s)) logger.info("invalid pdbname: ?");
 		pdb_name =s ;
 
@@ -242,7 +239,6 @@ public class HetatomImpl implements Group {
 	public Atom getAtom(int position) {
 
 		if ((position < 0)|| ( position >= atoms.size())) {
-			//throw new StructureException("No atom found at position "+position);
 			return null;
 		}
 		return atoms.get(position);

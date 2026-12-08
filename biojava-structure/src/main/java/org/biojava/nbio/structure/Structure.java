@@ -24,7 +24,6 @@
 package org.biojava.nbio.structure;
 
 import org.biojava.nbio.structure.io.FileConvert;
-import org.biojava.nbio.structure.io.PDBFileReader;
 
 import java.io.Serializable;
 import java.util.List;

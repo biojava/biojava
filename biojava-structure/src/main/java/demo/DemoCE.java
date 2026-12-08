@@ -86,14 +86,11 @@ public class DemoCE {
 			System.out.println(afpChain.toFatcat(ca1,ca2));
 
 			System.out.println(afpChain.toRotMat());
-			//System.out.println(afpChain.toCE(ca1, ca2));
 
 			System.out.println(AFPChainXMLConverter.toXML(afpChain,ca1,ca2));
 
 			double tmScore = AFPChainScorer.getTMScore(afpChain, ca1, ca2);
 			afpChain.setTMScore(tmScore);
-
-			//System.out.println(AfpChainWriter.toWebSiteDisplay(afpChain, ca1, ca2));
 
 			printScores(afpChain);
 		} catch (Exception e) {

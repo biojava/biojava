@@ -505,6 +505,8 @@ public class SymmOptimizer {
 						block.get(su).set(left + 1, block.get(su).get(left));
 						block.get(su).set(left, null);
 						break;
+					default:
+						throw new IllegalStateException("Unexpected direction " + rl);
 					}
 				} else {
 					// Choose randomly a residue in between left and right to
@@ -642,6 +644,8 @@ public class SymmOptimizer {
 			freePool.add(residueL1);
 			Collections.sort(freePool);
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		checkGaps();
 		return true;
@@ -756,6 +760,8 @@ public class SymmOptimizer {
 			length++;
 			moved = true;
 			break;
+		default:
+			throw new IllegalStateException("Unexpected direction " + rl);
 		}
 		if (moved)
 			return !checkGaps();
@@ -833,21 +839,19 @@ public class SymmOptimizer {
 	private void saveHistory(String folder) throws IOException {
 
 		String name = msa.getStructureIdentifier(0).getIdentifier();
-		FileWriter writer = new FileWriter(folder + name
-				+ "-symm_opt.csv");
-		writer.append("Step,Time,RepeatLength,RMSD,TMscore,MCscore\n");
+		try (FileWriter writer = new FileWriter(folder + name
+				+ "-symm_opt.csv")) {
+			writer.append("Step,Time,RepeatLength,RMSD,TMscore,MCscore\n");
 
-		for (int i = 0; i < lengthHistory.size(); i++) {
-			writer.append(i * saveStep + ",");
-			writer.append(timeHistory.get(i) + ",");
-			writer.append(lengthHistory.get(i) + ",");
-			writer.append(rmsdHistory.get(i) + ",");
-			writer.append(tmScoreHistory.get(i) + ",");
-			writer.append(mcScoreHistory.get(i) + "\n");
+			for (int i = 0; i < lengthHistory.size(); i++) {
+				writer.append(i * saveStep + ",");
+				writer.append(timeHistory.get(i) + ",");
+				writer.append(lengthHistory.get(i) + ",");
+				writer.append(rmsdHistory.get(i) + ",");
+				writer.append(tmScoreHistory.get(i) + ",");
+				writer.append(mcScoreHistory.get(i) + "\n");
+			}
 		}
-
-		writer.flush();
-		writer.close();
 	}
 
 }

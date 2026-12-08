@@ -169,16 +169,6 @@ public class GFF3Reader {
 			frame = -1;
 		}
 		String attributes=line[8];
-	/*    //grab everything until end of line (or # comment)
-		start = end + 1;
-		end = s.indexOf('#', start);
-		String attributes = null;
-		if (end < 0) {
-			attributes = new String(s.substring(start));
-		} else {
-			attributes = new String(s.substring(start, end));
-		}
- */
 		return new Feature(seqname, source, type, location, score, frame, attributes.split("#")[0]);
 
 	}
@@ -192,7 +182,5 @@ public class GFF3Reader {
 		FeatureList listGenes = GFF3Reader.read("/home/melo/workspace/release/stdout.combined.checked2.gtf");
 		long stop = System.currentTimeMillis();
 		logger.info("Loading = {}", stop-start);
-//        logger.info(listGenes);
-		//	GeneMarkGTF.write( list, args[1] );
 	}
 }

@@ -273,7 +273,6 @@ public class FragmentJoiner {
 
 	private double rmsCheck(Atom[] a1, Atom[] a2,List<int[]> idxlist, int p2i, int p2j, int l2) throws StructureException {
 
-		//System.out.println(dd);
 		// check if a joint fragment has low rms ...
 		JointFragments ftmp = new JointFragments();
 		ftmp.setIdxlist(idxlist);
@@ -555,11 +554,8 @@ class JointFragmentsComparator
 			return -1;
 		}
 		else{
-			if ( rms1 < rms2)
-				return 1;
-			if ( rms1 > rms2)
-				return -1;
-			return 0;
+			// lower rms sorts first
+			return Double.compare(rms2, rms1);
 		}
 	}
 

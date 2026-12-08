@@ -71,9 +71,6 @@ public class DemoContacts {
 		System.out.println("Total number of atom contacts: "+contacts.size());
 
 		GroupContactSet groupContacts = new GroupContactSet(contacts);
-//		for (GroupContact groupContact:groupContacts) {
-//			Group g1 = groupContact.getPair().getFirst();
-//			Group g2 = groupContact.getPair().getSecond();
 //
 //			System.out.printf(" %3s-%3s %3s-%3s : %5.2f\n",
 //					g1.getResidueNumber(),

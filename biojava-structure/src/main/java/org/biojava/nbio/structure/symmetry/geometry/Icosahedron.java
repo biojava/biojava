@@ -159,7 +159,7 @@ public class Icosahedron implements Polyhedron {
 			m.setIdentity(); // front vertex-centered
 			break;
 		case 1:
-			m.rotX(-0.6523581397843639); // back face-centered -0.5535743588970415 m.rotX(Math.toRadians(-26));
+			m.rotX(-0.6523581397843639);
 			break;
 		case 2:
 			m.rotZ(Math.PI/2);

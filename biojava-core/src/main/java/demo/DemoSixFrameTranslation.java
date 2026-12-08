@@ -36,7 +36,6 @@ import org.biojava.nbio.core.sequence.transcription.TranscriptionEngine;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -128,7 +127,6 @@ public class DemoSixFrameTranslation {
 
 				for (Frame frame : sixFrames){
 					System.out.println("Translated Frame:" + frame +" : " + results.get(frame));
-					//System.out.println(dna.getRNASequence(frame).getProteinSequence(engine));
 
 					ProteinSequence ps = new ProteinSequence(results.get(frame).getSequenceAsString());
 					System.out.println(ps);
