@@ -24,7 +24,9 @@ import org.biojava.nbio.core.sequence.template.AbstractSequence;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.zip.GZIPInputStream;
 
 public class TestStockholmParser {
@@ -60,6 +62,45 @@ public class TestStockholmParser {
 //
 //
 //	}
+
+	@Test
+	public void testStockholmProfiles() throws Exception {
+		String input = "# STOCKHOLM 1.0\nfirst/1-2 a-.C\nsecond -Gu.\n//\n";
+		StockholmStructure structure = new StockholmFileParser().parse(
+				new ByteArrayInputStream(input.getBytes(StandardCharsets.US_ASCII)));
+
+		Assert.assertEquals(4, structure.getProteinProfile().getLength());
+		var rna = structure.getRNAProfile();
+		Assert.assertEquals(2, rna.getSize());
+		Assert.assertEquals(4, rna.getLength());
+		Assert.assertEquals("first/1-2", rna.getAlignedSequence(1).getOriginalSequence().getAccession().getID());
+		Assert.assertEquals(Integer.valueOf(2), rna.getAlignedSequence(1).getOriginalSequence().getBioEnd());
+		for (var row : rna) {
+			if ("first/1-2".equals(row.getOriginalSequence().getAccession().getID())) {
+				Assert.assertEquals("AC", row.getOriginalSequence().getSequenceAsString());
+				Assert.assertEquals("A--C", row.getSequenceAsString());
+			} else {
+				Assert.assertEquals("second", row.getOriginalSequence().getAccession().getID());
+				Assert.assertEquals("GU", row.getOriginalSequence().getSequenceAsString());
+				Assert.assertEquals("-GU-", row.getSequenceAsString());
+			}
+		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testAllGapProfileRow() throws Exception {
+		StockholmStructure structure = new StockholmStructure();
+		structure.appendToSequence("first", ".-");
+		structure.getRNAProfile();
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testUnequalProfileRows() throws Exception {
+		StockholmStructure structure = new StockholmStructure();
+		structure.appendToSequence("first", "AC");
+		structure.appendToSequence("second", "AC-");
+		structure.getProteinProfile();
+	}
 
 	@Test
 	public void testPiwi(){

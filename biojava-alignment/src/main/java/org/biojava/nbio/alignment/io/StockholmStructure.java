@@ -18,9 +18,17 @@
 
 package org.biojava.nbio.alignment.io;
 
+import org.biojava.nbio.core.alignment.SimpleAlignedSequence;
+import org.biojava.nbio.core.alignment.SimpleProfile;
+import org.biojava.nbio.core.alignment.template.AlignedSequence;
+import org.biojava.nbio.core.alignment.template.AlignedSequence.Step;
+import org.biojava.nbio.core.alignment.template.Profile;
 import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
+import org.biojava.nbio.core.sequence.AccessionID;
 import org.biojava.nbio.core.sequence.ProteinSequence;
 import org.biojava.nbio.core.sequence.RNASequence;
+import org.biojava.nbio.core.sequence.compound.AminoAcidCompound;
+import org.biojava.nbio.core.sequence.compound.NucleotideCompound;
 import org.biojava.nbio.core.sequence.template.AbstractCompound;
 import org.biojava.nbio.core.sequence.template.AbstractSequence;
 import org.slf4j.Logger;
@@ -28,7 +36,9 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -101,7 +111,7 @@ public class StockholmStructure {
 	public StockholmStructure() {
 		fileAnnotation = new StockholmFileAnnotation();
 		consAnnotation = new StockholmConsensusAnnotation();
-		sequences = new HashMap<>();
+		sequences = new LinkedHashMap<>();
 		seqsAnnotation = new HashMap<>();
 		resAnnotation = new HashMap<>();
 	}
@@ -282,6 +292,67 @@ public class StockholmStructure {
 	 */
 	public List<AbstractSequence<? extends AbstractCompound>> getBioSequences(boolean ignoreCase) {
 		return getBioSequences(ignoreCase, null);
+	}
+
+	/**
+	 * Converts this Stockholm alignment to a protein profile without realigning its rows.
+	 * Both '-' and '.' represent gaps. Lowercase residues are read as their uppercase forms.
+	 *
+	 * @return the aligned protein sequences
+	 * @throws CompoundNotFoundException if a row contains an invalid amino acid
+	 * @throws IllegalArgumentException if the alignment is empty, a row consists only of gaps, or rows differ in length
+	 * @since 7.4.1
+	 */
+	public Profile<ProteinSequence, AminoAcidCompound> getProteinProfile() throws CompoundNotFoundException {
+		return createProfile(ProteinSequence::new);
+	}
+
+	/**
+	 * Converts this Stockholm alignment to an RNA profile without realigning its rows.
+	 * Both '-' and '.' represent gaps. Lowercase residues are read as their uppercase forms.
+	 *
+	 * @return the aligned RNA sequences
+	 * @throws CompoundNotFoundException if a row contains an invalid nucleotide
+	 * @throws IllegalArgumentException if the alignment is empty, a row consists only of gaps, or rows differ in length
+	 * @since 7.4.1
+	 */
+	public Profile<RNASequence, NucleotideCompound> getRNAProfile() throws CompoundNotFoundException {
+		return createProfile(RNASequence::new);
+	}
+
+	@FunctionalInterface
+	private interface SequenceFactory<S> {
+		S create(String sequence) throws CompoundNotFoundException;
+	}
+
+	private <S extends AbstractSequence<C>, C extends AbstractCompound> Profile<S, C> createProfile(
+			SequenceFactory<S> factory) throws CompoundNotFoundException {
+		List<AlignedSequence<S, C>> aligned = new ArrayList<>();
+		for (Map.Entry<String, StringBuffer> row : sequences.entrySet()) {
+			String text = row.getValue().toString().toUpperCase(Locale.ROOT);
+			StringBuilder residues = new StringBuilder();
+			List<Step> steps = new ArrayList<>(text.length());
+			for (int i = 0; i < text.length(); i++) {
+				char symbol = text.charAt(i);
+				if (symbol == '-' || symbol == '.') {
+					steps.add(Step.GAP);
+				} else {
+					steps.add(Step.COMPOUND);
+					residues.append(symbol);
+				}
+			}
+			if (residues.length() == 0) {
+				throw new IllegalArgumentException("Alignment row contains only gaps: " + row.getKey());
+			}
+			S sequence = factory.create(residues.toString());
+			String[] details = splitSeqName(row.getKey());
+			sequence.setAccession(new AccessionID(row.getKey()));
+			sequence.setDescription(details[0]);
+			sequence.setBioBegin(details[1] == null ? null : Integer.valueOf(details[1]));
+			sequence.setBioEnd(details[2] == null ? null : Integer.valueOf(details[2]));
+			aligned.add(new SimpleAlignedSequence<>(sequence, steps));
+		}
+		return new SimpleProfile<>(aligned);
 	}
 
 	/**
