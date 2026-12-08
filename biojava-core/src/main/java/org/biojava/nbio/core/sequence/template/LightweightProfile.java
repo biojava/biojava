@@ -26,8 +26,10 @@ package org.biojava.nbio.core.sequence.template;
 import java.util.List;
 
 /**
- * Defines a minimal data structure for reading and writing a sequence alignment.  The full {@code Profile} data
- * structure in the alignment module provides additional functionality.
+ * Defines a minimal data structure for reading and writing a sequence alignment. The rows are supplied
+ * as {@link Sequence} instances and are expected to contain any alignment gaps.
+ * {@link org.biojava.nbio.core.alignment.template.Profile Profile} additionally exposes a mapping
+ * between each aligned row and its original sequence.
  *
  * @author Mark Chapman
  * @param <S> each element of the alignment profile is of type S
@@ -36,7 +38,8 @@ import java.util.List;
 public interface LightweightProfile<S extends Sequence<C>, C extends Compound> {
 
 	/**
-	 * List of output formats.
+	 * List of output formats. In {@link org.biojava.nbio.core.sequence.MultipleSequenceAlignment},
+ * pairwise conservation markers and PDBWEB formatting are used only for two rows.
 	 */
 	enum StringFormat {
 		ALN,

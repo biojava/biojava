@@ -32,7 +32,8 @@ import java.util.List;
 
 /**
  * Defines a data structure for the results of sequence alignment.  Every {@link List} returned is unmodifiable unless
- * the class implements the subinterface {@link MutableProfile}.
+ * the class implements the subinterface {@link MutableProfile}. Each row is an
+ * {@link AlignedSequence} that maps positions between the alignment and the original sequence.
  *
  * @author Mark Chapman
  * @author Paolo Pavan
@@ -42,7 +43,8 @@ import java.util.List;
 public interface Profile<S extends Sequence<C>, C extends Compound> extends Iterable<AlignedSequence<S, C>> {
 
 	/**
-	 * List of output formats.
+	 * List of output formats. In {@link org.biojava.nbio.core.alignment.SimpleProfile},
+ * pairwise conservation markers and PDBWEB formatting are used only for two rows.
 	 */
 	enum StringFormat {
 		ALN,
