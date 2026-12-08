@@ -60,6 +60,8 @@ import org.biojava.nbio.structure.align.util.AlignmentTools;
 import org.biojava.nbio.structure.jama.Matrix;
 import org.forester.evoinference.matrix.distance.BasicSymmetricalDistanceMatrix;
 import org.forester.phylogeny.Phylogeny;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Utility functions for working with {@link MultipleAlignment}.
@@ -82,6 +84,84 @@ import org.forester.phylogeny.Phylogeny;
  *
  */
 public class MultipleAlignmentTools {
+
+	private static final Logger logger = LoggerFactory
+			.getLogger(MultipleAlignmentTools.class);
+
+	/**
+	 * Name used for a structure whose identifier is not known.
+	 * @see #getStructureNames(MultipleAlignment)
+	 */
+	public static final String UNKNOWN_STRUCTURE_NAME = "unknown";
+
+	/**
+	 * Gets the identifiers of the structures in a {@link MultipleAlignment}.
+	 * <p>
+	 * If the ensemble has no structure identifiers, for example because it was
+	 * built from atom arrays alone, a warning is logged and each identifier is
+	 * recovered from the parent {@link Structure} of the structure's atoms.
+	 * Identifiers that cannot be recovered are null.
+	 *
+	 * @param alignment
+	 *            input MultipleAlignment
+	 * @return one identifier (possibly null) per structure in the alignment
+	 * @since 7.5.0
+	 */
+	public static List<StructureIdentifier> getStructureIdentifiers(
+			MultipleAlignment alignment) {
+
+		List<StructureIdentifier> identifiers = alignment.getEnsemble()
+				.getStructureIdentifiers();
+		if (identifiers != null)
+			return identifiers;
+
+		logger.warn("The MultipleAlignment has no structure identifiers. "
+				+ "Recovering them from the structures of the atoms.");
+		List<Atom[]> atomArrays = alignment.getAtomArrays();
+		identifiers = new ArrayList<>(atomArrays.size());
+		for (Atom[] atoms : atomArrays) {
+			identifiers.add(getStructureIdentifier(atoms));
+		}
+		return identifiers;
+	}
+
+	/**
+	 * Gets the identifier of the parent Structure of the first atom that has
+	 * one, or null if there is none.
+	 */
+	private static StructureIdentifier getStructureIdentifier(Atom[] atoms) {
+		if (atoms == null)
+			return null;
+		for (Atom atom : atoms) {
+			if (atom == null || atom.getGroup() == null)
+				continue;
+			Chain chain = atom.getGroup().getChain();
+			if (chain == null || chain.getStructure() == null)
+				continue;
+			return chain.getStructure().getStructureIdentifier();
+		}
+		return null;
+	}
+
+	/**
+	 * Gets the names of the structures in a {@link MultipleAlignment}, for
+	 * output. Names come from {@link #getStructureIdentifiers(MultipleAlignment)},
+	 * with {@link #UNKNOWN_STRUCTURE_NAME} for any identifier that is not
+	 * known.
+	 *
+	 * @param alignment
+	 *            input MultipleAlignment
+	 * @return one name per structure in the alignment
+	 * @since 7.5.0
+	 */
+	public static List<String> getStructureNames(MultipleAlignment alignment) {
+		List<StructureIdentifier> identifiers = getStructureIdentifiers(alignment);
+		List<String> names = new ArrayList<>(identifiers.size());
+		for (StructureIdentifier id : identifiers) {
+			names.add(id == null ? UNKNOWN_STRUCTURE_NAME : id.getIdentifier());
+		}
+		return names;
+	}
 
 	/**
 	 * Calculate the sequence alignment Strings for the whole alignment. This

@@ -28,12 +28,16 @@ package org.biojava.nbio.structure.align.ce;
 import org.biojava.nbio.structure.Atom;
 import org.biojava.nbio.structure.Structure;
 import org.biojava.nbio.structure.StructureException;
+import org.biojava.nbio.structure.StructureIO;
 import org.biojava.nbio.structure.StructureTools;
 import org.biojava.nbio.structure.align.StructureAlignment;
 import org.biojava.nbio.structure.align.model.AFPChain;
 import org.biojava.nbio.structure.align.util.*;
 import org.biojava.nbio.structure.align.xml.AFPChainXMLConverter;
+import org.biojava.nbio.structure.io.LocalPDBDirectory;
 import org.biojava.nbio.structure.io.LocalPDBDirectory.FetchBehavior;
+import org.biojava.nbio.structure.io.BcifFileReader;
+import org.biojava.nbio.structure.io.CifFileReader;
 import org.biojava.nbio.structure.io.PDBFileReader;
 
 import java.beans.Introspector;
@@ -522,11 +526,15 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 		return fileName;
 	}
 
-	private Structure getStructure(AtomCache cache, String name1, String file)
+	/**
+	 * Loads a structure either from a file or URL (if {@code file} is not null)
+	 * or from the given cache. The file format is guessed from the file name.
+	 */
+	Structure getStructure(AtomCache cache, String name1, String file)
 	{
 
-		PDBFileReader reader = new PDBFileReader();
 		if ( file != null ){
+			LocalPDBDirectory reader = getReader(file);
 			try {
 				// check if it is a URL:
 				try {
@@ -559,6 +567,21 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 			return null;
 		}
 
+	}
+
+	/**
+	 * Picks the file reader from the file name's extension: mmCIF and BinaryCIF
+	 * files get their own readers, anything else is read as a PDB file.
+	 */
+	private static LocalPDBDirectory getReader(String file) {
+		switch (StructureIO.guessFiletype(file)) {
+			case CIF:
+				return new CifFileReader();
+			case BCIF:
+				return new BcifFileReader();
+			default:
+				return new PDBFileReader();
+		}
 	}
 
 	/** apply a number of rules to fix the name of the structure if it did not get set during loading.

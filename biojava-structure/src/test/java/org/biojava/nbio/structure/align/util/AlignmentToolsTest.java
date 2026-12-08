@@ -22,6 +22,14 @@ package org.biojava.nbio.structure.align.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
 import javax.vecmath.AxisAngle4d;
 import javax.vecmath.Matrix4d;
 import javax.vecmath.Vector3d;
@@ -126,5 +134,54 @@ public class AlignmentToolsTest {
 			atoms[i].setCoords(coords[i].clone());
 		}
 		return atoms;
+	}
+
+	/**
+	 * The concise string must not depend on the iteration order of the input
+	 * map (issue #907).
+	 */
+	@Test
+	public void testConciseAlignmentStringIsDeterministic() {
+		// 1 and 5 fall in the same bucket of a small HashMap, so a HashMap copy
+		// iterates them in insertion order
+		Map<Integer, Integer> forward = new LinkedHashMap<>();
+		forward.put(1, 2);
+		forward.put(5, 6);
+		Map<Integer, Integer> backward = new LinkedHashMap<>();
+		backward.put(5, 6);
+		backward.put(1, 2);
+
+		assertEquals("1>2 5>6", AlignmentTools.toConciseAlignmentString(forward));
+		assertEquals("1>2 5>6", AlignmentTools.toConciseAlignmentString(backward));
+	}
+
+	@Test
+	public void testConciseAlignmentStringShuffledInput() {
+		// a chain, a branch onto it, a cycle and a self-loop, with keys above
+		// the Integer cache range
+		int[][] edges = {
+				{10, 11}, {11, 12}, {12, 13}, {20, 12},
+				{300, 301}, {301, 302}, {302, 300},
+				{500, 500},
+		};
+		List<int[]> edgeList = new ArrayList<>(Arrays.asList(edges));
+
+		String expected = null;
+		Random random = new Random(907);
+		for (int trial = 0; trial < 20; trial++) {
+			Collections.shuffle(edgeList, random);
+			Map<Integer, Integer> alignment = new LinkedHashMap<>();
+			for (int[] e : edgeList) {
+				// new Integer objects, so equal keys are not the same reference
+				alignment.put(Integer.valueOf(e[0]), Integer.valueOf(e[1]));
+			}
+			String str = AlignmentTools.toConciseAlignmentString(alignment);
+			if (expected == null) {
+				expected = str;
+			}
+			assertEquals(expected, str, "output depends on input order");
+			assertEquals(alignment, AlignmentTools.fromConciseAlignmentString(str));
+		}
+		assertEquals("10>11>12>13 20>12 300>301>302>300 500>500", expected);
 	}
 }
