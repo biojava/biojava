@@ -138,10 +138,16 @@ public abstract class AbstractSequence<C extends Compound> implements Sequence<C
 				}
 			}
 			// success of next statement guaranteed because source is a compulsory field
+			// the source can have several db_xrefs (e.g. a culture collection): use the "taxon" one (#617)
 			List<DBReferenceInfo> dbQualifiers = (ArrayList)ff.get("source").get(0).getQualifiers().get("db_xref");
-			DBReferenceInfo dbQualifier = dbQualifiers.get(0);
-
-			if (dbQualifier != null) this.setTaxonomy(new TaxonomyID(dbQualifier.getDatabase()+":"+dbQualifier.getId(), DataSource.UNKNOWN));
+			if (dbQualifiers != null) {
+				for (DBReferenceInfo dbQualifier : dbQualifiers) {
+					if ("taxon".equalsIgnoreCase(dbQualifier.getDatabase())) {
+						this.setTaxonomy(new TaxonomyID(dbQualifier.getDatabase()+":"+dbQualifier.getId(), DataSource.UNKNOWN));
+						break;
+					}
+				}
+			}
 		}
 
 		if(getAccession() == null && proxyLoader instanceof UniprotProxySequenceReader){ // we have lots of unsupported operations for this call so quick fix to allow this tow rork
