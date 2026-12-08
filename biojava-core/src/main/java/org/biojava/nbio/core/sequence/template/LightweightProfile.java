@@ -42,11 +42,17 @@ public interface LightweightProfile<S extends Sequence<C>, C extends Compound> {
  * pairwise conservation markers and PDBWEB formatting are used only for two rows.
 	 */
 	enum StringFormat {
+		/** Alias for {@link #CLUSTALW}. */
 		ALN,
+		/** Clustal W header and blocks of aligned sequence rows. */
 		CLUSTALW,
+		/** FASTA headers followed by the aligned sequences, wrapped to 60 columns. */
 		FASTA,
+		/** GCG multiple sequence format header and aligned sequence rows. */
 		GCG,
+		/** Alias for {@link #GCG}. */
 		MSF,
+		/** Aligned sequence rows with structure-viewer markup for two-row profiles. */
 		PDBWEB
 	}
 
@@ -117,10 +123,11 @@ public interface LightweightProfile<S extends Sequence<C>, C extends Compound> {
 	String toString(int width);
 
 	/**
-	 * Returns a formatted view of the alignment profile.  Details depend on the format given.
-	 *
+	 * Returns the alignment in the requested {@link StringFormat}, using the gap characters in
+	 * the supplied sequences. Formatting and labels may differ from
+	 * {@link org.biojava.nbio.core.alignment.SimpleProfile}.
 	 * @param format output format
-	 * @return a formatted view of the alignment profile
+	 * @return the formatted alignment
 	 */
 	String toString(StringFormat format);
 
