@@ -50,6 +50,16 @@ public class DNATest {
 	private AmbiguityDNACompoundSet ambiguity = new AmbiguityDNACompoundSet();
 
 	@Test
+	public void countSingleCompoundConsistentlyWithComposition() throws CompoundNotFoundException {
+		DNASequence sequence = getSeq("AaAGTT");
+		NucleotideCompound a = sequence.getCompoundSet().getCompoundForString("A");
+		NucleotideCompound c = sequence.getCompoundSet().getCompoundForString("C");
+		assertThat(sequence.countCompounds(a), is(2));
+		assertThat(sequence.countCompounds(c), is(0));
+		assertThat(sequence.countCompounds(a, a, c), is(4));
+	}
+
+	@Test
 	public void reverseComplement() throws CompoundNotFoundException {
 		String s = getSeq().getInverse().getSequenceAsString();
 		assertThat("Reversed Complemented sequence not as expected", s, is("GCAT"));
