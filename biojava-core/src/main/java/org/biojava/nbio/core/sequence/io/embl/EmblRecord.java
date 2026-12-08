@@ -160,6 +160,7 @@ public class EmblRecord {
 	 * The FT (Feature Table) lines provide a mechanism for the annotation of the
 	 * sequence data. Regions or sites in the sequence which are of interest are
 	 * listed in the table.
+	 * The table is returned as text without the leading FT line markers.
 	 *
 	 * @return
 	 */
