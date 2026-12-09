@@ -51,8 +51,8 @@ import java.util.*;
 public class SequenceMixin {
 
 	/**
-	 * For the given vargs of compounds this method counts the number of
-	 * times those compounds appear in the given sequence
+	 * Counts how often the requested compounds appear in the given sequence.
+	 * Use {@link #getComposition(Sequence)} to obtain all counts in one pass.
 	 *
 	 * @param sequence The {@link Sequence} to perform the count on
 	 * @param compounds The compounds to look for
@@ -62,11 +62,21 @@ public class SequenceMixin {
 	public static <C extends Compound> int countCompounds(
 			Sequence<C> sequence, C... compounds) {
 		int count = 0;
-		Map<C, Integer> compositon = getComposition(sequence);
-		for (C compound : compounds) {
-			if(compositon.containsKey(compound)) {
-				count = compositon.get(compound) + count;
+		if (compounds.length == 1) {
+			C compound = compounds[0];
+			int hash = Objects.hashCode(compound);
+			for (C current : sequence) {
+				// Preserve the composition map's hash and equality matching.
+				if (Objects.hashCode(current) == hash && Objects.equals(compound, current)) {
+					count++;
+				}
 			}
+			return count;
+		}
+
+		Map<C, Integer> composition = getComposition(sequence);
+		for (C compound : compounds) {
+			count += composition.getOrDefault(compound, 0);
 		}
 		return count;
 	}

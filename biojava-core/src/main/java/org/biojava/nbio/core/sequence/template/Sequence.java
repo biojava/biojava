@@ -99,6 +99,7 @@ public interface Sequence<C extends Compound> extends Iterable<C>, Accessioned {
 	 *
 	 * @param compounds Vargs of the compounds to count
 	 * @return Number of times a compound was found
+	 * @see SequenceMixin#getComposition(Sequence) for counts of all compounds
 	 */
 	public int countCompounds(C... compounds);
 
