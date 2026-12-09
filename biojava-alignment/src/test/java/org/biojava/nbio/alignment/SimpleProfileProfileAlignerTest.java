@@ -144,17 +144,17 @@ public class SimpleProfileProfileAlignerTest {
 				"%nDeletion%n" +
 				"        A   R   N   D%n" +
 				"   -2  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"A  -3  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"R  -4   1  -7  -9 -10%n" +
-				"N  -5   0   6  -2  -5%n" +
-				"D  -6  -1   5  12   4%n" +
+				"A  -3  -6  -7  -8  -9%n" +
+				"R  -4   1  -2  -3  -4%n" +
+				"N  -5   0   6   3   2%n" +
+				"D  -6  -1   5  12   9%n" +
 				"%nInsertion%n" +
 				"        A   R   N   D%n" +
 				"   -2  -3  -4  -5  -6%n" +
-				"A  -\u221E  -\u221E   1   0  -1%n" +
-				"R  -\u221E  -\u221E  -7   6   5%n" +
-				"N  -\u221E  -\u221E  -9  -2  12%n" +
-				"D  -\u221E  -\u221E -10  -5   4%n"),
+				"A  -\u221E  -6   1   0  -1%n" +
+				"R  -\u221E  -7  -2   6   5%n" +
+				"N  -\u221E  -8  -3   3  12%n" +
+				"D  -\u221E  -9  -4   2   9%n"),
 				sppa1.getScoreMatrixAsString());
 		assertEquals(String.format(
 				"Substitution%n" +
@@ -167,17 +167,17 @@ public class SimpleProfileProfileAlignerTest {
 				"%nDeletion%n" +
 				"        A   N   D   R%n" +
 				"   -2  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"H  -3  -\u221E  -\u221E  -\u221E  -\u221E%n" +
+				"H  -3  -6  -7  -8  -9%n" +
 				"I  -4  -5  -5  -8  -8%n" +
 				"L  -5  -6  -6  -8  -9%n" +
 				"K  -6  -7  -7  -9 -10%n" +
 				"%nInsertion%n" +
 				"        A   N   D   R%n" +
 				"   -2  -3  -4  -5  -6%n" +
-				"H  -\u221E  -\u221E  -5  -5  -6%n" +
-				"I  -\u221E  -\u221E  -7  -8  -8%n" +
-				"L  -\u221E  -\u221E  -8  -9 -10%n" +
-				"K  -\u221E  -\u221E  -9  -8  -9%n"),
+				"H  -\u221E  -6  -5  -5  -6%n" +
+				"I  -\u221E  -7  -7  -8  -8%n" +
+				"L  -\u221E  -8  -8  -9 -10%n" +
+				"K  -\u221E  -9  -9  -8  -9%n"),
 				sppa2.getScoreMatrixAsString());
 		assertEquals(String.format(
 				"Substitution%n" +
@@ -190,17 +190,17 @@ public class SimpleProfileProfileAlignerTest {
 				"%nDeletion%n" +
 				"        -   H   I   L   K%n" +
 				"   -2  -\u221E  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"A  -3  -\u221E  -\u221E  -\u221E  -\u221E  -\u221E%n" +
-				"R  -4   1  -8  -8  -9 -10%n" +
-				"N  -5   0   1  -4  -5   0%n" +
-				"D  -6  -1   2   0  -5  -1%n" +
+				"A  -3  -6  -7  -8  -9 -10%n" +
+				"R  -4   1  -2  -3  -4  -5%n" +
+				"N  -5   0   1  -2  -3   0%n" +
+				"D  -6  -1   2   0  -2  -1%n" +
 				"%nInsertion%n" +
 				"        -   H   I   L   K%n" +
 				"   -2  -3  -4  -5  -6  -7%n" +
-				"A  -\u221E  -\u221E   1   0  -1  -2%n" +
-				"R  -\u221E  -\u221E  -7   1   0  -1%n" +
-				"N  -\u221E  -\u221E  -9   2   1   0%n" +
-				"D  -\u221E  -\u221E -10  -3   4   3%n"),
+				"A  -\u221E  -6   1   0  -1  -2%n" +
+				"R  -\u221E  -7  -2   1   0  -1%n" +
+				"N  -\u221E  -8  -3   2   1   0%n" +
+				"D  -\u221E  -9  -4  -1   4   3%n"),
 				sppa3.getScoreMatrixAsString());
 	}
 

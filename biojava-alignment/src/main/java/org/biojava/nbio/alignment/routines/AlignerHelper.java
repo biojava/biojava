@@ -331,6 +331,11 @@ public class AlignerHelper {
 			scores[x][y][1] = scores[x - 1][y][0] + gop + gep;
 			pointers[1] = Last.SUBSTITUTION;
 		}
+		// a deletion can directly follow an insertion: it opens a new gap (#213)
+		if (scores[x - 1][y][2] + gop + gep > scores[x][y][1]) {
+			scores[x][y][1] = scores[x - 1][y][2] + gop + gep;
+			pointers[1] = Last.INSERTION;
+		}
 
 		// insertion
 		if (scores[x][y - 1][0] + gop >= scores[x][y - 1][2]) {
@@ -339,6 +344,11 @@ public class AlignerHelper {
 		} else {
 			scores[x][y][2] = scores[x][y - 1][2] + gep;
 			pointers[2] = Last.INSERTION;
+		}
+		// an insertion can directly follow a deletion: it opens a new gap (#213)
+		if (scores[x][y - 1][1] + gop + gep > scores[x][y][2]) {
+			scores[x][y][2] = scores[x][y - 1][1] + gop + gep;
+			pointers[2] = Last.DELETION;
 		}
 
 		return pointers;
@@ -654,7 +664,8 @@ public class AlignerHelper {
 			code = INSERTION << 4;
 		}
 
-		// deletion
+		// deletion; it can also directly follow an insertion, opening a new gap (#213).
+		// Taken only when strictly better, so ties keep their previous alignment.
 		if (up[1] >= up[0] + gop) {
 			cur[1] = up[1] + gep;
 			code |= DELETION << 2;
@@ -662,14 +673,22 @@ public class AlignerHelper {
 			cur[1] = up[0] + gop + gep;
 			code |= SUBSTITUTION << 2;
 		}
+		if (up[2] + gop + gep > cur[1]) {
+			cur[1] = up[2] + gop + gep;
+			code = (code & ~(3 << 2)) | (INSERTION << 2);
+		}
 
-		// insertion
+		// insertion; it can also directly follow a deletion, opening a new gap (#213)
 		if (left[0] + gop >= left[2]) {
 			cur[2] = left[0] + gop + gep;
 			code |= SUBSTITUTION;
 		} else {
 			cur[2] = left[2] + gep;
 			code |= INSERTION;
+		}
+		if (left[1] + gop + gep > cur[2]) {
+			cur[2] = left[1] + gop + gep;
+			code = (code & ~3) | DELETION;
 		}
 
 		return code;
