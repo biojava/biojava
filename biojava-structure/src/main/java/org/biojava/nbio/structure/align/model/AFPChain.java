@@ -472,7 +472,7 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 	/**
-	 * used temporarily during XML serialization to track the PDB positions of the alignmnet
+	 * used temporarily during XML serialization to track the PDB positions of the alignment
 	 *
 	 * @return String array
 	 */
@@ -1351,7 +1351,7 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the tmScore of the alignment. If the score has not been calcualted yet,
+	 * Returns the tmScore of the alignment. If the score has not been calculated yet,
 	 * returns -1. To calculate it call AFPChainScorer.getTMScore(afpChain, ca1, ca2);
 	 *
 	 * @return -1, if not calculated, or the TM-score, a score between 0 and 1

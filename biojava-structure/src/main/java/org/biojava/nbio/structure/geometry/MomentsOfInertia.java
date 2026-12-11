@@ -99,7 +99,7 @@ public class MomentsOfInertia {
 	}
 
 	/**
-	 * The principal axes of intertia
+	 * The principal axes of inertia
 	 *
 	 * @return
 	 */

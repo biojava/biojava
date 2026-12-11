@@ -33,7 +33,7 @@ import org.biojava.nbio.structure.align.model.AFPChain;
 import java.util.List;
 
 /**
- * does post processing after alignment chaingin
+ * does post processing after alignment chaining
  *
  * @author Andreas Prlic
  *
@@ -71,10 +71,10 @@ public class AFPPostProcessor
 	}
 
 	/**
-	 * in some special cases, there is no maginificent twists in the
+	 * in some special cases, there is no magnificent twists in the
 	 * final chaining result; however, their rmsd (original and after
 	 * optimizing) are very large. Therefore, a post-process is taken
-	 * to split the blocks further at the ralative bad connections (
+	 * to split the blocks further at the relative bad connections (
 	 * with relative high distance variation)
 	 * to be tested:
 	 * split or not according to optimized or initial chaining???
@@ -162,7 +162,7 @@ public class AFPPostProcessor
 	/**
 	 * remove the artifical small rigid-body superimpose in the middle
 	 * clust the similar superimpositions (caused by the small flexible
-	 * region, which is detected as a seperate rigid superimposing region by adding
+	 * region, which is detected as a separate rigid superimposing region by adding
 	 * two twists before and after it(artifically!)
 	 * one possible solution: allowing long enough loops in the chaining process,
 	 * which however increase the calculation complexity

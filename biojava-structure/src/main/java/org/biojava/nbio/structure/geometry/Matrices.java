@@ -30,7 +30,7 @@ import org.biojava.nbio.structure.jama.Matrix;
  * Matrices contains static methods to operate and transform matrices used in 3D
  * geometry (transformation matrices and rotation matrices).
  * <p>
- * This class complements and extends the functionallity of vecmath and JAMA.
+ * This class complements and extends the functionality of vecmath and JAMA.
  *
  * @author Aleix Lafita
  * @since 5.0.0

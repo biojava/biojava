@@ -138,7 +138,7 @@ public class AFPCalculator
 	}
 
 	/**
-	 * filter 1 for AFP extration: the distance of end-to-end
+	 * filter 1 for AFP extraction: the distance of end-to-end
 	 * @param p1b
 	 * @param p1e
 	 * @param p2b
@@ -157,7 +157,7 @@ public class AFPCalculator
 	}
 
 	/**
-	 * filter 2 for AFP extration: the context
+	 * filter 2 for AFP extraction: the context
 	 * @param p1b
 	 * @param p1e
 	 * @param p2b

@@ -172,7 +172,7 @@ public final class SequenceUtil {
 	}
 
 	/**
-	 * Check whether the sequence confirms to amboguous protein sequence
+	 * Check whether the sequence confirms to ambiguous protein sequence
 	 *
 	 * @param sequence
 	 * @return return true only if the sequence if ambiguous protein sequence

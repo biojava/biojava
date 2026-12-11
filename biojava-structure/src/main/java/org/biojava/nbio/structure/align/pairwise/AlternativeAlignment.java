@@ -195,7 +195,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * returns the number of euqivalent residues in this alignment
+	 * returns the number of equivalent residues in this alignment
 	 *
 	 * @return the number of equivalent residues
 	 */

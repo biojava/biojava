@@ -2166,7 +2166,7 @@ public class CeCalculatorEnhanced {
 	}
 
 	/**
-	 * Caution: this matrix is overwriten with very different data at several
+	 * Caution: this matrix is overwritten with very different data at several
 	 * points in the alignment algorithm. After
 	 * {@link #initSumOfDistances(int, int, int, int, Atom[], Atom[]) initSumOfDistances}
 	 * is run, this will hold the distance matrix between AFPs.
@@ -2183,7 +2183,7 @@ public class CeCalculatorEnhanced {
 	/**
 	 * Gets the rotation matrix from the last call to
 	 * {@link #calc_rmsd(Atom[], Atom[], int, boolean, boolean) calc_rmsd}.
-	 * @return The rotatiokn matrix
+	 * @return The rotation matrix
 	 */
 	public Matrix getRotationMatrix() {
 		return r;

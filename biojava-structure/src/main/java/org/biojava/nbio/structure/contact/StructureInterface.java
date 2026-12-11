@@ -389,7 +389,7 @@ public class StructureInterface implements Serializable, Comparable<StructureInt
 	/**
 	 * Returns true if the 2 molecules of this interface are the same entity (i.e. homomeric interface), false
 	 * otherwise (i.e. heteromeric interface)
-	 * @return true if homomeric or if either of the entities is unknonw (null Compounds), false otherwise
+	 * @return true if homomeric or if either of the entities is unknown (null Compounds), false otherwise
 	 */
 	public boolean isHomomeric() {
 		EntityInfo first = getParentChains().getFirst().getEntityInfo();

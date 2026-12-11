@@ -114,7 +114,7 @@ public final class OntoTools {
 	 * Get the Ontology that defines integers.
 	 *
 	 * <p>This contains a term for each and every integer. I haven't decided yet
-	 * if it contains terms for arithmatic.</p>
+	 * if it contains terms for arithmetic.</p>
 	 *
 	 * @return the integer Ontology
 	 */

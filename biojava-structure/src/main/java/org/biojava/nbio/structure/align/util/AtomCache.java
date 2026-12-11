@@ -91,7 +91,7 @@ public class AtomCache {
 	/**
 	 * Default AtomCache constructor.
 	 *
-	 * Usually stores files in a temp directory, but this can be overriden by setting the PDB_DIR variable at runtime.
+	 * Usually stores files in a temp directory, but this can be overridden by setting the PDB_DIR variable at runtime.
 	 *
 	 * @see UserConfiguration#UserConfiguration()
 	 */

@@ -21,7 +21,7 @@ package org.biojava.nbio.structure.secstruc;
 import java.io.Serializable;
 
 /**
- * Container that represents a hidrogen bond. It contains the energy of the bond
+ * Container that represents a hydrogen bond. It contains the energy of the bond
  * in cal/mol and the partner index.
  *
  * @author Andreas Prlic

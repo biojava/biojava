@@ -196,7 +196,7 @@ public class ZipChemCompProvider implements ChemCompProvider{
     }
 
     /**
-     * This is synchronized, along with addToFileSystem to prevent simulatenous reading/writing.
+     * This is synchronized, along with addToFileSystem to prevent simultaneous reading/writing.
      * @param recordName to find in zipfile.
      * @return ChemComp if found or null if missing.
      */

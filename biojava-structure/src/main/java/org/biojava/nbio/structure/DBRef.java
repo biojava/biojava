@@ -296,7 +296,7 @@ public class DBRef implements PDBRecord {
 
 	/**
 	 * Initial sequence number of the
-	 * database seqment.
+	 * database segment.
 	 * @return position
 	 * @see #setDbSeqBegin(int)
 	 */
@@ -307,7 +307,7 @@ public class DBRef implements PDBRecord {
 
 	/**
 	 * Initial sequence number of the
-	 * database seqment.
+	 * database segment.
 	 * @param dbSeqBegin a sequence position
 	 * @see #getDbSeqBegin()
 	 *
@@ -340,7 +340,7 @@ public class DBRef implements PDBRecord {
 	/**
 	 * Insertion code of initial residue of the segment, if PDB is the
 	 * reference.
-	 * @return idbnsBegin isnertion code
+	 * @return idbnsBegin insertion code
 	 * @see #setIdbnsBegin(char)
 	 */
 	public char getIdbnsBegin() {

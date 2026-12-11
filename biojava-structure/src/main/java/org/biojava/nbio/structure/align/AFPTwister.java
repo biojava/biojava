@@ -389,7 +389,7 @@ public class AFPTwister {
 	 * afpChain!
 	 *
 	 * @param afpChain
-	 *            the AFPChain to store resuts
+	 *            the AFPChain to store results
 	 * @param afpn
 	 *            nr of afp
 	 * @param afpPositions

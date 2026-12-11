@@ -139,7 +139,7 @@ public class SparseVector implements Serializable{
 	}
 
 	/**
-	 * Calcualtes return a + b
+	 * Calculates return a + b
 	 *
 	 * @param b
 	 * @return

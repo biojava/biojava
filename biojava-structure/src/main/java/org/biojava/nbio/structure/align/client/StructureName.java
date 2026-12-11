@@ -427,7 +427,7 @@ public class StructureName implements Comparable<StructureName>, Serializable, S
 	/**
 	 * StructureName wraps another StructureIdentifier. The type of the base
 	 * identifier depends on the {@link #getSource() source}. Most StructureName
-	 * methods deligate to the base identifier.
+	 * methods delegate to the base identifier.
 	 *
 	 * <p>It is possible that future versions of StructureName might change the
 	 * return type. Except for some specialized uses, it is probably better

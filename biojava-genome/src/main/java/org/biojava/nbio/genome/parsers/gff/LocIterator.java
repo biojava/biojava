@@ -54,7 +54,7 @@ public class LocIterator implements Iterator<Location> {
 	 * @param increment The increment by which to move the window at each iteration.
 	 * If increment is positive, the iteration starts at the beginning of the bounding location
 	 * and moves toward the end; if the increment is negative, the iteration starts at the end and moves
-	 * toward the begnning.
+	 * toward the beginning.
 	 */
 	public LocIterator( Location bounds, int windowSize, int increment )
 	{

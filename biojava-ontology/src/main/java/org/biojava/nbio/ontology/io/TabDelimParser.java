@@ -34,7 +34,7 @@ import java.util.StringTokenizer;
  * <p>
  * The tab-delimited ontology files have three types of lines. Lines that are
  * pure white space can be discarded. Comment lines begin with a hash (#) and
- * can be discarded. The payload lines contain three fields seperated by tabs.
+ * can be discarded. The payload lines contain three fields separated by tabs.
  * These are <code>subject</code>, <code>predicate</code> and
  * <code>object</code>.
  * By convention, the content of each field contains no spaces.

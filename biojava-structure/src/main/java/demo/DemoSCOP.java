@@ -67,7 +67,7 @@ public class DemoSCOP
 	}
 
 	/**
-	 * Traverse throught the SCOP hierarchy
+	 * Traverse through the SCOP hierarchy
 	 *
 	 */
 	public void traverseHierarchy()

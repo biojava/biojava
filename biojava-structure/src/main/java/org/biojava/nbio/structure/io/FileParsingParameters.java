@@ -246,7 +246,7 @@ public class FileParsingParameters implements Serializable
 	/**
 	 * The maximum numbers of atoms to load in a protein structure (prevents memory overflows)
 	 *
-	 * @param maxAtoms maximun nr of atoms to load
+	 * @param maxAtoms maximum nr of atoms to load
 	 */
 	public void setMaxAtoms(int maxAtoms) {
 		this.maxAtoms = maxAtoms;

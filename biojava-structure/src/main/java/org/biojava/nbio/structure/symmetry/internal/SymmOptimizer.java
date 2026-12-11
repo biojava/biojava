@@ -42,12 +42,12 @@ import org.slf4j.LoggerFactory;
 /**
  * Optimizes a symmetry alignment by a Monte Carlo score optimization of the
  * repeat multiple alignment. The superposition of the repeats is not free
- * (felxible), because it is constrained on the symmetry axes found in the
+ * (flexible), because it is constrained on the symmetry axes found in the
  * structure. This is the main difference to the {@link org.biojava.nbio.structure.align.multiple.mc.MultipleMcMain} algorithm in
  * biojava. Another major difference is that the free Pool is shared for all
  * repeats, so that no residue can appear to more than one repeat at a time.
  * <p>
- * This algorithm does not use a unfiform distribution for selecting moves,
+ * This algorithm does not use a uniform distribution for selecting moves,
  * farther residues have more probability to be shrinked or gapped. This
  * modification of the algorithm improves convergence and running time.
  * <p>
@@ -449,7 +449,7 @@ public class SymmOptimizer {
 	/**
 	 * Move all the block residues of one repeat one position to the left or
 	 * right and move the corresponding boundary residues from the freePool to
-	 * the block, and viceversa.
+	 * the block, and vice versa.
 	 * <p>
 	 * The boundaries are determined by any irregularity (either a gap or a
 	 * discontinuity in the alignment.

@@ -310,7 +310,7 @@ public class StrucAligParameters {
 	 * is increased. - particular for large structures this increases calc. time a lot.
 	 * advantage: more combinations of fragments are used.
 	 *
-	 * @return a flag if the inital fragments should be reduced
+	 * @return a flag if the initial fragments should be reduced
 	 */
 	public boolean reduceInitialFragments() {
 		return reduceInitialFragments;

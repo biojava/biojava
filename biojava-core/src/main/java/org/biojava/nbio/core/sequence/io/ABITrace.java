@@ -48,7 +48,7 @@ import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
  * an image corresponding to the trace.
  * It has three constructors with input types <code>File, URL, and byte[]</code>.<p><p>
  * ABI files contain two sets of basecall and sequence data, one that was originally
- * created programatically and the other, which is an editable copy. This version of this object
+ * created programmatically and the other, which is an editable copy. This version of this object
  * only references the original unedited data.<p>
  */
 public class ABITrace {

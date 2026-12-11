@@ -26,7 +26,7 @@ package org.biojava.nbio.ontology;
  *
  *
  * Sub-class this and implement the getOntology() method when implementing
- * an Ontolgy class that can't provide optimized access for these routines.
+ * an Ontology class that can't provide optimized access for these routines.
  *
  * @author Matthew Pocock
  */

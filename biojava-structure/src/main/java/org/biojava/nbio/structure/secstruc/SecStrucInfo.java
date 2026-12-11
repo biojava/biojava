@@ -37,13 +37,13 @@ public class SecStrucInfo implements Serializable {
 
 	private static final long serialVersionUID = 4516925175715607227L;
 
-	/** Secondary strucuture assigned by the PDB author */
+	/** Secondary structure assigned by the PDB author */
 	public static final String PDB_AUTHOR_ASSIGNMENT = "PDB_AUTHOR_ASSIGNMENT";
 
-	/** Secondary strucuture parsed from a DSSP output file */
+	/** Secondary structure parsed from a DSSP output file */
 	public static final String DSSP_ASSIGNMENT = "DSSP_ASSIGNMENT";
 
-	/** Secondary strucuture calculated and assigned by DSSP of BioJava */
+	/** Secondary structure calculated and assigned by DSSP of BioJava */
 	public static final String BIOJAVA_ASSIGNMENT = "BIOJAVA_ASSIGNMENT";
 
 	protected SecStrucType type;

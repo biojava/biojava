@@ -43,7 +43,7 @@ public class AtomImpl implements Atom {
 	private static final long serialVersionUID = -2258364127420562883L;
 
 	/**
-	 * The inital capacity of the bonds list.
+	 * The initial capacity of the bonds list.
 	 * Most atoms have a maximum of 3 heavy atom neighbors.
 	 */
 	public static final int BONDS_INITIAL_CAPACITY = 3;

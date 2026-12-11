@@ -34,8 +34,8 @@ import java.util.*;
  * compounds this class will use case-insensitive encoding. The values assigned
  * to these compounds is also done at runtime; if you want a predictable
  * ordering then override and use your own encodings. However all
- * encodings are calculated using lexographical ordering of the compounds
- * so if a CompoundSet does not change then this encoding should not cauuse
+ * encodings are calculated using lexicographical ordering of the compounds
+ * so if a CompoundSet does not change then this encoding should not cause
  * a problem.
  *
  * @author ayates
@@ -64,7 +64,7 @@ public class FourBitSequenceReader<C extends Compound> extends BitSequenceReader
 
 	/**
 	 * A four bit per compound implementation of the bit array worker code. This
-	 * version can handle upto 16 compounds but this does mean that its ability
+	 * version can handle up to 16 compounds but this does mean that its ability
 	 * to compress a normal sequence is halved (compared to the 1/4 performance
 	 * seen with the 2bit workers).
 	 *

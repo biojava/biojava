@@ -145,7 +145,7 @@ public class MultipleAlignmentEnsembleImpl extends AbstractScoresCache
 	 * @param afp
 	 *            pairwise alignment
 	 * @param ca1
-	 *            Atoms of the first strcuture
+	 *            Atoms of the first structure
 	 * @param ca2
 	 *            Atoms of the second structure
 	 * @param flexible

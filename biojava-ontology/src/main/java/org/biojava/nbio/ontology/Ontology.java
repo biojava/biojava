@@ -112,7 +112,7 @@ public interface Ontology  {
 	 *
 	 * This method should be implemented by ontology
 	 * implementors to allow OntoTools
-	 * to get optimized access to some usefull ontology operations. It is not
+	 * to get optimized access to some useful ontology operations. It is not
 	 * intended that users will ever invoke this. A sensible dumb implementation
 	 * of this would return a per-ontology instance of DefaultOps.
 	 *
@@ -197,9 +197,9 @@ public interface Ontology  {
 	 * Create a view of a term from another ontology.  If the requested term
 	 * has already been imported under that name, this method returns the existing
 	 * RemoteTerm object. If the term that is being imported is itself a
-	 * RemoteTerm instance then first unwrap the term back to the orriginal
+	 * RemoteTerm instance then first unwrap the term back to the original
 	 * term it represents and then produce a RemoteTerm from that. If the term
-	 * being imported orriginated from this ontology, then return that term
+	 * being imported originated from this ontology, then return that term
 	 * unaltered.
 	 *
 	 * @param t  the Term to import

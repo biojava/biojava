@@ -112,7 +112,7 @@ public class AfpChainWriter
 	 * Output in FatCatCore format
 	 *
 	 * <p>Note that if a circular permutation has occured the residue numbers may
-	 * be innaccurate.
+	 * be inaccurate.
 	 *
 	 * @param afpChain
 	 * @param ca1

@@ -70,7 +70,7 @@ public class TwoBitSequenceReader<C extends NucleotideCompound> extends BitSeque
 
 	/**
 	 * Extension of the BitArrayWorker which provides the 2bit implementation
-	 * code. This is intended to work with the 4 basic nucelotide types. If you
+	 * code. This is intended to work with the 4 basic nucleotide types. If you
 	 * require a different version of the encoding used here then extend
 	 * and override as required.
 	 *

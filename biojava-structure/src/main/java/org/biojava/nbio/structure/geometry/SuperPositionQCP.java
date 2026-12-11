@@ -225,7 +225,7 @@ public final class SuperPositionQCP extends SuperPositionAbstract {
 	 * @param fixed
 	 * @param moved
 	 * @param weight
-	 *            array of weigths for each equivalent point position
+	 *            array of weights for each equivalent point position
 	 * @return
 	 */
 	public Matrix4d weightedSuperpose(Point3d[] fixed, Point3d[] moved, double[] weight) {

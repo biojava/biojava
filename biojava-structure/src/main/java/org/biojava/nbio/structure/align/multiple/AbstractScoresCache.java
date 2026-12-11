@@ -26,7 +26,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * Abstact implementation of the {@link ScoresCache} with the shared code used
+ * Abstract implementation of the {@link ScoresCache} with the shared code used
  * in all objects with a variables cache.
  *
  * @author Spencer Bliven

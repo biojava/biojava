@@ -156,7 +156,7 @@ public interface BlockSet extends ScoresCache {
 	 * Clear scores and other properties which depend on the specific
 	 * alignment. This frees memory and ensures consistency of the cached
 	 * variables.<p>
-	 * Recursively clears the memeber Blocks.
+	 * Recursively clears the member Blocks.
 	 */
 	public void clear();
 }

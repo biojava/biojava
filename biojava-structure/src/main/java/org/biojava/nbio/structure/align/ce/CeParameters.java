@@ -370,7 +370,7 @@ public class CeParameters implements ConfigStrucAligParams  {
 
 
 	/**
-	 * Get the maximum nr of times the (slow) optimiziation of alignment should iterate. Default: unlimited
+	 * Get the maximum nr of times the (slow) optimization of alignment should iterate. Default: unlimited
 	 *
 	 */
 	public int getMaxNrIterationsForOptimization() {
@@ -379,7 +379,7 @@ public class CeParameters implements ConfigStrucAligParams  {
 
 
 	/**
-	 * Set the maximum nr of times the (slow) optimiziation of alignment should iterate. Default: unlimited
+	 * Set the maximum nr of times the (slow) optimization of alignment should iterate. Default: unlimited
 	 *
 	 * @param maxNrIterationsForOptimization
 	 */

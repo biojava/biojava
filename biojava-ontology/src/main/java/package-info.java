@@ -21,7 +21,7 @@
 /**
  * <P>
  * A general-purpose API for ontologies.
- * These are directed graphs consisting of <code>Term</code> obects.  Each
+ * These are directed graphs consisting of <code>Term</code> objects.  Each
  * edge in the graph is annotated with a term which defines the relationship
  * between its subject and object terms.  In this API, these annotated
  * edges are called triples.

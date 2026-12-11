@@ -51,7 +51,7 @@ public interface XMLWriter {
 
 	/**
 	 * Open a new unqualified XML tag. This may also be used if you want to do
-	 * namespace management yourself, independantly of the XMLWriter
+	 * namespace management yourself, independently of the XMLWriter
 	 *
 	 * @param name The name of the tag.
 	 */

@@ -25,7 +25,7 @@ import javax.vecmath.Point3d;
 
 /**
  * The SuperPosition interface defines and documents the required methods for
- * any superpostion algorithm implementation, so that the input and expected
+ * any superposition algorithm implementation, so that the input and expected
  * output are uniform.
  *
  * @author Aleix Lafita

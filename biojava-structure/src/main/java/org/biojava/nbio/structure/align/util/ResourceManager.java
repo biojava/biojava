@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 
 /**
  * A class that manages the Strings that are defined in the spice.properties file.
- * This will be usefull for internationalisation.
+ * This will be useful for internationalisation.
  *
  * TODO: provide .properties files for other locales.
  * e.g. jfatcat_de_DE.properties, etc.

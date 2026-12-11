@@ -31,7 +31,7 @@ import org.biojava.nbio.structure.align.quaternary.QsAlignResult;
 import org.biojava.nbio.structure.cluster.SubunitClustererParameters;
 
 /**
- * Demo on how to use programatically {@link QsAlign} for the alignment of
+ * Demo on how to use programmatically {@link QsAlign} for the alignment of
  * quaternary structures.
  * <p>
  * Small oligomers: proliferating cell nuclear antigens (1PLR, 3HI8, 3IFV),

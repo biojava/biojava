@@ -33,7 +33,7 @@ package org.biojava.nbio.ontology.utils;
  * constructors with messages and causes.</p>
  *
  *
- * Your application may exit due to one of these being thrown. This usualy
+ * Your application may exit due to one of these being thrown. This usually
  * indicates that something is badly wrong with library code. It should never
  * be raised in response to invalid arguments to methods, or incorrectly
  * formatted data. It is not your fault. Report the error to the mailing list,
@@ -42,7 +42,7 @@ package org.biojava.nbio.ontology.utils;
  *
  * Under some rare circumstances, you may wish to catch assertion failures. For
  * example, when debugging library code, or when the success or failure of an
- * opperation is utterly inconsequential. Ignoring assertion failures
+ * operation is utterly inconsequential. Ignoring assertion failures
  * out-of-hand is a sure-fire way to make your code buggy.
  *
  *

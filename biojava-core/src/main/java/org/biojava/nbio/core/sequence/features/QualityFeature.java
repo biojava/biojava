@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DNA Sequences produced by modern sequencers usually have quality informaion
+ * DNA Sequences produced by modern sequencers usually have quality information
  * attached to them. This feature allows to store the information directly in
  * the DNASequence
  *

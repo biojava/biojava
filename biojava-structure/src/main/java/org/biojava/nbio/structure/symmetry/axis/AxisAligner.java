@@ -33,7 +33,7 @@ import java.util.List;
 public abstract class AxisAligner {
 
 	/**
-	 * Returns an instance of AxisAligner for differnt type of QuatSymmetryResults (factory method)
+	 * Returns an instance of AxisAligner for different type of QuatSymmetryResults (factory method)
 	 * @param results symmetry results
 	 * @return instance of AxisAligner
 	 */

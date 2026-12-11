@@ -209,7 +209,7 @@ public interface MultipleAlignment extends ScoresCache {
 
 	/**
 	 * Return a summary of the MultipleAlignment, containing the structures, the
-	 * lengths and the cached scores. Can be used as a header for the differnt
+	 * lengths and the cached scores. Can be used as a header for the different
 	 * display options.
 	 *
 	 * @return String header summary of the MultipleAlignment

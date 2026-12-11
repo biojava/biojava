@@ -159,7 +159,7 @@ public class SingleCompoundSequenceReader<C extends Compound> implements ProxySe
 	}
 
 	/**
-	 * Unsupoorted
+	 * Unsupported
 	 */
 
 	@Override

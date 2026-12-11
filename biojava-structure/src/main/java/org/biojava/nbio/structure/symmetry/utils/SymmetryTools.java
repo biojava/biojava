@@ -636,7 +636,7 @@ public class SymmetryTools {
 	/**
 	 * Converts a refined symmetry AFPChain alignment into the standard
 	 * representation of symmetry in a MultipleAlignment, that contains the
-	 * entire Atom array of the strcuture and the symmetric repeats are orgaized
+	 * entire Atom array of the structure and the symmetric repeats are organized
 	 * in different rows in a single Block.
 	 *
 	 * @param symm

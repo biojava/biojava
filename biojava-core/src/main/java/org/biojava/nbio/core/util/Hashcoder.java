@@ -89,7 +89,7 @@ public class Hashcoder {
 	}
 
 	/**
-	 * double support which is done using the same techinque as float hashing
+	 * double support which is done using the same technique as float hashing
 	 * except we convert to a long not to an int.
 	 */
 	public static int hash(int seed, double d) {

@@ -62,7 +62,7 @@ public class SequenceFunctionRefiner implements SymmetryRefiner {
 	/**
 	 * Refines a CE-Symm alignment so that it is perfectly symmetric.
 	 * <p>
-	 * The resulting alignment will have a one-to-one correspondance between
+	 * The resulting alignment will have a one-to-one correspondence between
 	 * aligned residues of each symmetric part.
 	 *
 	 * @param afpChain Input alignment from CE-Symm
@@ -98,7 +98,7 @@ public class SequenceFunctionRefiner implements SymmetryRefiner {
 	/**
 	 * Refines a CE-Symm alignment so that it is perfectly symmetric.
 	 * <p>
-	 * The resulting alignment will have a one-to-one correspondance between
+	 * The resulting alignment will have a one-to-one correspondence between
 	 * aligned residues of each symmetric part.
 	 * @param alignment The input alignment, as a map. This will be modified.
 	 * @param k Symmetry order. This can be guessed by {@link AlignmentTools#getSymmetryOrder(Map, Map, int, float)}

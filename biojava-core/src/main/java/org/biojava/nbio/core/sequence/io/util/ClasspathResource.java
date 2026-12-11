@@ -33,7 +33,7 @@ import static org.biojava.nbio.core.sequence.io.util.IOUtils.copy;
 /**
  * This object represents a classpath resource on the local system. It allows
  * you to specify a location and then extract the inputstream, reader or
- * lines of the resource. We also support GZiped files (so long as the resource
+ * lines of the resource. We also support Gzipped files (so long as the resource
  * ends with a .gz) and pre-caching of the data so we read only once from
  * the classpath and close that link down. This is useful if you want to keep
  * IO handles down but not very useful if the file is very large.
@@ -80,7 +80,7 @@ public class ClasspathResource {
 	 * @param preCache If set to true will cause the data to be copied
 	 * to an in memory byte array and then an InputStream will be wrapped around
 	 * that.
-	 * @param isGzip Set to true or false if the file is gziped.
+	 * @param isGzip Set to true or false if the file is gzipped.
 	 */
 	public ClasspathResource(String location, boolean preCache, boolean isGzip) {
 		this.location = location;

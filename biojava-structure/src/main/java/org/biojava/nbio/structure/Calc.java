@@ -354,7 +354,7 @@ public class Calc {
 	}
 
 	/**
-	 * Rotate a single Atom aroud a rotation matrix. The rotation Matrix must be
+	 * Rotate a single Atom around a rotation matrix. The rotation Matrix must be
 	 * a pre-multiplication 3x3 Matrix.
 	 *
 	 * If the matrix is indexed m[row][col], then the matrix will be
@@ -639,7 +639,7 @@ public class Calc {
 	}
 
 	/**
-	 * calculate structure + Matrix coodinates ...
+	 * calculate structure + Matrix coordinates ...
 	 *
 	 * @param s
 	 *            the structure to operate on

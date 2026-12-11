@@ -54,7 +54,7 @@ public class RNASequence extends AbstractSequence<NucleotideCompound> {
 	}
 
 	/**
-	 * Create a RNA aequence from a proxy reader
+	 * Create a RNA sequence from a proxy reader
 	 * @param proxyLoader
 	 */
 	public RNASequence(ProxySequenceReader<NucleotideCompound> proxyLoader) {

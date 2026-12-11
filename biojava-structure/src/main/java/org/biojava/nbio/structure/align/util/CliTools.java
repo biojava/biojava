@@ -66,7 +66,7 @@ public class CliTools {
 	 * Currently supported property types are <code>int, double,
 	 * boolean, String, File, Reader, Writer, InputStream, OutputStream, Enum</code>,
 	 * plus arrays of all the above types.  In the case of arrays, the option
-	 * may appear multiple times on the command line, otherwise recurrance of
+	 * may appear multiple times on the command line, otherwise recurrence of
 	 * the same option is an error.
 	 * </p>
 	 *
@@ -79,7 +79,7 @@ public class CliTools {
 	 *
 	 * <p>
 	 * In the future, this method will probably be extended to handle multiple
-	 * parameter occurances, and use Annotations to generate more useful help
+	 * parameter occurrences, and use Annotations to generate more useful help
 	 * messages when something goes wrong.
 	 * </p>
 	 *

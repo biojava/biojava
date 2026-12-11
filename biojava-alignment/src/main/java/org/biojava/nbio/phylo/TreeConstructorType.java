@@ -21,7 +21,7 @@
 package org.biojava.nbio.phylo;
 
 /**
- * The TreeConstructorType specifies the aligorithm used to construct the tree
+ * The TreeConstructorType specifies the algorithm used to construct the tree
  * (clustering algorithm). Only support for the NJ algorithm (from forester) is
  * currently implemented.
  *

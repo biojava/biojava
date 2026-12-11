@@ -36,12 +36,12 @@ import java.util.*;
  * 0 length Sequences are excluded during construction.
  *
  * Performance is not as good as if you are using a flat sequence however the
- * speed of lookup is more than adaquate for most situations. Using the iterator
+ * speed of lookup is more than adequate for most situations. Using the iterator
  * gives the best performance as this does not rely on the binary search
  * mechanism instead iterating through each sequence in turn.
  *
  * @author ayates
- * @param <C> Tyoe of compound to hold
+ * @param <C> Type of compound to hold
  */
 public class JoiningSequenceReader<C extends Compound> implements ProxySequenceReader<C> {
 

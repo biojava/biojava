@@ -26,7 +26,7 @@ package org.biojava.nbio.structure.scop;
  * initial file download is acceptable.
  *
  * ScopFactory utilizes this distinction to optimize when many queries are expected
- * or remote calls would be otherwise undesireable.
+ * or remote calls would be otherwise undesirable.
  * @author Spencer Bliven
  *
  */

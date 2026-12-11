@@ -28,7 +28,7 @@ import org.biojava.nbio.core.sequence.template.Compound;
 
 /**
  * We store the original header if the sequence is parsed from a fasta file and will use that exact
- * sequence if we write out the sequences to a fasta file. If we don't have an orginal header then
+ * sequence if we write out the sequences to a fasta file. If we don't have an original header then
  * use the accession id. This allows the implementation by the user to write out complex header
  * with id notes etc without rewriting the fasta writer
  *

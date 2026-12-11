@@ -56,7 +56,7 @@ import org.slf4j.LoggerFactory;
  * <p>
  * This algorithm includes a final step to iteratively drop columns of the
  * alignment until a maximum RMSD threshold of the superimposition, or the
- * minimum alignment length theshold, are fulfilled, similar to what pymol align
+ * minimum alignment length threshold, are fulfilled, similar to what pymol align
  * algorithm does.
  *
  * @author Andreas Prlic

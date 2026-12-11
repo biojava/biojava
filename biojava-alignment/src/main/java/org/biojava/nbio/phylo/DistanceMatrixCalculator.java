@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * The DistanceMatrixCalculator methods generate a {@link DistanceMatrix} from a
- * {@link MultipleSequenceAlignment} or other indirect distance infomation (RMSD).
+ * {@link MultipleSequenceAlignment} or other indirect distance information (RMSD).
  *
  * @author Aleix Lafita
  * @since 4.1.1
@@ -58,7 +58,7 @@ public class DistanceMatrixCalculator {
 	 * D = 1 - PID
 	 * </code>
 	 *
-	 * The gapped positons in the alignment are ignored in the calculation. This
+	 * The gapped positions in the alignment are ignored in the calculation. This
 	 * method is a wrapper to the forester implementation of the calculation:
 	 * {@link PairwiseDistanceCalculator#calcFractionalDissimilarities(Msa)}
 	 *
@@ -85,7 +85,7 @@ public class DistanceMatrixCalculator {
 	 * d = -log(1 - D)
 	 * </code>
 	 *
-	 * The gapped positons in the alignment are ignored in the calculation. This
+	 * The gapped positions in the alignment are ignored in the calculation. This
 	 * method is a wrapper to the forester implementation of the calculation:
 	 * {@link PairwiseDistanceCalculator#calcPoissonDistances(Msa)}
 	 *
@@ -117,7 +117,7 @@ public class DistanceMatrixCalculator {
 	 * evolutionary distance (d) and the fractional dissimilarity (D) according
 	 * to the PAM model of evolution (it is an empirical approximation for the
 	 * method {@link #pamMLdistance(MultipleSequenceAlignment)}). The gapped
-	 * positons in the alignment are ignored in the calculation. This method is
+	 * positions in the alignment are ignored in the calculation. This method is
 	 * a wrapper to the forester implementation of the calculation:
 	 * {@link PairwiseDistanceCalculator#calcKimuraDistances(Msa)}.
 	 *
@@ -371,7 +371,7 @@ public class DistanceMatrixCalculator {
 	 * <p>
 	 * To calculate the PAM distance between two aligned sequences the maximum
 	 * likelihood (ML) approach is used, which consists in finding d that
-	 * maximazies the function:
+	 * maximizes the function:
 	 *
 	 * <code>
 	 * L(d) = product(f<sub>ai</sub> * (1 - M<sub>ai,bi</sub><sup>d</sup>))
@@ -396,7 +396,7 @@ public class DistanceMatrixCalculator {
 	/**
 	 * The structural distance (d<sub>S</sub>) uses the structural similarity
 	 * (or dissimilarity) from a the structural alignment of two protein
-	 * strutures. It is based on the diffusive model for protein fold evolution
+	 * structures. It is based on the diffusive model for protein fold evolution
 	 * (Grishin 1995). The structural deviations are captured as RMS deviations.
 	 *
 	 * <code>

@@ -28,7 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Uncompresses a single tarred or zipped file, writing output to stdandard out
+ * Uncompresses a single tarred or zipped file, writing output to standard out
  */
 public class UncompressFile {
     private final static Logger logger

@@ -359,7 +359,7 @@ public abstract class AbstractLocation implements Serializable, Location {
 
 	/**
 	 * Uses the Sequence's CompoundSet to decide if a compound can
-	 * be assgined to ComplementCompound meaning it can complement
+	 * be assigned to ComplementCompound meaning it can complement
 	 */
 	protected <C extends Compound> boolean canComplement(Sequence<C> sequence) {
 		CompoundSet<C> compoundSet = sequence.getCompoundSet();

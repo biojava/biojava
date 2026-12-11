@@ -27,7 +27,7 @@ import java.util.*;
 
 /**
  * A utility class to ease the problem of implementing an Annotation to that of
- * providing an apropreate implementation of Map. Where possible implementations
+ * providing an appropriate implementation of Map. Where possible implementations
  *
  * This class is only intended as a way to implement
  * Annotation. If you are not trying to do that, then don't read on. If you
@@ -167,7 +167,7 @@ public abstract class AbstractAnnotation
 	 *
 	 * <p>
 	 * This does a shallow copy of the annotation. The result is an annotation
-	 * with the same properties and values, but which is independant of the
+	 * with the same properties and values, but which is independent of the
 	 * original annotation.
 	 * </p>
 	 *
@@ -197,7 +197,7 @@ public abstract class AbstractAnnotation
 
 	/**
 	 * Create a new Annotation by copying the key-value pairs from a map. The
-	 * resulting Annotation is independant of the map.
+	 * resulting Annotation is independent of the map.
 	 *
 	 * @param annMap  the Map to copy from.
 	 */

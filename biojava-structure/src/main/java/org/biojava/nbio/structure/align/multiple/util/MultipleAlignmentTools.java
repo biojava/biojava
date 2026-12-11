@@ -411,7 +411,7 @@ public class MultipleAlignmentTools {
 	 * sequential. Gaps between blocks are omitted, while gaps within blocks are
 	 * represented by '-'. Separation between different Blocks is indicated by a
 	 * gap in all positions, meaning that there is something unaligned
-	 * inbetween.
+	 * in between.
 	 *
 	 * @param alignment
 	 *            input MultipleAlignment
@@ -543,7 +543,7 @@ public class MultipleAlignmentTools {
 	 * sequential. Gaps between blocks are omitted, while gaps within blocks are
 	 * represented by '-'. Separation between different Blocks is indicated by a
 	 * gap in all positions, meaning that there is something unaligned
-	 * inbetween.
+	 * in between.
 	 *
 	 * @param ma
 	 *            input MultipleAlignment

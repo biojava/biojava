@@ -44,7 +44,7 @@ public interface OntologyOps {
 	 *
 	 * <p>
 	 * We do not currently specify whether this set is mutable or not, and if it
-	 * will reflect modifications to the optimised ontolgies.
+	 * will reflect modifications to the optimised ontologies.
 	 * </p>
 	 *
 	 * @return a Set containing all remote terms in the ontology
