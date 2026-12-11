@@ -106,7 +106,7 @@ public class AFPCalculator
 				} //be cautious to use this filter !!
 
 				// here FATCAT does a a jacobi transformation
-				// we use the BioJava SVD instead...
+				// we use BioJava's SuperPositions instead...
 
 				//
 				rmsd = getRmsd(ca1,ca2,fragLen, p1,p2,r,t);

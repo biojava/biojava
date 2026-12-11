@@ -32,7 +32,6 @@ import org.biojava.nbio.structure.StructureTools;
 import org.biojava.nbio.structure.align.multiple.Block;
 import org.biojava.nbio.structure.align.multiple.BlockSet;
 import org.biojava.nbio.structure.align.multiple.MultipleAlignment;
-import org.biojava.nbio.structure.geometry.SuperPositionSVD;
 import org.biojava.nbio.structure.geometry.SuperPositions;
 
 /**
@@ -46,7 +45,7 @@ import org.biojava.nbio.structure.geometry.SuperPositions;
  * there is only one {@link BlockSet}, and a superposition for every
  * BlockSet in case there is more than one (flexible alignment).
  * <p>
- * This class uses the {@link SuperPositionSVD} algorithm.
+ * This class uses the default algorithm of {@link SuperPositions}.
  *
  * @author Aleix Lafita
  * @since 4.2.0

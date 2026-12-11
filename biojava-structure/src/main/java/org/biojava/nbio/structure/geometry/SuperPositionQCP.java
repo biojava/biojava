@@ -40,38 +40,41 @@ import org.slf4j.LoggerFactory;
  * are not changed.
  *
  * <pre>
- *    Point3d[] x = ...
- *    Point3d[] y = ...
- *    SuperPositionQCP qcp = new SuperPositionQCP();
- *    qcp.set(x, y);
+ *    Point3d[] fixed = ...
+ *    Point3d[] moved = ...
+ *    SuperPositionQCP qcp = new SuperPositionQCP(false);
  * </pre>
  * <p>
- * or with weighting factors [0 - 1]]
+ * A. Calculate the RMSD only (fastest)
  *
  * <pre>
- *    double[] weights = ...
- *    qcp.set(x, y, weights);
+ * double rmsd = qcp.getRmsd(fixed, moved);
  * </pre>
+ * <p>
+ * B. Calculate the 4x4 transformation (rotation and translation) matrix that
+ * superposes moved onto fixed, either directly or after the RMSD
+ *
+ * <pre>
+ * Matrix4d rottrans = qcp.superpose(fixed, moved);
+ * Matrix4d rottrans = qcp.superposeAfterRmsd();
+ * </pre>
+ * <p>
+ * C. Transform moved onto fixed
+ *
+ * <pre>
+ * Matrix4d rottrans = qcp.superposeAndTransform(fixed, moved);
+ * </pre>
+ * <p>
+ * Weighted variants with weights in [0, 1] are
+ * {@link #getWeightedRmsd(Point3d[], Point3d[], double[])} and
+ * {@link #weightedSuperpose(Point3d[], Point3d[], double[])}, and
+ * {@link #getRmsd(double[][], double[][], int)} and
+ * {@link #superpose(double[][], double[][], int)} take plain coordinate
+ * arrays.
  * <p>
  * For maximum efficiency, create a SuperPositionQCP object once and reuse it.
- * <p>
- * A. Calculate rmsd only
- *
- * <pre>
- * double rmsd = qcp.getRmsd();
- * </pre>
- * <p>
- * B. Calculate a 4x4 transformation (rotation and translation) matrix
- *
- * <pre>
- * Matrix4d rottrans = qcp.getTransformationMatrix();
- * </pre>
- * <p>
- * C. Get transformated points (y superposed onto the reference x)
- *
- * <pre>
- * Point3d[] ySuperposed = qcp.getTransformedCoordinates();
- * </pre>
+ * An instance is not thread-safe, and every call returns the same Matrix4d
+ * instance, which the next call overwrites: copy it to keep it.
  * <p>
  * Citations:
  * <p>
@@ -101,7 +104,6 @@ import org.slf4j.LoggerFactory;
  * Stockton Drive Exton, PA 19341 USA
  * <p>
  * pliu24@its.jnj.com
- * <p>
  *
  * @author Douglas L. Theobald (original C code)
  * @author Pu Liu (original C code)

@@ -105,6 +105,11 @@ public class SuperPositions {
 	 * instance is shared by all callers, so calls are serialized on it. Pass
 	 * null to go back to the default (a new {@link SuperPositionQuat} per
 	 * call).
+	 * <p>
+	 * Some algorithms, such as {@link SuperPositionQCP}, return the same
+	 * Matrix4d instance from every call, which the next call overwrites.
+	 * Callers of this class that keep a returned matrix would then see it
+	 * change.
 	 */
 	public static void setDefaultSuperPosition(SuperPositionAbstract defaultAlgorithm) {
 		superposer = defaultAlgorithm;

@@ -548,7 +548,7 @@ public class SubunitClustererParameters implements Serializable {
 	 * the structure alignment algorithm.
 	 * <p>
 	 * Subunits of the same entity have identical sequences, so the residue
-	 * correspondence is known. A single optimal (Kabsch) superposition of the
+	 * correspondence is known. A single optimal (least-squares) superposition of the
 	 * residues observed in both subunits gives the RMSD, TM-score and coverage that
 	 * are tested against the thresholds in these parameters. The TM-score is
 	 * normalized by the longer subunit, so subunits with very different numbers of

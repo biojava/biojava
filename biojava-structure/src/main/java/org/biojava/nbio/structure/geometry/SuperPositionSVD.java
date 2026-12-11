@@ -32,13 +32,12 @@ import org.biojava.nbio.structure.jama.SingularValueDecomposition;
 /**
  * A class that calculates the superposition between two sets of points using an
  * SVD Matrix Decomposition. It was introduced by Wolfgang Kabsch, hence the
- * alternative name Kabsh algorithm. Inspired by the biopython SVDSuperimposer
+ * alternative name Kabsch algorithm. Inspired by the biopython SVDSuperimposer
  * class.
  *
  * @author Andreas Prlic
  * @author Aleix Lafita
  * @since 1.5
- * @version %I% %G%
  *
  */
 public class SuperPositionSVD extends SuperPositionAbstract {
