@@ -36,7 +36,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A parser that parses a file from the UCSC genome browser that contains mapping of gene name to chromosome positions
+/**
+ * A parser that parses a file from the UCSC genome browser that contains mapping of gene name to chromosome positions
  *
  * @author Andreas Prlic
  *

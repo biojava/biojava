@@ -44,10 +44,10 @@ import org.slf4j.LoggerFactory;
  * A class that contains PDB Header information.
  * In contrast to what the name suggests, this class does not represent a
  * direct mapping of the Header section of the PDB legacy file format.
- * Instead, it holds the information that is not directly related to the 
+ * Instead, it holds the information that is not directly related to the
  * structure data. Such information may exist in some cases and may not exist in
  * other cases.
- * 
+ *
  * @author Andreas Prlic
  * @since 1.6
  *
@@ -59,8 +59,10 @@ public class PDBHeader implements PDBRecord {
 	private static final Logger logger = LoggerFactory.getLogger(PDBHeader.class);
 
 	private String title;
-	/**@deprecated This field should not be used. It will be removed later. 
-	 * Use {@link #getKeywords()} instead. */
+	/**
+	 * @deprecated This field should not be used. It will be removed later.
+	 * Use {@link #getKeywords()} instead.
+	 */
 	private String description;
 	private List<String> keywords;
 	private PdbId pdbId;
@@ -111,7 +113,8 @@ public class PDBHeader implements PDBRecord {
 
 	}
 
-	/** String representation
+	/**
+	 * String representation
 	 *
 	 */
 	@Override
@@ -149,7 +152,8 @@ public class PDBHeader implements PDBRecord {
 		return buf.toString();
 	}
 
-	/** Return a PDB representation of the PDB Header
+	/**
+	 * Return a PDB representation of the PDB Header
 	 *
 	 * @return a PDB file style display
 	 */
@@ -160,7 +164,8 @@ public class PDBHeader implements PDBRecord {
 		return buf.toString();
 	}
 
-	/** Appends a PDB representation of the PDB header to the provided StringBuffer
+	/**
+	 * Appends a PDB representation of the PDB header to the provided StringBuffer
 	 *
 	 * @param buf
 	 */
@@ -389,7 +394,8 @@ public class PDBHeader implements PDBRecord {
 
 	}
 
-	/** Get the ID used by Hibernate.
+	/**
+	 * Get the ID used by Hibernate.
 	 *
 	 * @return the ID used by Hibernate
 	 * @see #setId(Long)
@@ -398,7 +404,8 @@ public class PDBHeader implements PDBRecord {
 		return id;
 	}
 
-	/** Set the ID used by Hibernate.
+	/**
+	 * Set the ID used by Hibernate.
 	 *
 	 * @param id the id assigned by Hibernate
 	 * @see #getId()
@@ -410,7 +417,8 @@ public class PDBHeader implements PDBRecord {
 		this.id = id;
 	}
 
-	/** Compare two PDBHeader objects
+	/**
+	 * Compare two PDBHeader objects
 	 *
 	 * @param other a PDBHeader object to compare this one to.
 	 * @return true if they are equal or false if they are not.
@@ -462,7 +470,7 @@ public class PDBHeader implements PDBRecord {
 	}
 
 
-	/** 
+	/**
 	 * The PDB code for this protein structure.
 	 *
 	 * @return the PDB identifier
@@ -476,7 +484,7 @@ public class PDBHeader implements PDBRecord {
 		return this.pdbId.getId();
 	}
 
-	/** 
+	/**
 	 * The PDB code for this protein structure.
 	 *
 	 * @param idCode the PDB identifier
@@ -492,7 +500,7 @@ public class PDBHeader implements PDBRecord {
 		}
 	}
 
-	/** 
+	/**
 	 * Gets the PDB identifier for this protein structure.
 	 *
 	 * @return the {@link PdbId} PDB identifier
@@ -503,7 +511,7 @@ public class PDBHeader implements PDBRecord {
 		return pdbId;
 	}
 	
-	/** 
+	/**
 	 * Sets the PDB identifier code for this protein structure.
 	 *
 	 * @param pdbId the PDB identifier
@@ -588,7 +596,7 @@ public class PDBHeader implements PDBRecord {
 	 * format. If more than one value is available (in rare cases), the last one is
 	 * reported. If no value is available, it defaults to
 	 * {@link #DEFAULT_RESOLUTION} ({@value #DEFAULT_RESOLUTION}).
-	 * 
+	 *
 	 * @return The reported experiment resolution, {@link #DEFAULT_RESOLUTION}
 	 *         ({@value #DEFAULT_RESOLUTION}) if no value is available.
 	 */
@@ -652,7 +660,8 @@ public class PDBHeader implements PDBRecord {
 		this.title = title;
 	}
 	
-	/**@deprecated will be removed later. Use {@link #getKeywords()} if you use 
+	/**
+	 * @deprecated will be removed later. Use {@link #getKeywords()} if you use
 	 * <code>description</code> to keep the keywords.
 	 * @return
 	 */
@@ -660,7 +669,8 @@ public class PDBHeader implements PDBRecord {
 	public String getDescription() {
 		return description;
 	}
-	/**@deprecated will be removed later. Use {@link #getKeywords()} if you use 
+	/**
+	 * @deprecated will be removed later. Use {@link #getKeywords()} if you use
 	 * <code>description</code> to keep the keywords.
 	 * @param description
 	 */

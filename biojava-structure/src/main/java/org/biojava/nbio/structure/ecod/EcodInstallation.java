@@ -118,11 +118,11 @@ public class EcodInstallation implements EcodDatabase {
 		this( new UserConfiguration().getCacheFilePath(), DEFAULT_VERSION );
 	}
 	/**
-	public EcodInstallation(String cacheLocation) {
-		this( cacheLocation, DEFAULT_VERSION );
-	}
-
-	/**
+	 * public EcodInstallation(String cacheLocation) {
+	 * this( cacheLocation, DEFAULT_VERSION );
+	 * }
+	 *
+	 * /**
 	 * Get a list of all ECOD domains for a particular PDB ID
 	 * @param id
 	 * @return the list of domains, or null if no matching domains were found

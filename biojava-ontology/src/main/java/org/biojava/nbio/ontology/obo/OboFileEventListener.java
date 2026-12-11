@@ -26,19 +26,20 @@ package org.biojava.nbio.ontology.obo;
 
 import org.biojava.nbio.ontology.Synonym;
 
-/** an interface for events that occur during parsing of .obo files
+/**
+ * an interface for events that occur during parsing of .obo files
  *
  * @author Andreas Prlic
  *
  */
 public interface OboFileEventListener {
 
-	/** 
+	/**
 	 * starting to parse a new OBO file
 	 */
 	 void documentStart();
 
-	/** 
+	/**
 	 * end of parsing a new OBO file
 	 */
 	 void documentEnd();
@@ -61,7 +62,8 @@ public interface OboFileEventListener {
 	 */
 	 void newKey(String key, String value );
 
-	/** a new synonym has been found
+	/**
+	 * a new synonym has been found
 	 *
 	 * @param synonym
 	 */

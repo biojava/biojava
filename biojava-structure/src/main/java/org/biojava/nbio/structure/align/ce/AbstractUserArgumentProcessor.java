@@ -584,7 +584,8 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 		}
 	}
 
-	/** apply a number of rules to fix the name of the structure if it did not get set during loading.
+	/**
+	 * apply a number of rules to fix the name of the structure if it did not get set during loading.
 	 *
 	 * @param s
 	 * @param file

@@ -752,7 +752,8 @@ public interface Structure extends Cloneable, Serializable {
 	 */
 	PdbId getPdbId();
 	
-	/**Sets the {@link PdbId} identifier associated with this structure.
+	/**
+	 * Sets the {@link PdbId} identifier associated with this structure.
 	 * @param pdbId the {@link PdbId} identifier object to set
 	 * @since 6.0.0
 	 */

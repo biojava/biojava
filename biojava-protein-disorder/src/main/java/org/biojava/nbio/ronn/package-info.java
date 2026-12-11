@@ -18,7 +18,8 @@
  *      http://www.biojava.org/
  *
  */
-/**<p>
+/**
+ * <p>
  * BioJava provide a module biojava-protein-disorder for prediction disordered regions
  * from a protein sequence. Biojava-protein-disorder module for now contains one method
  * for the prediction of disordered regions. This method is based on the Java
@@ -37,7 +38,7 @@
  * disordered regions in proteins. Bioinformatics 21: 3369-3376
  * <p>
  * Examples of use are provided below. For more information please refer to JronnExample testcases.
-
+ *
  * @author Peter Troshin
  *
  * @version 1.0 January 2010

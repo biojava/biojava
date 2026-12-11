@@ -35,16 +35,16 @@ import java.util.List;
 /**
  * Used to create a RNA sequence
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class RNASequenceCreator implements
 		SequenceCreatorInterface<NucleotideCompound> {
 
 	private final CompoundSet<NucleotideCompound> compoundSet;
-/**
- *
- * @param compoundSet
- */
+	/**
+	 *
+	 * @param compoundSet
+	 */
 	public RNASequenceCreator(CompoundSet<NucleotideCompound> compoundSet) {
 		this.compoundSet = compoundSet;
 	}

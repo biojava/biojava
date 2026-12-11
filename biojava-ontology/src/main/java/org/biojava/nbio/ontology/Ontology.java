@@ -52,7 +52,8 @@ public interface Ontology  {
 
 	public String getName();
 
-	/** Set the name for this ontology
+	/**
+	 * Set the name for this ontology
 	 *
 	 * @param name - the name
 	 *
@@ -67,7 +68,8 @@ public interface Ontology  {
 
 	public String getDescription();
 
-	/** set the description of this ontology
+	/**
+	 * set the description of this ontology
 	 *
 	 * @param description
 	 */

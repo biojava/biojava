@@ -28,11 +28,11 @@ import java.util.Locale;
  * Holds the data of sites presented in PDB files. <br/>
  * Example from the PDB flatfile:
  * <pre>
-	SITE     1 AC1  3 GLY A  65  CYS A  67  HOH A 180
-	SITE     1 AC2 10 HIS C  37  ALA C  39  THR C 152  LEU C 153
-	SITE     2 AC2 10 HIS D  37  ALA D  39  THR D 152  LEU D 153
-	SITE     3 AC2 10 SER D 154  GOL D 172
-	</pre>
+ * SITE     1 AC1  3 GLY A  65  CYS A  67  HOH A 180
+ * SITE     1 AC2 10 HIS C  37  ALA C  39  THR C 152  LEU C 153
+ * SITE     2 AC2 10 HIS D  37  ALA D  39  THR D 152  LEU D 153
+ * SITE     3 AC2 10 SER D 154  GOL D 172
+ * </pre>
  * @author Amr ALHOSSARY
  * @author Jules Jacobsen
  */

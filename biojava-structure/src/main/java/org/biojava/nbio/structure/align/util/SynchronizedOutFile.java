@@ -36,7 +36,8 @@ public class SynchronizedOutFile {
 	boolean useGzipCompression = false;
 
 
-	/** Create a thread safe wrapper for writing to this file, the file will be gzip compressed.
+	/**
+	 * Create a thread safe wrapper for writing to this file, the file will be gzip compressed.
 	 *
 	 * @param f file to write to
 	 * @param gzipCompress flag if file should be gzip compressed
@@ -58,7 +59,8 @@ public class SynchronizedOutFile {
 
 	}
 
-	/** create a thread safe wrapper for working with this file
+	/**
+	 * create a thread safe wrapper for working with this file
 	 *
 	 * @param f
 	 */

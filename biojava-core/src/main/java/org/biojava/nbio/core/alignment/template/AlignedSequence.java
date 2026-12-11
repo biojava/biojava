@@ -48,13 +48,15 @@ public interface AlignedSequence<S extends Sequence<C>, C extends Compound> exte
 	 */
 	void clearCache();
 
-	/** Returns the alignment.
+	/**
+	 * Returns the alignment.
 	 *
 	 * @return the alignment
 	 */
 	int[] getAlignmentFromSequence();
 
-	/** Returns the sequence positions at each alignment index
+	/**
+	 * Returns the sequence positions at each alignment index
 	 *
 	 * @return array of the sequence positions
 	 */

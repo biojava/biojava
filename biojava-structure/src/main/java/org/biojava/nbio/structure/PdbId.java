@@ -25,12 +25,12 @@ import java.util.regex.Pattern;
 
 /**
  * A wrapper class for the PDB identifier.
- * 
+ *
  * It handles conversion between current (short) <code>[1-9][0-9A-Z]{3}</code> and
  * upcoming (extended) <code>PDB_\d{4}[1-9][09-A-Z]</code> PDB ID format.<br>
  * Instances of this class are <em>immutable</em>.<br>
  * Creation of PdBId instance follows strict PDB ID convention.
- * There is only one exception to this rule which is <b>XXXX</b>. XXXX objects 
+ * There is only one exception to this rule which is <b>XXXX</b>. XXXX objects
  * are not considered equal (unless they are the one and the same object).
  * @author Amr ALHOSSARY
  * @since 6.0.0
@@ -59,7 +59,7 @@ public class PdbId implements Comparable<PdbId>, Serializable{
 	 */
 	public static final Pattern PATTERN_EXTENDED_PDBID = Pattern.compile("(pdb|PDB)_\\p{Alnum}{8}"); 
 	/**
-/	 * A regular expression that matches an extended PDB ID that is compatible with the short format.
+	 * /	 * A regular expression that matches an extended PDB ID that is compatible with the short format.
 	 */
 	public static final Pattern PATTERN_SHORTABLE_EXTENDED_PDBID = Pattern.compile("(pdb|PDB)_0000[1-9]\\p{Alnum}{3}"); 
 
@@ -106,7 +106,7 @@ public class PdbId implements Comparable<PdbId>, Serializable{
 	 * Checks whether an Extended PDB ID is shortable, <i>assuming it is a valid extended PDB ID</i>.
 	 * @see #isValidExtendedPdbId(String)
 	 * @param extendedId the supposedly valid extended PDB ID.
-	 * @return <code>true</code> if <code>extendedId</code> can be shortened 
+	 * @return <code>true</code> if <code>extendedId</code> can be shortened
 	 * (ie. it matches the regular expression "(pdb|PDB)_0000[1-9][a-zA-Z0-9]{3}"), <code>false</code> otherwise.
 	 */
 	public static boolean isShortCompatible(String extendedId) {

@@ -245,7 +245,7 @@ public class BlastTabularParser implements ResultFactory {
 	public void setDatabaseReferences(List<Sequence> sequences) {
 		throw new UnsupportedOperationException("Not supported for this parser.");
 	}
-	 /**
+	/**
 	 * Tries to define a different level of consistency during parsing.
 	 * LITERAL is intended a strict parsing much tight to the report.
 	 * IMPROVED consistency tries to import data much tight to the data model

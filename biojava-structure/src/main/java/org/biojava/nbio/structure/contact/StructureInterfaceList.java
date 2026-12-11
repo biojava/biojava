@@ -329,8 +329,8 @@ public class StructureInterfaceList implements Serializable, Iterable<StructureI
 	/**
 	 * Removes from this interface list all interfaces with areas
 	 * below the default cutoff area.
-     * Note that this must be called after {@link #calcAsas(int, int, int)}, otherwise all areas would
-     * be 0 and thus all removed.
+	 * Note that this must be called after {@link #calcAsas(int, int, int)}, otherwise all areas would
+	 * be 0 and thus all removed.
 	 * @see #DEFAULT_MINIMUM_INTERFACE_AREA
 	 */
 	public void removeInterfacesBelowArea() {
@@ -340,8 +340,8 @@ public class StructureInterfaceList implements Serializable, Iterable<StructureI
 	/**
 	 * Removes from this interface list all interfaces with areas
 	 * below the given cutoff area.
-     * Note that this must be called after {@link #calcAsas(int, int, int)}, otherwise all areas would
-     * be 0 and thus all removed.
+	 * Note that this must be called after {@link #calcAsas(int, int, int)}, otherwise all areas would
+	 * be 0 and thus all removed.
 	 * @param area the minimum interface buried surface area to keep. Interfaces below this value will be removed.
 	 */
 	public void removeInterfacesBelowArea(double area) {

@@ -37,7 +37,7 @@ public enum QsRelation {
 	 * An example of this relation is comparing an A2B2 complex with C2 symmetry
 	 * against a similar A2B2 complex with the same C2 symmetry axis (same
 	 * topology).
-	 **/
+	 */
 	EQUIVALENT,
 
 	/**

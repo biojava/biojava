@@ -326,7 +326,8 @@ public class CeCalculatorEnhanced {
 		}
 	}
 
-	/** build up intramolecular distance matrix dist1 & dist2
+	/**
+	 * build up intramolecular distance matrix dist1 & dist2
 	 *
 	 * @param ca
 	 * @param nse
@@ -1115,7 +1116,8 @@ public class CeCalculatorEnhanced {
 
 	}
 
-	/** set the Atoms for a particular residue position.
+	/**
+	 * set the Atoms for a particular residue position.
 	 * Requires that atom.getParent returns the correct group!
 	 * take care during cloning of atoms. Best to use StructureTools.cloneCaAtoms();
 	 *
@@ -1169,7 +1171,8 @@ public class CeCalculatorEnhanced {
 
 
 
-	/** calc initial RMSD for bestTrace1 in debug only
+	/**
+	 * calc initial RMSD for bestTrace1 in debug only
 	 *
 	 */
 	private void checkPrintRmsdNew(int traceMaxSize, int winSize, Atom[] ca1, Atom[] ca2) throws StructureException{
@@ -1383,7 +1386,8 @@ public class CeCalculatorEnhanced {
 
 	}
 
-	/** Modifies an alignment matrix by favoring the alignment of similar and identical amino acids and penalizing the alignment of unrelated ones.
+	/**
+	 * Modifies an alignment matrix by favoring the alignment of similar and identical amino acids and penalizing the alignment of unrelated ones.
 	 *
 	 * @param max alignment matrix
 	 * @param ca1 Atoms for protein 1
@@ -1757,7 +1761,8 @@ public class CeCalculatorEnhanced {
 	//
 
 
-	/** superimpose and get rmsd
+	/**
+	 * superimpose and get rmsd
 	 *
 	 * @param pro1
 	 * @param pro2
@@ -2001,7 +2006,8 @@ public class CeCalculatorEnhanced {
 		13.92,13.98,14.03,14.09,14.14,14.19,14.25,14.30,14.35,14.41,
 		14.46,14.51,14.57,14.62,14.67,14.72,14.77,14.83,14.88,14.93};
 
-	/** copy data from this class into AFPChain container object.
+	/**
+	 * copy data from this class into AFPChain container object.
 	 *
 	 * @param afpChain
 	 * @param ca1

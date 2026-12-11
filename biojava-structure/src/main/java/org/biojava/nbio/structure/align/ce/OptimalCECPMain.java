@@ -154,33 +154,33 @@ public class OptimalCECPMain extends CeMain {
 	 * @param cp The number of residues to shift leftward, or equivalently, the index of
 	 *  the first element after the permutation point.
 	 *
-	private static void permuteArray(int[] arr, int cp) {
-		// Allow negative cp points for convenience.
-		if(cp == 0) {
-			return;
-		}
-		if(cp < 0) {
-			cp = arr.length+cp;
-		}
-		if(cp < 0 || cp >= arr.length) {
-			throw new ArrayIndexOutOfBoundsException(
-					"Permutation point ("+cp+") must be between -ca2.length and ca2.length-1" );
-		}
-
-		List<Integer> temp = new ArrayList<Integer>(cp);
-
-		// shift residues left
-		for(int i=0;i<cp;i++) {
-			temp.add(arr[i]);
-		}
-		for(int j=cp;j<arr.length;j++) {
-			arr[j-cp]=arr[j];
-		}
-		for(int i=0;i<cp;i++) {
-			arr[arr.length-cp+i] = temp.get(i);
-		}
-	}
-	*/
+	 * private static void permuteArray(int[] arr, int cp) {
+	 * // Allow negative cp points for convenience.
+	 * if(cp == 0) {
+	 * return;
+	 * }
+	 * if(cp < 0) {
+	 * cp = arr.length+cp;
+	 * }
+	 * if(cp < 0 || cp >= arr.length) {
+	 * throw new ArrayIndexOutOfBoundsException(
+	 * "Permutation point ("+cp+") must be between -ca2.length and ca2.length-1" );
+	 * }
+	 *
+	 * List<Integer> temp = new ArrayList<Integer>(cp);
+	 *
+	 * // shift residues left
+	 * for(int i=0;i<cp;i++) {
+	 * temp.add(arr[i]);
+	 * }
+	 * for(int j=cp;j<arr.length;j++) {
+	 * arr[j-cp]=arr[j];
+	 * }
+	 * for(int i=0;i<cp;i++) {
+	 * arr[arr.length-cp+i] = temp.get(i);
+	 * }
+	 * }
+	 */
 
 	/**
 	 * Aligns ca1 with ca2 permuted by <i>cp</i> residues.

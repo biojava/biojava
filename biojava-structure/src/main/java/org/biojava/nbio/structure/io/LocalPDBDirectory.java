@@ -216,7 +216,8 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 		return path.toString() ;
 	}
 
-	/** define supported file extensions
+	/**
+	 * define supported file extensions
 	 * compressed extensions .Z,.gz do not need to be specified
 	 * they are dealt with automatically.
 	 */
@@ -230,7 +231,8 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 		return Collections.unmodifiableList(extensions);
 	}
 
-	/** clear the supported file extensions
+	/**
+	 * clear the supported file extensions
 	 *
 	 */
 	public void clearExtensions(){
@@ -329,14 +331,14 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 
 
 	/**
-	 *{@inheritDoc}
+	 * {@inheritDoc}
 	 */
 	public Structure getStructureById(String pdbId) throws IOException {
 		return getStructureById(new PdbId(pdbId));
 	}
 
 	/**
-	 *{@inheritDoc}
+	 * {@inheritDoc}
 	 */
 	@Override
 	public Structure getStructureById(PdbId pdbId) throws IOException {

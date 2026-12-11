@@ -60,7 +60,7 @@ public interface Sequence<C extends Compound> extends Iterable<C>, Accessioned {
 	 */
 	public int getIndexOf(C compound);
 
-/**
+	/**
 	 * Scans through the Sequence looking for the last occurrence of the given
 	 * compound
 	 *

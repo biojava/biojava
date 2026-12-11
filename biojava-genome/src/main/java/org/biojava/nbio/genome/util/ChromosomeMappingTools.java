@@ -576,7 +576,8 @@ public class ChromosomeMappingTools {
 		return getCDSExonRangesReverse(chromPos,CDS);
 	}
 
-	/** Extracts the boundaries of the coding regions in chromosomal coordinates
+	/**
+	 * Extracts the boundaries of the coding regions in chromosomal coordinates
 	 *
 	 * @param chromPos
 	 * @return

@@ -114,7 +114,7 @@ public interface XMLWriter {
 	 * every time they are used. The XMLWriter will generally try to use the
 	 * suggested prefix for this namespace, but there is no guarantee of this.
 	 * <p>
-	 * 
+	 *
 	 * In particular, if the namespace is already in use, the current prefix will still
 	 * be used. Similarly if the suggested prefix has already been used for another
 	 * namespace, a new one will be auto-generated.

@@ -392,7 +392,8 @@ public class HetatomImpl implements Group {
 		return new AtomIterator(this);
 	}
 
-	/** returns and identical copy of this Group object .
+	/**
+	 * returns and identical copy of this Group object .
 	 * @return  and identical copy of this Group object
 	 */
 	@Override
@@ -445,7 +446,8 @@ public class HetatomImpl implements Group {
 		}
 	}
 
-	/** the Hibernate database ID
+	/**
+	 * the Hibernate database ID
 	 *
 	 * @return the id
 	 */
@@ -453,7 +455,8 @@ public class HetatomImpl implements Group {
 		return id;
 	}
 
-	/** the Hibernate database ID
+	/**
+	 * the Hibernate database ID
 	 *
 	 * @param id the hibernate id
 	 */

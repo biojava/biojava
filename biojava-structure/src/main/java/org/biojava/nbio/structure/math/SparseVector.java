@@ -48,7 +48,8 @@ public class SparseVector implements Serializable{
 	private SymbolTable<Integer, Double> symbolTable;  // the vector, represented by index-value pairs
 
 
-	/** Constructor. initialize the all 0s vector of length N
+	/**
+	 * Constructor. initialize the all 0s vector of length N
 	 *
 	 * @param N
 	 */
@@ -57,18 +58,20 @@ public class SparseVector implements Serializable{
 		this.symbolTable = new SymbolTable<>();
 	}
 
-	/** Setter method (should it be renamed to set?)
-	*
-	* @param i set symbolTable[i]
-	* @param value
-	*/
+	/**
+	 * Setter method (should it be renamed to set?)
+	 *
+	 * @param i set symbolTable[i]
+	 * @param value
+	 */
 	public void put(int i, double value) {
 		if (i < 0 || i >= N) throw new IllegalArgumentException("Illegal index " + i + " should be > 0 and < " + N);
 		if (value == 0.0) symbolTable.delete(i);
 		else              symbolTable.put(i, value);
 	}
 
-	/** get a value
+	/**
+	 * get a value
 	 *
 	 * @param i
 	 * @return  return symbolTable[i]
@@ -89,7 +92,8 @@ public class SparseVector implements Serializable{
 		return N;
 	}
 
-	/** Calculates the dot product of this vector a with b
+	/**
+	 * Calculates the dot product of this vector a with b
 	 *
 	 * @param b
 	 * @return
@@ -111,7 +115,8 @@ public class SparseVector implements Serializable{
 		return sum;
 	}
 
-	/** Calculates the 2-norm
+	/**
+	 * Calculates the 2-norm
 	 *
 	 * @return
 	 */
@@ -120,7 +125,8 @@ public class SparseVector implements Serializable{
 		return Math.sqrt(a.dot(a));
 	}
 
-	/** Calculates  alpha * a
+	/**
+	 * Calculates  alpha * a
 	 *
 	 * @param alpha
 	 * @return
@@ -132,7 +138,8 @@ public class SparseVector implements Serializable{
 		return c;
 	}
 
-	/** Calcualtes return a + b
+	/**
+	 * Calcualtes return a + b
 	 *
 	 * @param b
 	 * @return

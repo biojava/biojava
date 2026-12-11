@@ -34,7 +34,7 @@ public class UncompressFile {
     private final static Logger logger
 		= LoggerFactory.getLogger(UncompressFile.class);
 
-    /**
+	/**
 	 * Reads a file, uncompresses it, and sends the result to stdout.
 	 * Also writes trivial statistics to stderr.
 	 * @param args An array with one String element, the name of the file to read.

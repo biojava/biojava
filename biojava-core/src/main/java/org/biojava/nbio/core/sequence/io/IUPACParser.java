@@ -308,9 +308,9 @@ public class IUPACParser {
 			return returnCompound;
 		}
 
-		/**
-		 * Returns the compound set of codons
-		 */
+	/**
+	 * Returns the compound set of codons
+	 */
 		@Override
 	public CompoundSet<Codon> getCodonCompoundSet(
 				final CompoundSet<NucleotideCompound> rnaCompounds,

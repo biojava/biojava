@@ -74,7 +74,8 @@ public interface Term extends Annotatable {
 
 	public String getDescription();
 
-	/** set the description of the term;
+	/**
+	 * set the description of the term;
 	 *
 	 * @param description
 	 *

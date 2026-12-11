@@ -33,7 +33,7 @@ public class AAindexFactory {
 
 	/**
 	 * Gets singleton instance of an {@code AAIndexProvider}, always non-null
-	 * 
+	 *
 	 * @return
 	 */
 	public static AAIndexProvider getAAIndexProvider() {

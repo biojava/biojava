@@ -24,7 +24,8 @@ import org.biojava.nbio.structure.align.util.AtomCache;
 import org.biojava.nbio.structure.scop.ScopDatabase;
 import org.biojava.nbio.structure.scop.ScopFactory;
 
-/** A demo for how to use the Berkeley version of SCOP instead of the default UK-SCOP
+/**
+ * A demo for how to use the Berkeley version of SCOP instead of the default UK-SCOP
  *
  * @author andreas
  * @since 3.0.4

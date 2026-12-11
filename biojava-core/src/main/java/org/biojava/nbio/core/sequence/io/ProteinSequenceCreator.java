@@ -37,16 +37,16 @@ import java.util.List;
  * Used to create a ProteinSequence from a String to allow for details
  * about the location of the sequence etc.
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class ProteinSequenceCreator implements
 		SequenceCreatorInterface<AminoAcidCompound> {
 
 	private CompoundSet<AminoAcidCompound> compoundSet;
-/**
- *
- * @param compoundSet
- */
+	/**
+	 *
+	 * @param compoundSet
+	 */
 	public ProteinSequenceCreator(CompoundSet<AminoAcidCompound> compoundSet) {
 		this.compoundSet = compoundSet;
 	}

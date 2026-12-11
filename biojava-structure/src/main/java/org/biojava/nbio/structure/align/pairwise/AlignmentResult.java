@@ -21,7 +21,8 @@ package org.biojava.nbio.structure.align.pairwise;
 
 import java.io.*;
 
-/** A class to track the alignment results in a flat file
+/**
+ * A class to track the alignment results in a flat file
  *
  * @author andreas
  *
@@ -87,7 +88,8 @@ public String toString(){
 		return alignments;
 	}
 
-	/** we only keep the first alternative...
+	/**
+	 * we only keep the first alternative...
 	 *
 	 * @param alignments
 	 */

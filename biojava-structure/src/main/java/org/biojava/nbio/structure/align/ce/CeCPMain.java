@@ -179,7 +179,8 @@ public class CeCPMain extends CeMain {
 
 
 
-	/** Circular permutation specific code to be run after the standard CE alignment
+	/**
+	 * Circular permutation specific code to be run after the standard CE alignment
 	 *
 	 * @param afpChain The finished alignment
 	 * @param ca1 CA atoms of the first protein
@@ -191,7 +192,8 @@ public class CeCPMain extends CeMain {
 		return postProcessAlignment(afpChain, ca1, ca2m, calculator, null);
 	}
 
-	/** Circular permutation specific code to be run after the standard CE alignment
+	/**
+	 * Circular permutation specific code to be run after the standard CE alignment
 	 *
 	 * @param afpChain The finished alignment
 	 * @param ca1 CA atoms of the first protein

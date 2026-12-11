@@ -37,7 +37,7 @@ import org.biojava.nbio.core.sequence.template.Compound;
  * A feature can contain features to handle cases where a domain is a feature and the secondary structures covered by that domain
  * and other requirements for grouping.
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  * @author Paolo Pavan
  */
 public interface FeatureInterface<S extends AbstractSequence<C>, C extends Compound> {
@@ -54,13 +54,13 @@ public interface FeatureInterface<S extends AbstractSequence<C>, C extends Compo
 	 */
 	void setShortDescription(String shortDescription);
 
-	 /**
+	/**
 	 * Get the description that can be used to describe the feature
 	 * @return
 	 */
 	String getDescription();
 
-	 /**
+	/**
 	 * Set the description that can be used to describe the feature
 	 */
 	void setDescription(String description);
@@ -76,7 +76,7 @@ public interface FeatureInterface<S extends AbstractSequence<C>, C extends Compo
 	 */
 	AbstractLocation getLocations();
 
-		/**
+	/**
 	 * The new location for this feature.
 	 * <p>
 	 * The location may be complicated or simply a range. The annotation is

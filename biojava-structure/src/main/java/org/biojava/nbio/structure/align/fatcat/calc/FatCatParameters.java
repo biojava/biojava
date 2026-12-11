@@ -119,7 +119,8 @@ public class FatCatParameters implements ConfigStrucAligParams
 	}
 
 
-	/** The cutoff to be used during AFP detection
+	/**
+	 * The cutoff to be used during AFP detection
 	 *
 	 * @return rmsdCut parameter
 	 */
@@ -128,7 +129,8 @@ public class FatCatParameters implements ConfigStrucAligParams
 		return rmsdCut;
 	}
 
-	/** The cutoff to be used during AFP detection
+	/**
+	 * The cutoff to be used during AFP detection
 	 *
 	 * @param rmsdCut
 	 */
@@ -137,7 +139,8 @@ public class FatCatParameters implements ConfigStrucAligParams
 		this.rmsdCut = rmsdCut;
 	}
 
-	/** Get the distance cutoff used during AFP chain connectivity checks
+	/**
+	 * Get the distance cutoff used during AFP chain connectivity checks
 	 *
 	 * @return distance Cutoff
 	 */
@@ -249,7 +252,8 @@ public class FatCatParameters implements ConfigStrucAligParams
 	}
 
 
-	/** get the maximum number of Twists that are allowed...
+	/**
+	 * get the maximum number of Twists that are allowed...
 	 *
 	 * @return max nr of allowed twists
 	 */
@@ -258,7 +262,8 @@ public class FatCatParameters implements ConfigStrucAligParams
 		return maxTra;
 	}
 
-	/** set the maximum number of Twists that are allowed...
+	/**
+	 * set the maximum number of Twists that are allowed...
 	 *
 	 * @param maxTra
 	 */

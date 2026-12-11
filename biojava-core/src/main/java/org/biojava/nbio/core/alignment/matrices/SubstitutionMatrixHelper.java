@@ -58,7 +58,8 @@ public class SubstitutionMatrixHelper implements Serializable {
 	private SubstitutionMatrixHelper() { }
 
 
-	/** Returns any matrix from the AAINDEX database file
+	/**
+	 * Returns any matrix from the AAINDEX database file
 	 *
 	 * @param matrixName
 	 * @return a {@link SubstitutionMatrix}

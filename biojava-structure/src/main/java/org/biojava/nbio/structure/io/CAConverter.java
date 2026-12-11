@@ -27,7 +27,8 @@ import org.biojava.nbio.structure.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Converts full atom representations to Calpha only ones.
+/**
+ * Converts full atom representations to Calpha only ones.
  *
  * @author Andreas Prlic
  * @version %I% %G%
@@ -35,7 +36,8 @@ import java.util.List;
 public class CAConverter {
 
 
-	/** Convert a List of chain objects to another List of chains, containing Representative atoms only.
+	/**
+	 * Convert a List of chain objects to another List of chains, containing Representative atoms only.
 	 *
 	 * @param chains list of chains
 	 * @return a list of chains

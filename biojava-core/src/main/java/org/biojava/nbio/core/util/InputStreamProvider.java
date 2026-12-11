@@ -34,7 +34,8 @@ import java.util.zip.ZipFile;
 //import org.slf4j.Logger;
 
 
-/** A class that provides an InputStream from a File. The file can be compressed or uncompressed.
+/**
+ * A class that provides an InputStream from a File. The file can be compressed or uncompressed.
  *
  * Currently supported
  * compressions:
@@ -90,7 +91,8 @@ public class InputStreamProvider {
 	}
 
 
-	/** open the file and read the magic number from the beginning
+	/**
+	 * open the file and read the magic number from the beginning
 	 * this is used to determine the compression type
 	 *
 	 * @param in an input stream to read from

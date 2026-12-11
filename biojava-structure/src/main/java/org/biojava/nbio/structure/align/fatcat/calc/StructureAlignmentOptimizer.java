@@ -176,7 +176,8 @@ public class StructureAlignmentOptimizer
 //   }
 
 
-	/** run the optimization
+	/**
+	 * run the optimization
 	 *
 	 * @param maxi maximum nr. of iterations
 	 * @throws StructureException

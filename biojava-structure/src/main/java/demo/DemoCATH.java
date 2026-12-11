@@ -27,7 +27,8 @@ import org.biojava.nbio.structure.cath.CathDatabase;
 import org.biojava.nbio.structure.cath.CathDomain;
 import org.biojava.nbio.structure.cath.CathInstallation;
 
-/** An example for how to access CATH data.
+/**
+ * An example for how to access CATH data.
  *
  * run with -Xmx512M
  *

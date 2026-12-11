@@ -140,7 +140,8 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 		return str ;
 
 	}
-	/** set three character name of AminoAcid.
+	/**
+	 * set three character name of AminoAcid.
 	 *
 	 * @param s  a String specifying the PDBName value
 	 * @see #getPDBName()
@@ -153,7 +154,8 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 	}
 
 
-	/** returns and identical copy of this Group object .
+	/**
+	 * returns and identical copy of this Group object .
 	 * @return  and identical copy of this Group object
 	 */
 	@Override

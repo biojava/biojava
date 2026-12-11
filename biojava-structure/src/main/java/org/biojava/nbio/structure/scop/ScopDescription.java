@@ -25,7 +25,8 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import java.io.Serializable;
 
-/** Contains data from
+/**
+ * Contains data from
  * dir.des.scop.txt_1.75
  *
  * <p>e.g

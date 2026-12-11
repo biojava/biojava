@@ -490,7 +490,8 @@ public class DownloadChemCompProvider implements ChemCompProvider {
         return downloadAll;
     }
 
-    /** By default this provider will download only some of the {@link ChemComp} files.
+    /**
+     * By default this provider will download only some of the {@link ChemComp} files.
      * The user has to request that all files should be downloaded by setting this parameter to true.
      *
      * @param downloadAll if the all components should be downloaded and installed at startup. (default: false)

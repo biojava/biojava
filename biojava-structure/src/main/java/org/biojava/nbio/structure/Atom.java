@@ -34,7 +34,7 @@ import javax.vecmath.Point3d;
  * {@link #getX()}, {@link #getY()}, {@link #getZ()} methods.
  * There are a few additional methods here to provide some PDB specific information.
  *
-
+ *
  * @author Andreas Prlic
  * @author Horvath Tamas
  * @version %I% %G%

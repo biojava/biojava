@@ -27,7 +27,8 @@ import org.biojava.nbio.structure.io.FileParsingParameters;
 import org.biojava.nbio.structure.StructureIO;
 
 
-/** Example of how to load PDB files using the AtomCache class.
+/**
+ * Example of how to load PDB files using the AtomCache class.
  *
  * @author Andreas Prlic
  *

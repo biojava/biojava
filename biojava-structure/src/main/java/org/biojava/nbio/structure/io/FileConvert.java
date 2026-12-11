@@ -94,7 +94,8 @@ public class FileConvert {
 		return printConnections;
 	}
 
-	/** enable/disable printing of connections
+	/**
+	 * enable/disable printing of connections
 	 * connections are sometimes buggy in PDB files
 	 * so there are some cases where one might turn this off.
 	 * @param printConnections
@@ -128,7 +129,8 @@ public class FileConvert {
 		return str.toString();
 	}
 
-	/** Convert a structure into a PDB file.
+	/**
+	 * Convert a structure into a PDB file.
 	 * @return a String representing a PDB file.
 	 */
 	public String toPDB() {
@@ -289,7 +291,8 @@ public class FileConvert {
 
 	}
 
-	/** Prints the content of an Atom object as a PDB formatted line.
+	/**
+	 * Prints the content of an Atom object as a PDB formatted line.
 	 *
 	 * @param a
 	 * @return

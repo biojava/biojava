@@ -38,7 +38,7 @@ import java.util.List;
 
 /**
  * An example of a ProxySequenceReader that is created from a String. Used for testing
- * @author Scooter Willis 
+ * @author Scooter Willis
  * @param <C> the compound type
  */
 public class StringProxySequenceReader<C extends Compound> implements ProxySequenceReader<C> {

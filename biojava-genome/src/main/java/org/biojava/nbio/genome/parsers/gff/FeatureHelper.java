@@ -25,7 +25,7 @@ import java.util.LinkedHashMap;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class FeatureHelper {
 

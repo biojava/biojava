@@ -23,7 +23,8 @@
 
 package org.biojava.nbio.structure.cath;
 
-/** The categories found within CATH.
+/**
+ * The categories found within CATH.
  *
  * The CATH node types are:
  * 'C' (class), 'A' (architecture), 'T' (topology), 'H' (homologous superfamily),

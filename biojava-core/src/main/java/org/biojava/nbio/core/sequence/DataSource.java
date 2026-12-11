@@ -21,7 +21,7 @@
 package org.biojava.nbio.core.sequence;
 
 /**
- *<pre>
+ * <pre>
  * GenBank                           gi|gi-number|gb|accession|locus
  * ENA Data Library                  gi|gi-number|emb|accession|locus
  * DDBJ, DNA Database of Japan       gi|gi-number|dbj|accession|locus
@@ -36,7 +36,7 @@ package org.biojava.nbio.core.sequence;
  * NCBI Reference Sequence           ref|accession|locus
  * Local Sequence identifier         lcl|identifier
  * </pre>
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 
 public enum DataSource {

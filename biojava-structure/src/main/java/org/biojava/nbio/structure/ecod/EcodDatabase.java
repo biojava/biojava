@@ -23,13 +23,15 @@ package org.biojava.nbio.structure.ecod;
 import java.io.IOException;
 import java.util.List;
 
-/** General API for interacting with ECOD.
+/**
+ * General API for interacting with ECOD.
  *
  * @author Spencer Bliven
  */
 public interface EcodDatabase {
 
-	/** Return the release version.
+	/**
+	 * Return the release version.
 	 *
 	 * @return version
 	 * @throws IOException

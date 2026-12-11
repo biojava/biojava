@@ -26,31 +26,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-/** A class that can change one amino acid to another. Side chain atoms are neglected, only the Cb atom is kept.
+/**
+ * A class that can change one amino acid to another. Side chain atoms are neglected, only the Cb atom is kept.
  *
  *
  * example usage:
  * <pre>
-String outputfile =  "/Users/ap3/WORK/PDB/mutated.pdb" ;
-
-Structure struc = StructureIO.getStructure("5pti");
-System.out.println(struc);
-
-String chainName = "A";
-String pdbResnum = "3";
-String newType = "ARG";
-
-// mutate the original structure and create a new one.
-Mutator m = new Mutator();
-Structure newstruc = m.mutate(struc,chainName,pdbResnum,newType);
-
-FileOutputStream out= new FileOutputStream(outputfile);
-PrintStream p =  new PrintStream( out );
-
-p.println (newstruc.toPDB());
-
-p.close();
-</pre>
+ * String outputfile =  "/Users/ap3/WORK/PDB/mutated.pdb" ;
+ *
+ * Structure struc = StructureIO.getStructure("5pti");
+ * System.out.println(struc);
+ *
+ * String chainName = "A";
+ * String pdbResnum = "3";
+ * String newType = "ARG";
+ *
+ * // mutate the original structure and create a new one.
+ * Mutator m = new Mutator();
+ * Structure newstruc = m.mutate(struc,chainName,pdbResnum,newType);
+ *
+ * FileOutputStream out= new FileOutputStream(outputfile);
+ * PrintStream p =  new PrintStream( out );
+ *
+ * p.println (newstruc.toPDB());
+ *
+ * p.close();
+ * </pre>
  * @author Andreas Prlic
  * @since 1.5
  * @version %I% %G%
@@ -67,7 +68,8 @@ public class Mutator{
 		supportedAtoms.add("CB");
 	}
 
-	/** creates a new structure which is identical with the original one.
+	/**
+	 * creates a new structure which is identical with the original one.
 	 * only one amino acid will be different.
 	 *
 	 *
@@ -133,7 +135,8 @@ public class Mutator{
 		return newstruc;
 	}
 
-	/** create a new residue which is of the new type.
+	/**
+	 * create a new residue which is of the new type.
 	 * Only the atoms N, Ca, C, O, Cb will be considered.
 	 * @param oldAmino
 	 * @param newType

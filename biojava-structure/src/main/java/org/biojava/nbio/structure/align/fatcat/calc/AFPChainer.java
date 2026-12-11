@@ -295,10 +295,10 @@ public class AFPChainer
 
 
 	/**
-	//Key function: calculate the connectivity of AFP pairs
-	//no compatibility criteria is executed
-	//note: afp1 is previous to afp2 in terms of the position
-		 //this module must be optimized
+	 * //Key function: calculate the connectivity of AFP pairs
+	 * //no compatibility criteria is executed
+	 * //note: afp1 is previous to afp2 in terms of the position
+	 * //this module must be optimized
 	 *
 	 * @param afp1
 	 * @param afp2
@@ -386,17 +386,17 @@ public class AFPChainer
 	}
 
 	/**
-	//return the root mean square of the distance matrix between the residues
-	//from the segments that form the given AFP list
-	//this value can be a measurement (2) for the connectivity of the AFPs
-	//and its calculation is quicker than the measurement (1), rmsd
-	//currently only deal with AFP pair
-//
-//           |-d1--|
-//          |--d2---|
-//         |---d3----|
-	//-----------------------------------------------------------------------
-	//this module is optimized
+	 * //return the root mean square of the distance matrix between the residues
+	 * //from the segments that form the given AFP list
+	 * //this value can be a measurement (2) for the connectivity of the AFPs
+	 * //and its calculation is quicker than the measurement (1), rmsd
+	 * //currently only deal with AFP pair
+	 * //
+	 * //           |-d1--|
+	 * //          |--d2---|
+	 * //         |---d3----|
+	 * //-----------------------------------------------------------------------
+	 * //this module is optimized
 	 *
 	 * @param afp1
 	 * @param afp2
@@ -606,8 +606,8 @@ public class AFPChainer
 	}
 
 	/**
-	//return the rmsd of the residues from the segments that form the given AFP list
-	//this value can be a measurement (1) for the connectivity of the AFPs
+	 * //return the rmsd of the residues from the segments that form the given AFP list
+	 * //this value can be a measurement (1) for the connectivity of the AFPs
 	 *
 	 * @param afpn
 	 * @param afpPositions the positions of AFPs to work on.
@@ -640,7 +640,8 @@ public class AFPChainer
 
 
 
-	/** the the RMSD for the residues defined in the two arrays
+	/**
+	 * the the RMSD for the residues defined in the two arrays
 	 *
 	 * @param focusResn
 	 * @param focusRes1
@@ -675,7 +676,8 @@ public class AFPChainer
 		return rmsd;
 
 	}
-	/** Calculate the RMSD for two sets of atoms. Rotates the 2nd atom set so make sure this does not cause problems later
+	/**
+	 * Calculate the RMSD for two sets of atoms. Rotates the 2nd atom set so make sure this does not cause problems later
 	 *
 	 *
 	 * @param catmp1

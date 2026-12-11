@@ -40,40 +40,40 @@ public class StructureIO {
 	 * Loads a structure based on a name. Supported naming conventions are:
 	 *
 	 *  <pre>
-		Formal specification for how to specify the <i>name</i>:
-
-		name     := pdbID
-					   | pdbID '.' chainID
-					   | pdbID '.' range
-					   | scopID
-					   | biol
-					   | pdp
-		range         := '('? range (',' range)? ')'?
-					   | chainID
-					   | chainID '_' resNum '-' resNum
-		pdbID         := [1-9][a-zA-Z0-9]{3}
-					   | PDB_[a-zA-Z0-9]{8}
-		chainID       := [a-zA-Z0-9]
-		scopID        := 'd' pdbID [a-z_][0-9_]
-		biol		  := 'BIO:' pdbID [:]? [0-9]+
-		resNum        := [-+]?[0-9]+[A-Za-z]?
-
-
-		Example structures:
-		1TIM                #whole structure - asym unit (short format)
-		4HHB.C              #single chain
-		4GCR.A_1-83         #one domain, by residue number
-		3AA0.A,B            #two chains treated as one structure
-		PDB_00001TIM        #whole structure - asym unit (extended format)
-		PDB_00004HHB.C      #single chain
-		PDB_00004GCR.A_1-83 #one domain, by residue number
-		PDB_00003AA0.A,B    #two chains treated as one structure
-		d2bq6a1     #scop domain
-		BIO:1fah   #biological assembly nr 1 for 1fah
-		BIO:1fah:0 #asym unit for 1fah
-		BIO:1fah:1 #biological assembly nr 1 for 1fah
-		BIO:1fah:2 #biological assembly nr 2 for 1fah
-
+	 * Formal specification for how to specify the <i>name</i>:
+	 *
+	 * name     := pdbID
+	 * | pdbID '.' chainID
+	 * | pdbID '.' range
+	 * | scopID
+	 * | biol
+	 * | pdp
+	 * range         := '('? range (',' range)? ')'?
+	 * | chainID
+	 * | chainID '_' resNum '-' resNum
+	 * pdbID         := [1-9][a-zA-Z0-9]{3}
+	 * | PDB_[a-zA-Z0-9]{8}
+	 * chainID       := [a-zA-Z0-9]
+	 * scopID        := 'd' pdbID [a-z_][0-9_]
+	 * biol		  := 'BIO:' pdbID [:]? [0-9]+
+	 * resNum        := [-+]?[0-9]+[A-Za-z]?
+	 *
+	 *
+	 * Example structures:
+	 * 1TIM                #whole structure - asym unit (short format)
+	 * 4HHB.C              #single chain
+	 * 4GCR.A_1-83         #one domain, by residue number
+	 * 3AA0.A,B            #two chains treated as one structure
+	 * PDB_00001TIM        #whole structure - asym unit (extended format)
+	 * PDB_00004HHB.C      #single chain
+	 * PDB_00004GCR.A_1-83 #one domain, by residue number
+	 * PDB_00003AA0.A,B    #two chains treated as one structure
+	 * d2bq6a1     #scop domain
+	 * BIO:1fah   #biological assembly nr 1 for 1fah
+	 * BIO:1fah:0 #asym unit for 1fah
+	 * BIO:1fah:1 #biological assembly nr 1 for 1fah
+	 * BIO:1fah:2 #biological assembly nr 2 for 1fah
+	 *
 	 * </pre>
 	 *
 	 * With the additional set of rules:

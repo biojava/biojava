@@ -52,7 +52,8 @@ public class FatCat
 	public static final String algorithmName = "jFatCat";
 
 
-	/** See demo/FatCatDemo.java for an example how to run.
+	/**
+	 * See demo/FatCatDemo.java for an example how to run.
 	 *
 	 * Launch FatCat from command line.
 	 *

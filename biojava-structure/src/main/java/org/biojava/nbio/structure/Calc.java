@@ -932,7 +932,7 @@ public class Calc {
 	 *            a set of Atoms
 	 * @return an Atom representing the Centroid of the set of atoms
 	 * @throws StructureException
-	 * */
+	 */
 	public static final Atom[] centerAtoms(Atom[] atomSet)
 			throws StructureException {
 
@@ -947,7 +947,7 @@ public class Calc {
 	 *            a set of Atoms
 	 * @return an Atom representing the Centroid of the set of atoms
 	 * @throws StructureException
-	 * */
+	 */
 	public static final Atom[] centerAtoms(Atom[] atomSet, Atom centroid)
 			throws StructureException {
 

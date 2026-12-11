@@ -43,7 +43,7 @@ public class CathFragment implements Serializable{
 	 */
 	String start;
 
-	 /**
+	/**
 	 * The last residue in the segment.
 	 * Refers to the complete residue specification (sequence number AND insertion code).
 	 */

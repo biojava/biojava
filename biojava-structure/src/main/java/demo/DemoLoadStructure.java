@@ -32,7 +32,8 @@ import org.biojava.nbio.core.util.InputStreamProvider;
 
 
 
-/** Example for how to load protein structures (from PDB files).
+/**
+ * Example for how to load protein structures (from PDB files).
  *
  * @author Andreas Prlic
  *

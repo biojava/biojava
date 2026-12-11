@@ -38,7 +38,7 @@ import java.util.Map;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class GenbankReaderHelper {
 

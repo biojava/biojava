@@ -68,7 +68,7 @@ public abstract class Hit implements Iterable<Hsp>{
 		hash = 89 * hash + (this.hsps != null ? this.hsps.hashCode() : 0);
 		return hash;
 	}
-	 /**
+	/**
 	 * Implements conceptual comparisons of search results.
 	 * Fields unrelated to search are deliberately not considered.
 	 * @return

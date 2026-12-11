@@ -319,7 +319,8 @@ public class AFPChain implements Serializable, Cloneable {
 		return myResultsEQR;
 	}
 
-	/** Get the coverage of protein 1 with the alignment
+	/**
+	 * Get the coverage of protein 1 with the alignment
 	 *
 	 * @return percentage of coverage, between 0 and 100.
 	 */
@@ -334,7 +335,8 @@ public class AFPChain implements Serializable, Cloneable {
 		return myResultsSimilarity1;
 	}
 
-	/** Get the coverage of protein 2 with the alignment
+	/**
+	 * Get the coverage of protein 2 with the alignment
 	 *
 	 * @return percentage of coverage, between 0 and 100.
 	 */
@@ -469,7 +471,8 @@ public class AFPChain implements Serializable, Cloneable {
 		similarity = -1;
 	}
 
-	/** used temporarily during XML serialization to track the PDB positions of the alignmnet
+	/**
+	 * used temporarily during XML serialization to track the PDB positions of the alignmnet
 	 *
 	 * @return String array
 	 */
@@ -507,7 +510,8 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 
-	/** get the maximum nr of Twists that are allowed...
+	/**
+	 * get the maximum nr of Twists that are allowed...
 	 *
 	 * @return maxTra, the max nr of twists
 	 */
@@ -706,7 +710,8 @@ public class AFPChain implements Serializable, Cloneable {
 		return chainRmsd;
 	}
 
-	/** The RMSD of the chain of AFPs. Set during AFPCHainer.traceBack();
+	/**
+	 * The RMSD of the chain of AFPs. Set during AFPCHainer.traceBack();
 	 *
 	 * @param chainRmsd
 	 */
@@ -745,7 +750,8 @@ public class AFPChain implements Serializable, Cloneable {
 		this.gapLen = gapLen;
 	}
 
-	/** The number of blocks in the alignment
+	/**
+	 * The number of blocks in the alignment
 	 *
 	 * @return the nr of blocks in alignment
 	 */
@@ -850,7 +856,8 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 
-	/** tracks the residues of the initial blocks (before optimization)
+	/**
+	 * tracks the residues of the initial blocks (before optimization)
 	 *
 	 *
 	 * @return list of block residues
@@ -927,7 +934,8 @@ public class AFPChain implements Serializable, Cloneable {
 		this.shortAlign = shortAlign;
 	}
 
-	/** Tracks the Atom positions in the optimal alignment. Note: only considers the equivalent positions, gaps are ignored...
+	/**
+	 * Tracks the Atom positions in the optimal alignment. Note: only considers the equivalent positions, gaps are ignored...
 	 * first dimension is the block nr
 	 * second dimension is 0 or 1 (the alignment chain index)
 	 * third is the position
@@ -977,7 +985,8 @@ public class AFPChain implements Serializable, Cloneable {
 		return optLength;
 	}
 
-	/** The length of the optimal alignment. Set by AFPOptimizer.optimizeAln().
+	/**
+	 * The length of the optimal alignment. Set by AFPOptimizer.optimizeAln().
 	 * This should be the sum of the elements in optLen
 	 * @param optLength
 	 */
@@ -1079,7 +1088,8 @@ public class AFPChain implements Serializable, Cloneable {
 		this.totalLenOpt = totalLenOpt;
 	}
 
-	/** this is the init-RMSD, not the final RMSD after refinement.
+	/**
+	 * this is the init-RMSD, not the final RMSD after refinement.
 	 *
 	 * @return totalRmsdIni
 	 */
@@ -1088,7 +1098,8 @@ public class AFPChain implements Serializable, Cloneable {
 		return totalRmsdIni;
 	}
 
-	/** this is the init-RMSD, not the final RMSD after refinement.
+	/**
+	 * this is the init-RMSD, not the final RMSD after refinement.
 	 *
 	 * @param totalRmsdIni
 	 */
@@ -1098,7 +1109,8 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 
-	/** The RMSD of the final alignment. Use this to print overal alignment RMSD.
+	/**
+	 * The RMSD of the final alignment. Use this to print overal alignment RMSD.
 	 *
 	 * @return total RMSD of the optimal alignment.
 	 */
@@ -1107,7 +1119,8 @@ public class AFPChain implements Serializable, Cloneable {
 		return totalRmsdOpt;
 	}
 
-	/** The RMSD of the final alignment. Use this to print overal alignment RMSD.
+	/**
+	 * The RMSD of the final alignment. Use this to print overal alignment RMSD.
 	 *
 	 * @param totalRmsdOpt : total RMSD of the optimal alignment
 	 */
@@ -1181,7 +1194,8 @@ public class AFPChain implements Serializable, Cloneable {
 		this.ioTime = ioTime;
 	}
 
-	/** The probability (FATCAT) or Z-score (CE) of the alignment.
+	/**
+	 * The probability (FATCAT) or Z-score (CE) of the alignment.
 	 *
 	 * @return either the probability (FATCAT) or the Z-score (CE) of the alignment.
 	 */
@@ -1195,7 +1209,8 @@ public class AFPChain implements Serializable, Cloneable {
 		this.probability = probability;
 	}
 
-	/** The percent of residues that are sequence-identical in the alignment.
+	/**
+	 * The percent of residues that are sequence-identical in the alignment.
 	 *
 	 * @return a value between 0 and 1
 	 */
@@ -1212,7 +1227,8 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 
-	/** Returns the similarity score for the alignment. This gives the percent of
+	/**
+	 * Returns the similarity score for the alignment. This gives the percent of
 	 * sequence similar residues in the alignment.
 	 *
 	 * @return a double between 0 and 1
@@ -1334,7 +1350,8 @@ public class AFPChain implements Serializable, Cloneable {
 		this.tmScore = tmScore;
 	}
 
-	/** Returns the tmScore of the alignment. If the score has not been calcualted yet,
+	/**
+	 * Returns the tmScore of the alignment. If the score has not been calcualted yet,
 	 * returns -1. To calculate it call AFPChainScorer.getTMScore(afpChain, ca1, ca2);
 	 *
 	 * @return -1, if not calculated, or the TM-score, a score between 0 and 1
@@ -1347,7 +1364,8 @@ public class AFPChain implements Serializable, Cloneable {
 
 
 
-	/** Get a textual description for the protein 2 of the alignment.
+	/**
+	 * Get a textual description for the protein 2 of the alignment.
 	 *
 	 * @return
 	 */
@@ -1356,7 +1374,8 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 
-	/** Set the textual description for protein 2.
+	/**
+	 * Set the textual description for protein 2.
 	 *
 	 * @param desc
 	 */

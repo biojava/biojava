@@ -55,7 +55,8 @@ public class AAIndexFileParser {
 		matrices  = new HashMap<>();
 	}
 
-	/** Parse an inputStream that points to an AAINDEX database file
+	/**
+	 * Parse an inputStream that points to an AAINDEX database file
 	 *
 	 * @param inputStream
 	 * @throws IOException

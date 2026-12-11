@@ -114,7 +114,7 @@ public interface CifStructureConsumer extends CifFileConsumer<Structure> {
 	 */
 	void consumeEm3dReconstruction(Em3dReconstruction em3dReconstruction);
 
-	/**
+    /**
      * Consume a particular Cif category.
      * @param entity data
      */

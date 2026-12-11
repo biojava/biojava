@@ -60,8 +60,10 @@ public class FileDownloadUtils {
 	/** Redirects to follow before giving up, in case a server sends us in a circle. */
 	private static final int MAX_REDIRECTS = 5;
 
-	/** A bare hex digest, optionally followed by whitespace and a file name (the
-	 * layout written by <code>md5sum</code>, <code>sha1sum</code> and friends). */
+	/**
+	 * A bare hex digest, optionally followed by whitespace and a file name (the
+	 * layout written by <code>md5sum</code>, <code>sha1sum</code> and friends).
+	 */
 	private static final Pattern BARE_HEX_HASH = Pattern.compile("^([0-9a-fA-F]{32,128})(?:[\\s*].*)?$");
 
 	/** The BSD layout, e.g. <code>MD5 (file.txt) = d41d8cd9...</code>. */
@@ -88,11 +90,15 @@ public class FileDownloadUtils {
 	public enum ETagPolicy {
 		/** Never look at the <code>ETag</code> header. */
 		IGNORE,
-		/** Record the <code>ETag</code> as a checksum when it is a bare hex digest
-		 * of a length matching one of the supported algorithms. */
+		/**
+		 * Record the <code>ETag</code> as a checksum when it is a bare hex digest
+		 * of a length matching one of the supported algorithms.
+		 */
 		USE_IF_HEX_DIGEST,
-		/** As {@link #USE_IF_HEX_DIGEST}, but log a warning when the header is
-		 * missing or is not a usable digest. */
+		/**
+		 * As {@link #USE_IF_HEX_DIGEST}, but log a warning when the header is
+		 * missing or is not a usable digest.
+		 */
 		REQUIRE
 	}
 
@@ -397,10 +403,10 @@ public class FileDownloadUtils {
 
 	/**
 	 * Creates validation files beside a file to be downloaded.<br>
-	 * Whenever possible, for a <code>file.ext</code> file, it creates 
-	 * <code>file.ext.size</code> and <code>file.hash</code> for in the same 
+	 * Whenever possible, for a <code>file.ext</code> file, it creates
+	 * <code>file.ext.size</code> and <code>file.hash</code> for in the same
 	 * folder where <code>file.ext</code> exists.
-	 * If the file connection size could not be deduced from the URL, no size file is created. 
+	 * If the file connection size could not be deduced from the URL, no size file is created.
 	 * If <code>hashURL</code> is <code>null</code>, no hash file is created.
 	 * @param url the remote file URL to download
 	 * @param localDestination the local file to download into
@@ -435,11 +441,11 @@ public class FileDownloadUtils {
 	}
 	/**
 	 * Creates validation files beside a file to be downloaded.<br>
-	 * Whenever possible, for a <code>file.ext</code> file, it creates 
-	 * <code>file.ext.size</code> and <code>file.hash_XXXX</code> in the same 
+	 * Whenever possible, for a <code>file.ext</code> file, it creates
+	 * <code>file.ext.size</code> and <code>file.hash_XXXX</code> in the same
 	 * folder where <code>file.ext</code> exists (XXXX may be DM5, SHA1, or SHA256).
-	 * If the file connection size could not be deduced from the resourceUrlConnection 
-	 * {@link URLConnection}, no size file is created. 
+	 * If the file connection size could not be deduced from the resourceUrlConnection
+	 * {@link URLConnection}, no size file is created.
 	 * If <code>hashURL</code> is <code>null</code>, no hash file is created.<br>
 	 * <b>N.B.</b> None of the hashing algorithms is implemented (yet), because we did not need any of them yet.
 	 * @param resourceUrlConnection the remote file URLConnection to download
@@ -855,7 +861,7 @@ public class FileDownloadUtils {
 
 	/**
 	 * Converts path to Unix convention and adds a terminating slash if it was
-	 * omitted. 
+	 * omitted.
 	 *
 	 * @param path original platform dependent path
 	 * @return path in Unix convention
@@ -934,7 +940,7 @@ public class FileDownloadUtils {
 	 *
 	 * <p>
 	 * Example of code.      <code>
-		 * UrlConnection conn = prepareURLConnection("http://www.google.com/", 20000);
+	 * UrlConnection conn = prepareURLConnection("http://www.google.com/", 20000);
 	 * conn.connect();
 	 * conn.getInputStream();
 	 * </code>

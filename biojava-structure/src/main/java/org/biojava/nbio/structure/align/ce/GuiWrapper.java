@@ -92,7 +92,8 @@ public class GuiWrapper {
 	}
 
 
-	/** Shows a structure in Jmol
+	/**
+	 * Shows a structure in Jmol
 	 * @since 3.0.5
 	 */
 	public static void showStructure(Structure structure)

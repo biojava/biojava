@@ -119,7 +119,8 @@ public class FatCatAligner
 
 
 
-	/** runs rigid chaining process
+	/**
+	 * runs rigid chaining process
 	 *
 	 */
 	private static Group[] rChainAfp(FatCatParameters params, AFPChain afpChain, Atom[] ca1, Atom[] ca2) throws StructureException{

@@ -33,7 +33,8 @@ import java.util.List;
 @XmlRootElement(name = "Domain", namespace ="http://www.biojava.org")
 @XmlAccessorType(XmlAccessType.PUBLIC_MEMBER)
 
-/** represents a Domain
+/**
+ * represents a Domain
  * @since 3.0.2
  */
 public class Domain implements Comparable<Domain>, Serializable{

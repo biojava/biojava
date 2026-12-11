@@ -36,7 +36,7 @@ package org.biojava.nbio.structure;
  * It is possible to distinguish between SEQRES and ATOM derived AminoAcids by {@link #getRecordType()}.
  * </p>
  *
- *<p>
+ * <p>
  *  AminoAcid inherits most from {@link HetatomImpl }.  Adds a few AminoAcid
  *  specific methods.
  *  </p>

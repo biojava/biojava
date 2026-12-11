@@ -54,12 +54,12 @@ import org.slf4j.LoggerFactory;
  * For more information about SCOP see here:
  *  <ul>
  *   <li>SCOP: <a href="http://scop.mrc-lmb.cam.ac.uk/scop/">http://scop.mrc-lmb.cam.ac.uk/scop/</a></li>
-
+ *
  *  <li> Introduction: <a href="http://scop.mrc-lmb.cam.ac.uk/scop/intro.html">http://scop.mrc-lmb.cam.ac.uk/scop/intro.html</a> </li>
-
+ *
  *   <li> SCOP parsable files: <a href="http://scop.mrc-lmb.cam.ac.uk/scop/parse/">http://scop.mrc-lmb.cam.ac.uk/scop/parse/</a> </li>
  * </ul>
-
+ *
  *
  * This class can automatically download missing files from the SCOP classification.
  *

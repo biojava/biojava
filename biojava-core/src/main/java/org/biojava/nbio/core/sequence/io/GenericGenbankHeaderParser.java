@@ -48,7 +48,7 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	 */
 	private String description;
 	
-	/** 
+	/**
 	 * The unique identifier for a sequence record
 	 */
 	private String accession = null;
@@ -85,7 +85,7 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	 * Free-format information including an abbreviated form of the organism name,
 	 * sometimes followed by a molecule type. (See section 3.4.10 of the GenBank
 	 * release notes for more info.)
-	 */	
+	 */
 
 	/**
 	 * The formal scientific name for the source organism (genus and species, where

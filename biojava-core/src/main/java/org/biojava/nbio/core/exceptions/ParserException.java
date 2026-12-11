@@ -23,7 +23,7 @@ package org.biojava.nbio.core.exceptions;
  */
 /**
  * General abstraction of different parsing errors
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class ParserException extends RuntimeException {
 

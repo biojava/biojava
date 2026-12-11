@@ -32,7 +32,7 @@ import java.util.List;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  * @param <C> the compound type
  */
 public interface SequenceCreatorInterface<C extends Compound> {

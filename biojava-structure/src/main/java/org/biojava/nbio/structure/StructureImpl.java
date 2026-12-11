@@ -916,8 +916,8 @@ public class StructureImpl implements Structure {
 		return toCanonical().getIdentifier();
 	}
 
-	/** 
-	 * {@inheritDoc} 
+	/**
+	 * {@inheritDoc}
 	 * @deprecated use {@link #getPdbId()} to get a {@link PdbId} object or getPdbId().getId() to get a {@link String}
 	 */
 	@Deprecated
@@ -928,9 +928,10 @@ public class StructureImpl implements Structure {
 		return this.pdbId.getId() ;
 	}
 	
-	/** {@inheritDoc} 
+	/**
+	 * {@inheritDoc}
 	 * @deprecated use {@link #setPdbId(PdbId)}
-	 * */
+	 */
 	@Deprecated
 	@Override
 	public void setPDBCode(String pdb_id){
@@ -943,14 +944,14 @@ public class StructureImpl implements Structure {
 
 	/**
 	 * {@inheritDoc}
-	 **/
+	 */
 	public PdbId getPdbId() {
 		return this.pdbId;
 	}
 	
 	/**
 	 * {@inheritDoc}
-	 **/
+	 */
 	public void setPdbId(PdbId pdbId) {
 		this.pdbId = pdbId;
 	}

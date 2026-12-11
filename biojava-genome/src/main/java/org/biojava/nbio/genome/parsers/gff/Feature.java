@@ -185,7 +185,7 @@ public class Feature implements FeatureI {
 	 * Get HashMap of user data. Each Feature object has a Java HashMap object
 	 * which can be used to annotate the Feature. JavaGene does not use or interpret
 	 * the keys or values. The values can be any subtype of the Java Object class.
-	 *<br><br>
+	 * <br><br>
 	 * If a Feature is constructed from data fields, the initial HashMap has no mappings (is empty).
 	 * If a Feature is constructed from another Feature, a copy of the mappings is made.
 	 * Note that the Objects in the copied mapping are shared, even though the mapping itself

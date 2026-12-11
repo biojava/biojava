@@ -128,7 +128,8 @@ public class ZipChemCompProvider implements ChemCompProvider{
         return cc;
     }
 
-    /** Use DownloadChemCompProvider to grab a gzipped cif record from the PDB.
+    /**
+     * Use DownloadChemCompProvider to grab a gzipped cif record from the PDB.
      *  Zip all downloaded cif.gz files into the dictionary.
      *
      * @param recordName is the three-letter chemical component code (i.e. residue name).

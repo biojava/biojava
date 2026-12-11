@@ -38,9 +38,9 @@ import org.biojava.nbio.core.sequence.views.ReversedSequenceView;
  */
 public class DNASequence extends AbstractSequence<NucleotideCompound> {
 
-/**
- * The type of DNA sequence
- */
+	/**
+	 * The type of DNA sequence
+	 */
 	public enum DNAType {
 		CHROMOSOME, MITOCHONDRIAL, PLASMID, PLASTID, UNKNOWN
 	}

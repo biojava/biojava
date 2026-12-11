@@ -25,7 +25,8 @@ package org.biojava.nbio.structure.cath;
 
 import java.io.Serializable;
 
-/** Represents a node in the CATH hierarchy.
+/**
+ * Represents a node in the CATH hierarchy.
  *
  * @author Daniel Asarnow
  */

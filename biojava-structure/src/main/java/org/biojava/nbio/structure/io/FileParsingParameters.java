@@ -154,7 +154,8 @@ public class FileParsingParameters implements Serializable
 		this.parseSecStruc = parseSecStruc;
 	}
 
-	/** Parse only the PDB file header out of the files
+	/**
+	 * Parse only the PDB file header out of the files
 	 *
 	 * @return flag
 	 */
@@ -163,7 +164,8 @@ public class FileParsingParameters implements Serializable
 		return headerOnly;
 	}
 
-	/** Parse only the PDB file header out of the files
+	/**
+	 * Parse only the PDB file header out of the files
 	 *
 	 * @param headerOnly flag
 	 */
@@ -191,7 +193,8 @@ public class FileParsingParameters implements Serializable
 
 
 
-	/** Flag if the SEQRES amino acids should be aligned with the ATOM amino acids.
+	/**
+	 * Flag if the SEQRES amino acids should be aligned with the ATOM amino acids.
 	 *
 	 * @return flag if SEQRES - ATOM amino acids alignment is enabled
 	 */
@@ -274,7 +277,8 @@ public class FileParsingParameters implements Serializable
 	}
 
 
-	/** Should the biological assembly info (REMARK 350) be parsed from the PDB file?
+	/**
+	 * Should the biological assembly info (REMARK 350) be parsed from the PDB file?
 	 *
 	 * @return boolean flag yes/no
 	 */
@@ -282,7 +286,8 @@ public class FileParsingParameters implements Serializable
 		return parseBioAssembly;
 	}
 
-	/** Should the biological assembly info (REMARK 350) be parsed from the PDB file?
+	/**
+	 * Should the biological assembly info (REMARK 350) be parsed from the PDB file?
 	 *
 	 * @param parseBioAssembly  boolean flag yes/no
 	 */

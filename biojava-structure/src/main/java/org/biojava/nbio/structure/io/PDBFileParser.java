@@ -329,18 +329,18 @@ public class PDBFileParser  {
 
 	// Handler methods to deal with PDB file records properly.
 	/**
-	 Handler for
-	 HEADER Record Format
-	 <pre>
-	 COLUMNS        DATA TYPE       FIELD           DEFINITION
-	 ----------------------------------------------------------------------------------
-	 1 -  6        Record name     "HEADER"
-	 11 - 50        String(40)      classification  Classifies the molecule(s)
-	 51 - 59        Date            depDate         Deposition date.  This is the date
-	 the coordinates were received by
-	 the PDB
-	 63 - 66        IDcode          idCode          This identifier is unique within PDB
-	</pre>
+	 * Handler for
+	 * HEADER Record Format
+	 * <pre>
+	 * COLUMNS        DATA TYPE       FIELD           DEFINITION
+	 * ----------------------------------------------------------------------------------
+	 * 1 -  6        Record name     "HEADER"
+	 * 11 - 50        String(40)      classification  Classifies the molecule(s)
+	 * 51 - 59        Date            depDate         Deposition date.  This is the date
+	 * the coordinates were received by
+	 * the PDB
+	 * 63 - 66        IDcode          idCode          This identifier is unique within PDB
+	 * </pre>
 	 */
 	private void pdb_HEADER_Handler(String line) {
 
@@ -829,12 +829,12 @@ public class PDBFileParser  {
 	 * Handler for
 	 * TITLE Record Format
 	 * <pre>
-	 COLUMNS        DATA TYPE       FIELD          DEFINITION
-	 ----------------------------------------------------------------------------------
-	 1 -  6        Record name     "TITLE "
-	 9 - 10        Continuation    continuation   Allows concatenation of multiple
-	 records.
-	 11 - 70        String          title          Title of the experiment.
+	 * COLUMNS        DATA TYPE       FIELD          DEFINITION
+	 * ----------------------------------------------------------------------------------
+	 * 1 -  6        Record name     "TITLE "
+	 * 9 - 10        Continuation    continuation   Allows concatenation of multiple
+	 * records.
+	 * 11 - 70        String          title          Title of the experiment.
 	 * </pre>
 	 *
 	 */
@@ -1389,25 +1389,25 @@ public class PDBFileParser  {
 	/**
 	 * Handler for
 	 * EXPDTA Record Format
-	<pre>
-	 COLUMNS       DATA TYPE      FIELD         DEFINITION
-	 -------------------------------------------------------------------------------
-	 1 -  6       Record name    "EXPDTA"
-	 9 - 10       Continuation   continuation  Allows concatenation of multiple
-	 records.
-	 11 - 70       SList          technique     The experimental technique(s) with
-	 optional comment describing the
-	 sample or experiment.
-
-	 allowed techniques are:
-	 ELECTRON DIFFRACTION
-	 FIBER DIFFRACTION
-	 FLUORESCENCE TRANSFER
-	 NEUTRON DIFFRACTION
-	 NMR
-	 THEORETICAL MODEL
-	 X-RAY DIFFRACTION
-	</pre>
+	 * <pre>
+	 * COLUMNS       DATA TYPE      FIELD         DEFINITION
+	 * -------------------------------------------------------------------------------
+	 * 1 -  6       Record name    "EXPDTA"
+	 * 9 - 10       Continuation   continuation  Allows concatenation of multiple
+	 * records.
+	 * 11 - 70       SList          technique     The experimental technique(s) with
+	 * optional comment describing the
+	 * sample or experiment.
+	 *
+	 * allowed techniques are:
+	 * ELECTRON DIFFRACTION
+	 * FIBER DIFFRACTION
+	 * FLUORESCENCE TRANSFER
+	 * NEUTRON DIFFRACTION
+	 * NMR
+	 * THEORETICAL MODEL
+	 * X-RAY DIFFRACTION
+	 * </pre>
 	 */
 	private void pdb_EXPDTA_Handler(String line) {
 
@@ -1989,28 +1989,28 @@ public class PDBFileParser  {
 
 	/**
 	 * Handler for CONECT Record Format
-	<pre>
-	 COLUMNS         DATA TYPE        FIELD           DEFINITION
-	 ---------------------------------------------------------------------------------
-	 1 -  6         Record name      "CONECT"
-	 7 - 11         Integer          serial          Atom serial number
-	 12 - 16         Integer          serial          Serial number of bonded atom
-	 17 - 21         Integer          serial          Serial number of bonded atom
-	 22 - 26         Integer          serial          Serial number of bonded atom
-	 27 - 31         Integer          serial          Serial number of bonded atom
-	 32 - 36         Integer          serial          Serial number of hydrogen bonded
-	 atom
-	 37 - 41         Integer          serial          Serial number of hydrogen bonded
-	 atom
-	 42 - 46         Integer          serial          Serial number of salt bridged
-	 atom
-	 47 - 51         Integer          serial          Serial number of hydrogen bonded
-	 atom
-	 52 - 56         Integer          serial          Serial number of hydrogen bonded
-	 atom
-	 57 - 61         Integer          serial          Serial number of salt bridged
-	 atom
-	 </pre>
+	 * <pre>
+	 * COLUMNS         DATA TYPE        FIELD           DEFINITION
+	 * ---------------------------------------------------------------------------------
+	 * 1 -  6         Record name      "CONECT"
+	 * 7 - 11         Integer          serial          Atom serial number
+	 * 12 - 16         Integer          serial          Serial number of bonded atom
+	 * 17 - 21         Integer          serial          Serial number of bonded atom
+	 * 22 - 26         Integer          serial          Serial number of bonded atom
+	 * 27 - 31         Integer          serial          Serial number of bonded atom
+	 * 32 - 36         Integer          serial          Serial number of hydrogen bonded
+	 * atom
+	 * 37 - 41         Integer          serial          Serial number of hydrogen bonded
+	 * atom
+	 * 42 - 46         Integer          serial          Serial number of salt bridged
+	 * atom
+	 * 47 - 51         Integer          serial          Serial number of hydrogen bonded
+	 * atom
+	 * 52 - 56         Integer          serial          Serial number of hydrogen bonded
+	 * atom
+	 * 57 - 61         Integer          serial          Serial number of salt bridged
+	 * atom
+	 * </pre>
 	 */
 	private void pdb_CONECT_Handler(String line) {
 
@@ -2163,20 +2163,20 @@ public class PDBFileParser  {
 	 * Process the disulfide bond info provided by an SSBOND record
 	 *
 	 * <pre>
-	COLUMNS        DATA TYPE       FIELD         DEFINITION
-	-------------------------------------------------------------------
-	 1 -  6        Record name     "SSBOND"
-	 8 - 10        Integer         serNum       Serial number.
-	12 - 14        LString(3)      "CYS"        Residue name.
-	16             Character       chainID1     Chain identifier.
-	18 - 21        Integer         seqNum1      Residue sequence number.
-	22             AChar           icode1       Insertion code.
-	26 - 28        LString(3)      "CYS"        Residue name.
-	30             Character       chainID2     Chain identifier.
-	32 - 35        Integer         seqNum2      Residue sequence number.
-	36             AChar           icode2       Insertion code.
-	60 - 65        SymOP           sym1         Symmetry oper for 1st resid
-	67 - 72        SymOP           sym2         Symmetry oper for 2nd resid
+	 * COLUMNS        DATA TYPE       FIELD         DEFINITION
+	 * -------------------------------------------------------------------
+	 * 1 -  6        Record name     "SSBOND"
+	 * 8 - 10        Integer         serNum       Serial number.
+	 * 12 - 14        LString(3)      "CYS"        Residue name.
+	 * 16             Character       chainID1     Chain identifier.
+	 * 18 - 21        Integer         seqNum1      Residue sequence number.
+	 * 22             AChar           icode1       Insertion code.
+	 * 26 - 28        LString(3)      "CYS"        Residue name.
+	 * 30             Character       chainID2     Chain identifier.
+	 * 32 - 35        Integer         seqNum2      Residue sequence number.
+	 * 36             AChar           icode2       Insertion code.
+	 * 60 - 65        SymOP           sym1         Symmetry oper for 1st resid
+	 * 67 - 72        SymOP           sym2         Symmetry oper for 2nd resid
 	 * </pre>
 	 */
 	private void pdb_SSBOND_Handler(String line){
@@ -2724,7 +2724,8 @@ public class PDBFileParser  {
 
 	}
 
-	/**Parse KEYWODS record of the PDB file.<br>
+	/**
+	 * Parse KEYWODS record of the PDB file.<br>
 	 * A keyword may be split over two lines. whether a keyword ends by the end
 	 * of a line or it is aplit over two lines, a <code>space</code> is added
 	 * between the 2 lines's contents, unless the first line ends in

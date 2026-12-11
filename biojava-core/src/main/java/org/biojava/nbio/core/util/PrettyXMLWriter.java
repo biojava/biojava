@@ -52,8 +52,8 @@ public class PrettyXMLWriter implements XMLWriter {
 
 	/**
 	 * Declare a namespace for current and following elements
-	 * 'prefixHint' is ignored entirely in this implementation	
-	 * 
+	 * 'prefixHint' is ignored entirely in this implementation
+	 *
 	 */
 	@Override
 	public void declareNamespace(String nsURI, String prefixHint)

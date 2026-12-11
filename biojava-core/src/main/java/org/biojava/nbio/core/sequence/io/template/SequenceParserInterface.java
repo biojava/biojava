@@ -27,7 +27,7 @@ import java.io.IOException;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public interface SequenceParserInterface {
 	/**

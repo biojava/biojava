@@ -31,7 +31,8 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 
-/** an iterator over all atoms of a structure / group.
+/**
+ * an iterator over all atoms of a structure / group.
  * @author Andreas Prlic
  * @since 1.4
  * @version %I% %G%
@@ -77,7 +78,8 @@ public class AtomIterator implements Iterator<Atom> {
 			group = null ;
 	}
 
-	/** Get the  chain that contains the current atom.
+	/**
+	 * Get the  chain that contains the current atom.
 	 *
 	 * @return a Chain object
 	 */
@@ -86,7 +88,8 @@ public class AtomIterator implements Iterator<Atom> {
 	}
 
 
-	/** Get the model number of the model containing the current atom.
+	/**
+	 * Get the model number of the model containing the current atom.
 	 *
 	 * @return the number of the model
 	 */
@@ -105,9 +108,10 @@ public class AtomIterator implements Iterator<Atom> {
 		groupiter = null ;
 	}
 
-	/** Is there a next atom ?
+	/**
+	 * Is there a next atom ?
 	 * @return true if there is an atom after the current one
-	 * */
+	 */
 	@Override
 	public boolean hasNext() {
 
@@ -139,7 +143,8 @@ public class AtomIterator implements Iterator<Atom> {
 		return false ;
 	}
 
-	/** Return next atom.
+	/**
+	 * Return next atom.
 	 *
 	 * @return the next Atom
 	 * @throws NoSuchElementException if there is no atom after the current one

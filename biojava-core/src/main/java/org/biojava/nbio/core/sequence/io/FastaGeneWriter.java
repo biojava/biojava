@@ -35,7 +35,7 @@ import java.util.Collection;
  * A Gene sequence has a Positive or Negative Strand where we want to write out to a stream the 5 to 3 prime version.
  * It is also an option to write out the gene sequence where the exon regions are upper case
  * 6/22/2010 FastaWriter needs to be sequence aware to handle writing out a GeneSequence which is negative Strand with the proper sequence
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class FastaGeneWriter {
 
@@ -46,24 +46,24 @@ public class FastaGeneWriter {
 	Collection<GeneSequence> sequences;
 	FastaHeaderFormatInterface<GeneSequence, NucleotideCompound> headerFormat;
 	private int lineLength = 60;
-/**
- *
- * @param os
- * @param sequences
- * @param headerFormat
- * @param showExonUppercase
- */
+	/**
+	 *
+	 * @param os
+	 * @param sequences
+	 * @param headerFormat
+	 * @param showExonUppercase
+	 */
 	public FastaGeneWriter(OutputStream os, Collection<GeneSequence> sequences, FastaHeaderFormatInterface<GeneSequence, NucleotideCompound> headerFormat, boolean showExonUppercase) {
 		this(os, sequences, headerFormat, showExonUppercase, 60);
 	}
-/**
- *
- * @param os
- * @param sequences
- * @param headerFormat
- * @param showExonUppercase
- * @param lineLength
- */
+	/**
+	 *
+	 * @param os
+	 * @param sequences
+	 * @param headerFormat
+	 * @param showExonUppercase
+	 * @param lineLength
+	 */
 	public FastaGeneWriter(OutputStream os, Collection<GeneSequence> sequences, FastaHeaderFormatInterface<GeneSequence, NucleotideCompound> headerFormat, boolean showExonUppercase, int lineLength) {
 		this.os = os;
 		this.sequences = sequences;
@@ -71,10 +71,10 @@ public class FastaGeneWriter {
 		this.lineLength = lineLength;
 		this.showExonUppercase = showExonUppercase;
 	}
-/**
- *
- * @throws Exception
- */
+	/**
+	 *
+	 * @throws Exception
+	 */
 	public void process() throws Exception {
 		byte[] lineSep = System.getProperty("line.separator").getBytes();
 

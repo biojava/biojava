@@ -31,12 +31,12 @@ import java.util.Comparator;
 	public class CDSComparator implements Comparator<CDSSequence>, Serializable{
 	private static final long serialVersionUID = 1;
 
-/**
- * Used to sort two CDSSequences where Negative Strand makes it tough
- * @param o1
- * @param o2
- * @return val
- */
+		/**
+		 * Used to sort two CDSSequences where Negative Strand makes it tough
+		 * @param o1
+		 * @param o2
+		 * @return val
+		 */
 		@Override
 		public int compare(CDSSequence o1, CDSSequence o2) {
 			if(o1.getStrand() != o2.getStrand()){

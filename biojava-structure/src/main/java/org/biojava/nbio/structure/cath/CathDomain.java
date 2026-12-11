@@ -420,7 +420,7 @@ public class CathDomain implements Serializable, StructureIdentifier {
 
 	/**
 	 * Returns the chains this domain is defined over; contains more than 1 element only if this domains is a multi-chain domain.
-	 * @throws StructureException 
+	 * @throws StructureException
 	 */
 	public Set<String> getChains() throws StructureException {
 		Set<String> chains = new HashSet<>();

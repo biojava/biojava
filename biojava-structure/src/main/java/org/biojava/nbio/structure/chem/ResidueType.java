@@ -82,7 +82,8 @@ public enum ResidueType implements Serializable {
      */
     public final String chem_comp_type;
 
-    /** Get ResidueType by chem_comp_type
+    /**
+     * Get ResidueType by chem_comp_type
      *
      * @param chem_comp_type e.g. L-peptide linking
      * @return

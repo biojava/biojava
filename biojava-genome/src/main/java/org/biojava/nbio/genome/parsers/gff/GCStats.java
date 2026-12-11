@@ -26,7 +26,7 @@ import java.util.Collection;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class GCStats {
 

@@ -41,7 +41,7 @@ import java.io.Serializable;
  *  <i>Introduction to Programming in Java: An Interdisciplinary Approach</i> by Robert Sedgewick and Kevin Wayne.
  *
  *
- **/
+ */
 
 public class SparseSquareMatrix implements Serializable {
 	/**
@@ -52,7 +52,8 @@ public class SparseSquareMatrix implements Serializable {
 	private final int N;           // N-by-N matrix
 	private SparseVector[] rows;   // the rows, each row is a sparse vector
 
-	/** initialize an N-by-N matrix of all 0s
+	/**
+	 * initialize an N-by-N matrix of all 0s
 	 *
 	 * @param N - size
 	 */
@@ -64,7 +65,8 @@ public class SparseSquareMatrix implements Serializable {
 			rows[i] = new SparseVector(N);
 	}
 
-	/** set A[i][j] = value
+	/**
+	 * set A[i][j] = value
 	 *
 	 * @param i
 	 * @param j
@@ -78,7 +80,8 @@ public class SparseSquareMatrix implements Serializable {
 		rows[i].put(j, value);
 	}
 
-	/** access a value at i,j
+	/**
+	 * access a value at i,j
 	 *
 	 * @param i
 	 * @param j
@@ -92,7 +95,8 @@ public class SparseSquareMatrix implements Serializable {
 		return rows[i].get(j);
 	}
 
-	/**  return the number of nonzero entries (not the most efficient implementation)
+	/**
+	 * return the number of nonzero entries (not the most efficient implementation)
 	 *
 	 * @return
 	 */
@@ -125,7 +129,8 @@ public class SparseSquareMatrix implements Serializable {
 		return b;
 	}
 
-	/** return C = A + B
+	/**
+	 * return C = A + B
 	 *
 	 * @param B
 	 * @return

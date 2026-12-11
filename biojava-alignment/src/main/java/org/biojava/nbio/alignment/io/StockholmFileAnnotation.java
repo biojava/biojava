@@ -41,7 +41,8 @@ public class StockholmFileAnnotation {
 		private String refMedline;//TODO 8 digits
 		private CharSequence refTitle;//on several lines
 		private CharSequence refAuthor;//TODO comma-separated, semicolon terminated list;
-		/**<b>TODO to be formatted later on.</b><br>
+		/**
+		 * <b>TODO to be formatted later on.</b><br>
 		 * RL  Journal abbreviation year;volume:page-page.<br>
 		 * RL   Virus Genes 1997;14:163-165.<br>
 		 * RL   J Mol Biol 1994;242:309-320.
@@ -299,7 +300,8 @@ public class StockholmFileAnnotation {
 		}
 	}
 
-	/**Not always 2.<br>
+	/**
+	 * Not always 2.<br>
 	 * It may undergo further change.
 	 * @return
 	 */
@@ -311,7 +313,8 @@ public class StockholmFileAnnotation {
 		this.gatheringThreshs = stringToFloats(gatheringThresh);
 	}
 
-	/**Not always 2.<br>
+	/**
+	 * Not always 2.<br>
 	 * It may undergo further change.
 	 * @return
 	 */
@@ -324,7 +327,8 @@ public class StockholmFileAnnotation {
 	}
 
 
-	/**Not always 2.<br>
+	/**
+	 * Not always 2.<br>
 	 * It may undergo further change.
 	 * @return
 	 */

@@ -29,17 +29,18 @@ import org.biojava.nbio.structure.domain.pdp.*;
 import java.util.List;
 
 
-/** Protein Domain Parser is a an algorithm that attempts at assigning domains for 3D protein structures.
+/**
+ * Protein Domain Parser is a an algorithm that attempts at assigning domains for 3D protein structures.
  * Since domains in proteins are difficult to define, results detected by automated algorithms have to be taken with a grain of salt.
  *
  *   see<pre>
-J Mol Biol. 2004 Jun 4;339(3):647-78.
-
-Toward consistent assignment of structural domains in proteins.
-
-Veretnik S, Bourne PE, Alexandrov NN, Shindyalov IN.
-</pre>
-
+ * J Mol Biol. 2004 Jun 4;339(3):647-78.
+ *
+ * Toward consistent assignment of structural domains in proteins.
+ *
+ * Veretnik S, Bourne PE, Alexandrov NN, Shindyalov IN.
+ * </pre>
+ *
  * This implementation is based on a Java port of the PDP algorithm, as described in:
  *
  *
@@ -49,14 +50,16 @@ Veretnik S, Bourne PE, Alexandrov NN, Shindyalov IN.
 public class LocalProteinDomainParser {
 
 
-	/** make sure this class can only get accessed via the static method calls
+	/**
+	 * make sure this class can only get accessed via the static method calls
 	 *
 	 */
 	private LocalProteinDomainParser(){
 
 	}
 
-	/** Suggest domains for a protein structure
+	/**
+	 * Suggest domains for a protein structure
 	 *
 	 * @param s the protein structure
 	 * @return a list of possible domains
@@ -70,7 +73,8 @@ public class LocalProteinDomainParser {
 	}
 
 
-	/** Suggest domains for a set of Calpha atoms
+	/**
+	 * Suggest domains for a set of Calpha atoms
 	 *
 	 * @param ca an array of Calpha atoms
 	 * @return a list of possible domains

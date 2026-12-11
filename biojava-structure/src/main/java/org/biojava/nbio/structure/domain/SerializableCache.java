@@ -29,7 +29,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-/** A class that provides all that is necessary to create a Serializable Cache
+/**
+ * A class that provides all that is necessary to create a Serializable Cache
  *
  * @author Andreas Prlic
  *
@@ -46,7 +47,8 @@ public class SerializableCache <K,V>{
 	protected Map<K,V> serializedCache ;
 
 
-	/** set cacheFileName to null to disable caching
+	/**
+	 * set cacheFileName to null to disable caching
 	 *
 	 * @param cacheFileName
 	 */
@@ -63,7 +65,8 @@ public class SerializableCache <K,V>{
 		return ( serializedCache != null );
 	}
 
-	/** This will not cache null values.
+	/**
+	 * This will not cache null values.
 	 *  Null means not cached yet.
 	 *  If you want to cache "no data exists" use e.g. empty collections to represent this.
 	 *

@@ -491,12 +491,12 @@ public class UncompressInputStream extends FilterInputStream {
 	}
 
 	/**
-	* Read an input stream and uncompress it to an output stream.
-	* @param in the incoming InputStream. It is NOT closed.
-	* @param out the destination OutputStream. It is NOT closed.
-	* @return number of bytes sent to the output stream
-	* @throws IOException for any error
-	*/
+	 * Read an input stream and uncompress it to an output stream.
+	 * @param in the incoming InputStream. It is NOT closed.
+	 * @param out the destination OutputStream. It is NOT closed.
+	 * @return number of bytes sent to the output stream
+	 * @throws IOException for any error
+	 */
 	public static long uncompress(InputStream in, OutputStream out)
 		throws IOException {
 		UncompressInputStream ucis = new UncompressInputStream(in);

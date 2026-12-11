@@ -104,7 +104,7 @@ public class SequenceTools {
 	 * This method does not attempt to create an RNASequence.
 	 * <p>
 	 * Also, a sequence such as 'ATCGTA' which is both a
-	 * peptide sequence and a DNA sequence, will always be returned 
+	 * peptide sequence and a DNA sequence, will always be returned
 	 * as a DNA sequence.
 	 * </p>
 	 * <p>
@@ -126,7 +126,8 @@ public class SequenceTools {
 
 	}
 
-	/** A method to check whether an array of sequences contains at least two sequences having an equal length.
+	/**
+	 * A method to check whether an array of sequences contains at least two sequences having an equal length.
 	 *
 	 * @param sequences the array of {@link org.biojava.nbio.core.sequence.ProteinSequence} sequences
 	 * @return true if any two sequences are of an equal length

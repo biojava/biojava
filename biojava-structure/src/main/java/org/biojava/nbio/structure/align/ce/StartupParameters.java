@@ -232,7 +232,8 @@ public class StartupParameters {
 	public boolean isOutputPDB() {
 		return printPDB;
 	}
-	/** When writing the results to a file, don;t write as XML but write aligned PDB file
+	/**
+	 * When writing the results to a file, don;t write as XML but write aligned PDB file
 	 *
 	 * @param printPDB flag to print aligned PDB
 	 */

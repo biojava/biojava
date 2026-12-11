@@ -49,7 +49,7 @@ public class InsdcParser {
 
 	private final DataSource dataSource;
 
-		/**
+	/**
 	 * parse a location. if group(1) is null than the feature is on the positive
 	 * strand, group(2) start position, group(3) end position.
 	 */

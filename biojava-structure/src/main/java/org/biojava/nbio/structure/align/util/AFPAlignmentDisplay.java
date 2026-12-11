@@ -440,7 +440,8 @@ public class AFPAlignmentDisplay
 		return GuiWrapper.getAlignedStructure(arr1,arr2);
 	}
 
-	/** get the block number for an aligned position
+	/**
+	 * get the block number for an aligned position
 	 *
 	 * @param afpChain
 	 * @param aligPos

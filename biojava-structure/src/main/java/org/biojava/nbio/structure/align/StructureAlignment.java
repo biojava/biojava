@@ -28,7 +28,8 @@ import org.biojava.nbio.structure.align.model.AFPChain;
 
 public interface StructureAlignment {
 
-	/** Run an alignment while specifying the atoms to be aligned. Will used default parameters for the algorithm.
+	/**
+	 * Run an alignment while specifying the atoms to be aligned. Will used default parameters for the algorithm.
 	 *
 	 * @param ca1
 	 * @param ca2
@@ -37,7 +38,8 @@ public interface StructureAlignment {
 	 */
 	public AFPChain align(Atom[] ca1, Atom[] ca2) throws StructureException;
 
-	/** run an alignment and also send a bean containing the parameters.
+	/**
+	 * run an alignment and also send a bean containing the parameters.
 	 *
 	 * @param ca1
 	 * @param ca2
@@ -47,25 +49,29 @@ public interface StructureAlignment {
 	 */
 	public AFPChain align(Atom[] ca1, Atom[] ca2, Object params) throws StructureException;
 
-	/** Return the paramers for this algorithm.
+	/**
+	 * Return the paramers for this algorithm.
 	 *
 	 * @return The returned object will be a Java bean.
 	 */
 	public ConfigStrucAligParams getParameters();
 
-	/** Set the default parameters for this algorithm to use
+	/**
+	 * Set the default parameters for this algorithm to use
 	 *
 	 * @param parameters
 	 */
 	public void setParameters(ConfigStrucAligParams parameters);
 
-	/** Get the name of the Algorithm
+	/**
+	 * Get the name of the Algorithm
 	 *
 	 * @return the name of the algorithm
 	 */
 	public String getAlgorithmName();
 
-	/** Get the Version information for this Algorithm.
+	/**
+	 * Get the Version information for this Algorithm.
 	 *
 	 * @return the version of the algorithm
 	 */

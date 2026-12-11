@@ -43,7 +43,7 @@ public class ParseGO {
 
 	/**
 	 * Parses Biosapiens OBO file and logs name/description at INFO level
-	 * 
+	 *
 	 * @param args
 	 */
 	public static void main(String[] args) {

@@ -257,7 +257,8 @@ public class EntityInfo implements Serializable {
 		return null;
 	}
 
-	/** get the ID used by Hibernate
+	/**
+	 * get the ID used by Hibernate
 	 *
 	 * @return the ID used by Hibernate
 	 */
@@ -265,7 +266,8 @@ public class EntityInfo implements Serializable {
 		return id;
 	}
 
-	/** set the ID used by Hibernate
+	/**
+	 * set the ID used by Hibernate
 	 *
 	 * @param id
 	 */
@@ -832,10 +834,10 @@ public class EntityInfo implements Serializable {
 		return new ArrayList<>(firstModelChains.values());
 	}
 
-	 /**
-	  * Add new Chain to this EntityInfo
-	  * @param chain
-	  */
+	/**
+	 * Add new Chain to this EntityInfo
+	 * @param chain
+	 */
 	public void addChain(Chain chain){
 		this.chains.add(chain);
 	}

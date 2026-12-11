@@ -91,7 +91,7 @@ public class SubunitCluster {
 
 	/**
 	 * A letter that is assigned to this cluster in stoichiometry.
-	*/
+	 */
 	private String alpha = "";
 
 	/**

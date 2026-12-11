@@ -57,7 +57,7 @@ public abstract class AbstractAnnotation
 	 */
 	private static final long serialVersionUID = 2753449055959952873L;
 
-/**
+	/**
 	 * Implement this to return the Map delegate. Modifying this return value will
 	 * modify the properties associated with this annotation.
 	 *

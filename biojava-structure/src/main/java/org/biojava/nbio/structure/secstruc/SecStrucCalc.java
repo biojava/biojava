@@ -88,7 +88,7 @@ public class SecStrucCalc {
 	 * <pre>
 	 *      f  *  q1 *   q2  *  scale
 	 * Q = -332 * 0.42 * 0.20 * 1000.0
-	 *</pre>
+	 * </pre>
 	 *
 	 * q1 and q2 are partial charges which are placed on the C,O
 	 * (+q1,-q1) and N,H (-q2,+q2)

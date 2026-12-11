@@ -128,7 +128,8 @@ public class OboFileParser {
 		return listeners;
 	}
 
-	/** parse an ontology file
+	/**
+	 * parse an ontology file
 	 *
 	 * @param oboFile
 	 * @throws IOException
@@ -231,7 +232,8 @@ public class OboFileParser {
 		return false;
 	}
 
-	/** parse the Synonym String from the Term.
+	/**
+	 * parse the Synonym String from the Term.
 	 * value can be:
 	 * <pre>"ca_bind" RELATED [uniprot:curation]</pre>
 	 * @param value

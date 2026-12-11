@@ -60,7 +60,7 @@ public final class StandardAminoAcid {
 	 * This parses the resource
 	 * <code>{@value #STANDARD_AMINOS_FILE}</code>
 	 * and builds a basic set of amino acids.
-	 *</p>
+	 * </p>
 	 * @author Tamas Horvath provided the standard amino acids
 	 */
 	static {
@@ -98,7 +98,8 @@ public final class StandardAminoAcid {
 		}
 	}
 
-	/** get a standard amino acid.
+	/**
+	 * get a standard amino acid.
 	 *
 	 * @param name the 3- or 1-letter representation of the amino acid.
 	 * @return the amino acids, or null if the name can not be matched

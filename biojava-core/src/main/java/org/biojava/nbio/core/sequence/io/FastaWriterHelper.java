@@ -39,7 +39,7 @@ import java.util.Collection;
 
 /**
  * The class that should be used to write out fasta file of a sequence collection
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class FastaWriterHelper {
 
@@ -78,7 +78,7 @@ public class FastaWriterHelper {
 
 	}
 
-		/**
+	/**
 	 * Write a collection of GeneSequences to a file where if the gene is negative strand it will flip and complement the sequence
 	 * @param file
 	 * @param geneSequences

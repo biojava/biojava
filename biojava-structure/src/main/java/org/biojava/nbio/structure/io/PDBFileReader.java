@@ -38,7 +38,7 @@ import java.io.InputStream;
  * <li> Parameters can be set using the {@link #setFileParsingParameters(FileParsingParameters)}</li>
  * </ul>
  *
- *<h2>Example</h2>
+ * <h2>Example</h2>
  * <p>
  * Q: How can I get a Structure object from a PDB file?
  * <p>

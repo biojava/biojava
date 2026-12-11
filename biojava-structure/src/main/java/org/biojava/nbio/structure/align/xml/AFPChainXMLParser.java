@@ -53,7 +53,8 @@ public class AFPChainXMLParser
 	private static final Logger logger = LoggerFactory.getLogger(AFPChainXMLParser.class);
 	public static final String DEFAULT_ALGORITHM_NAME = "jFatCat_rigid";
 
-	/** new utility method that checks that the order of the pair in the XML alignment is correct and flips the direction if needed
+	/**
+	 * new utility method that checks that the order of the pair in the XML alignment is correct and flips the direction if needed
 	 *
 	 * @param xml
 	 * @param name1
@@ -101,7 +102,8 @@ public class AFPChainXMLParser
 		return null;
 	}
 
-	/** returns true if the alignment XML contains an error message
+	/**
+	 * returns true if the alignment XML contains an error message
 	 *
 	 * @param xml
 	 * @return flag if there was an Error while processing the alignment.
@@ -116,7 +118,8 @@ public class AFPChainXMLParser
 
 	}
 
-	/** Takes an XML representation of the alignment and flips the positions of name1 and name2
+	/**
+	 * Takes an XML representation of the alignment and flips the positions of name1 and name2
 	 *
 	 * @param xml String representing the alignment
 	 * @return XML representation of the flipped alignment
@@ -137,7 +140,8 @@ public class AFPChainXMLParser
 	}
 
 
-	/**  replace the PDB res nums with atom positions:
+	/**
+	 * replace the PDB res nums with atom positions:
 	 *
 	 * @param afpChain
 	 * @param ca1
@@ -488,7 +492,8 @@ public class AFPChainXMLParser
 
 	}
 
-	/** get the position of PDB residue nr X in the ato marray
+	/**
+	 * get the position of PDB residue nr X in the ato marray
 	 *
 	 * @param pdbresnum pdbresidue number
 	 * @param authId chain name

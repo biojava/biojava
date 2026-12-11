@@ -26,7 +26,8 @@ package org.biojava.nbio.structure.scop;
 
 import java.io.Serializable;
 
-/** The various categories provided by SCOP.
+/**
+ * The various categories provided by SCOP.
  *
  * The SCOP node types are 'cl' (Class),
  * 'cf' (Fold), 'sf' (Superfamily), 'fa' (Family), 'dm' (Domain),

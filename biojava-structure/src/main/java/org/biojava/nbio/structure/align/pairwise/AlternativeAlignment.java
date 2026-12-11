@@ -109,7 +109,8 @@ public class AlternativeAlignment implements Serializable{
 
 
 
-	/** print the idx positions of this alignment
+	/**
+	 * print the idx positions of this alignment
 	 *
 	 * @return a String representation
 	 */
@@ -133,7 +134,8 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 
-	/** get the number of the cluster this alignment belongs to
+	/**
+	 * get the number of the cluster this alignment belongs to
 	 *
 	 * @return an int giving the number of the cluster
 	 */
@@ -143,7 +145,8 @@ public class AlternativeAlignment implements Serializable{
 
 
 
-	/** set the number of the cluster this alignment belongs to.
+	/**
+	 * set the number of the cluster this alignment belongs to.
 	 * All alignments in a cluster are quite similar.
 	 *
 	 * @param cluster the number of the cluster
@@ -159,7 +162,8 @@ public class AlternativeAlignment implements Serializable{
 		return rms;
 	}
 
-	/** the rms in the structurally equivalent regions
+	/**
+	 * the rms in the structurally equivalent regions
 	 *
 	 * @param rms
 	 */
@@ -167,7 +171,8 @@ public class AlternativeAlignment implements Serializable{
 		this.rms = rms;
 	}
 
-	/** the alignment score
+	/**
+	 * the alignment score
 	 *
 	 * @return the score of this alignment
 	 */
@@ -180,7 +185,8 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 
-	/** return the number of gaps in this alignment
+	/**
+	 * return the number of gaps in this alignment
 	 *
 	 * @return the number of Gaps
 	 */
@@ -188,7 +194,8 @@ public class AlternativeAlignment implements Serializable{
 		return gaps0;
 	}
 
-	/** returns the number of euqivalent residues in this alignment
+	/**
+	 * returns the number of euqivalent residues in this alignment
 	 *
 	 * @return the number of equivalent residues
 	 */
@@ -196,7 +203,8 @@ public class AlternativeAlignment implements Serializable{
 		return eqr0 ;
 	}
 
-	/** the positions of the structure equivalent positions in atom set 1
+	/**
+	 * the positions of the structure equivalent positions in atom set 1
 	 *
 	 * @return the array of the positions
 	 */
@@ -204,7 +212,8 @@ public class AlternativeAlignment implements Serializable{
 		return idx1;
 	}
 
-	/** the positions of the structure equivalent atoms in atom set 2
+	/**
+	 * the positions of the structure equivalent atoms in atom set 2
 	 *
 	 * @return the array of the positions
 	 */
@@ -220,7 +229,8 @@ public class AlternativeAlignment implements Serializable{
 		this.percId = percId;
 	}
 
-	/** Set apairs according to a seed position.
+	/**
+	 * Set apairs according to a seed position.
 	 *
 	 * @param l
 	 * @param i
@@ -237,7 +247,8 @@ public class AlternativeAlignment implements Serializable{
 		}
 	}
 
-	/** Set apairs according to a list of (i,j) tuples.
+	/**
+	 * Set apairs according to a list of (i,j) tuples.
 	 *
 	 * @param jf a JoingFragment
 	 */
@@ -260,7 +271,8 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 
-	/** returns the sequential number of this alternative alignment
+	/**
+	 * returns the sequential number of this alternative alignment
 	 *
 	 * @return the sequential number of this alternative alignment
 	 */
@@ -272,7 +284,8 @@ public class AlternativeAlignment implements Serializable{
 		this.fromia = fromia;
 	}
 
-	/** rotate and shift atoms with currentRotMatrix and current Tranmatrix
+	/**
+	 * rotate and shift atoms with currentRotMatrix and current Tranmatrix
 	 *
 	 * @param ca
 	 */
@@ -380,7 +393,8 @@ public class AlternativeAlignment implements Serializable{
 		return al;
 	}
 
-	/** Refinement procedure based on superposition and dynamic programming.
+	/**
+	 * Refinement procedure based on superposition and dynamic programming.
 	 * Performs an iterative refinement. Several methods apply such a procedure,
 	 * e.g. CE or ProSup. Here we additionally test for circular permutation,
 	 * which are in the same frame of superposition as the optimal alignment.
@@ -659,7 +673,8 @@ public class AlternativeAlignment implements Serializable{
 
 	}
 
-	/** Superimposes two molecules according to residue index list idx1 and idx2.
+	/**
+	 * Superimposes two molecules according to residue index list idx1 and idx2.
 	 *  Does not change the original coordinates.
 	 *  as an internal result the rotation matrix and shift vectors for are set
 	 *
@@ -699,7 +714,8 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 
-	/** returns the rotation matrix that needs to be applied to structure 2 to rotate on structure 1
+	/**
+	 * returns the rotation matrix that needs to be applied to structure 2 to rotate on structure 1
 	 *
 	 * @return the rotation Matrix
 	 */
@@ -707,7 +723,8 @@ public class AlternativeAlignment implements Serializable{
 		return currentRotMatrix;
 	}
 
-	/** returns the shift vector that has to be applied on structure to to shift on structure one
+	/**
+	 * returns the shift vector that has to be applied on structure to to shift on structure one
 	 *
 	 * @return the shift vector
 	 */
@@ -717,10 +734,11 @@ public class AlternativeAlignment implements Serializable{
 
 
 
-	/** calculates  scores for this alignment ( %id )
+	/**
+	 * calculates  scores for this alignment ( %id )
 	 * @param ca1 set of Atoms for molecule 1
 	 * @param ca2 set of Atoms for molecule 2
-
+	 *
 	 */
 	public void calcScores(Atom[] ca1, Atom[] ca2){
 		eqr0 = idx1.length;
@@ -743,7 +761,8 @@ public class AlternativeAlignment implements Serializable{
 
 
 
-	/** create an artifical Structure object that contains the two
+	/**
+	 * create an artifical Structure object that contains the two
 	 * structures superimposed onto each other. Each structure is in a separate model.
 	 * Model 1 is structure 1 and Model 2 is structure 2.
 	 *
@@ -772,7 +791,8 @@ public class AlternativeAlignment implements Serializable{
 
 	}
 
-	/** converts the alignment to a PDB file
+	/**
+	 * converts the alignment to a PDB file
 	 * each of the structures will be represented as a model.
 	 *
 	 *
@@ -790,7 +810,8 @@ public class AlternativeAlignment implements Serializable{
 
 
 
-	/** The distance matrix this alignment is based on
+	/**
+	 * The distance matrix this alignment is based on
 	 *
 	 * @return a Matrix object.
 	 */
@@ -800,7 +821,8 @@ public class AlternativeAlignment implements Serializable{
 
 
 
-	/** The distance matrix this alignment is based on
+	/**
+	 * The distance matrix this alignment is based on
 	 *
 	 * @param distanceMatrix
 	 */

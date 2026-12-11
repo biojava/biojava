@@ -25,7 +25,8 @@ import org.biojava.nbio.structure.align.util.ConfigurationException;
 public interface UserArgumentProcessor {
 
 
-	/** Process user arguments that have been provided from the command line
+	/**
+	 * Process user arguments that have been provided from the command line
 	 *
 	 * @param argv
 	 */

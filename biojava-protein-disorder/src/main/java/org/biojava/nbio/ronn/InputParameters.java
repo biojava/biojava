@@ -36,7 +36,7 @@ import java.io.*;
  * @author Peter Troshin
  * @version 1.0
  * @since 3.0.2
-
+ *
  */
 final class InputParameters {
 	static final String inputKey = "-i=";

@@ -38,7 +38,7 @@ import java.util.List;
  *
  * If the user has a custom header with local data then they can create their own implementation
  * of a FastaHeaderParserInterface
- *<pre>
+ * <pre>
  * GenBank                           gi|gi-number|gb|accession|locus
  * ENA Data Library                  gi|gi-number|emb|accession|locus
  * DDBJ, DNA Database of Japan       gi|gi-number|dbj|accession|locus
@@ -53,8 +53,8 @@ import java.util.List;
  * General database identifier       gnl|database|identifier
  * NCBI Reference Sequence           ref|accession|locus
  * Local Sequence identifier         lcl|identifier
- *</pre>
- * @author Scooter Willis 
+ * </pre>
+ * @author Scooter Willis
  */
 public class GenericFastaHeaderParser<S extends AbstractSequence<C>, C extends Compound> implements SequenceHeaderParserInterface<S,C> {
 

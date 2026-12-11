@@ -239,7 +239,8 @@ public class FragmentJoiner {
 	}
 
 
-	/** this is probably useless
+	/**
+	 * this is probably useless
 	 *
 	 * @param ca1subset
 	 * @param ca2subset

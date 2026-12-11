@@ -32,7 +32,8 @@ import org.biojava.nbio.structure.align.model.AFPChain;
 
 import java.util.List;
 
-/** does post processing after alignment chaingin
+/**
+ * does post processing after alignment chaingin
  *
  * @author Andreas Prlic
  *
@@ -71,12 +72,12 @@ public class AFPPostProcessor
 
 	/**
 	 * in some special cases, there is no maginificent twists in the
-	final chaining result; however, their rmsd (original and after
-	optimizing) are very large. Therefore, a post-process is taken
-	to split the blocks further at the ralative bad connections (
-	with relative high distance variation)
-	to be tested:
-	  split or not according to optimized or initial chaining???
+	 * final chaining result; however, their rmsd (original and after
+	 * optimizing) are very large. Therefore, a post-process is taken
+	 * to split the blocks further at the ralative bad connections (
+	 * with relative high distance variation)
+	 * to be tested:
+	 * split or not according to optimized or initial chaining???
 	 */
 
 	private static void splitBlock(FatCatParameters params, AFPChain afpChain, Atom[] ca1, Atom[] ca2)
@@ -160,11 +161,11 @@ public class AFPPostProcessor
 
 	/**
 	 * remove the artifical small rigid-body superimpose in the middle
-	 clust the similar superimpositions (caused by the small flexible
-	 region, which is detected as a seperate rigid superimposing region by adding
-	 two twists before and after it(artifically!)
-	 one possible solution: allowing long enough loops in the chaining process,
-	 which however increase the calculation complexity
+	 * clust the similar superimpositions (caused by the small flexible
+	 * region, which is detected as a seperate rigid superimposing region by adding
+	 * two twists before and after it(artifically!)
+	 * one possible solution: allowing long enough loops in the chaining process,
+	 * which however increase the calculation complexity
 	 */
 	private static void deleteBlock(FatCatParameters params, AFPChain afpChain,Atom[] ca1, Atom[] ca2)
 	{
@@ -321,7 +322,7 @@ public class AFPPostProcessor
 
 
 	/**
-	return the rmsd of two blocks
+	 * return the rmsd of two blocks
 	 */
 	private static double combineRmsd(int b1, int b2, AFPChain afpChain,Atom[] ca1,Atom[] ca2)
 	{

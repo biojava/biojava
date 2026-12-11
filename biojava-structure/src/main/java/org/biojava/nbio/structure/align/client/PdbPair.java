@@ -28,7 +28,7 @@ import org.biojava.nbio.structure.StructureException;
 /**
  * A pair for structure alignment.
  * a pair is considered equal to another pair if their two respective tuple poles are equal either in their original or reversed order.
- * i.e. both <code>new PdbPair("1abc", "2abc").equals(new PdbPair("1abc", "2abc"))</code> and 
+ * i.e. both <code>new PdbPair("1abc", "2abc").equals(new PdbPair("1abc", "2abc"))</code> and
  * <code>new PdbPair("1abc", "2abc").equals(new PdbPair("2abc", "1abc"))</code> are <code>true</code>.
  * @author Andreas Prlic
  *

@@ -28,7 +28,7 @@ import java.io.Serializable;
 public class Cytoband implements Serializable, Comparable<Cytoband> {
 
 
-	 /**
+	/**
 	 *
 	 */
 	private static final long serialVersionUID = 2805976387404499650L;

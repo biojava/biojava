@@ -40,7 +40,8 @@ import org.biojava.nbio.structure.scop.*;
 
 import java.util.List;
 
-/** A class demonstrating the use of the SCOP parsing tools
+/**
+ * A class demonstrating the use of the SCOP parsing tools
  *
  * @author Andreas Prlic
  *
@@ -65,7 +66,8 @@ public class DemoSCOP
 		demo.alignSuperfamily();
 	}
 
-	/** Traverse throught the SCOP hierarchy
+	/**
+	 * Traverse throught the SCOP hierarchy
 	 *
 	 */
 	public void traverseHierarchy()
@@ -89,7 +91,8 @@ public class DemoSCOP
 
 	}
 
-	/** Get various categories
+	/**
+	 * Get various categories
 	 *
 	 */
 	public void getCategories(){

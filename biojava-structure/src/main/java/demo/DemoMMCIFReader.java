@@ -32,7 +32,8 @@ import org.biojava.nbio.structure.io.StructureFiletype;
 
 import java.util.List;
 
-/** An example of how to read MMcif files
+/**
+ * An example of how to read MMcif files
  *
  * @author Andreas Prlic
  *

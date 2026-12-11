@@ -201,7 +201,8 @@ public class AFPCalculator
 				Calc.atomsToPoints(catmp2));
 	}
 
-	/** get a continue subset of Atoms based by the starting position and the length
+	/**
+	 * get a continue subset of Atoms based by the starting position and the length
 	 *
 	 * @param caall
 	 * @param pos ... the start position

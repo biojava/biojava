@@ -36,7 +36,8 @@ import org.biojava.nbio.structure.align.util.AtomCache;
 import org.biojava.nbio.structure.align.xml.AFPChainXMLConverter;
 
 
-/** Example of how to run a structure alignment using the CE algorithm.
+/**
+ * Example of how to run a structure alignment using the CE algorithm.
  *
  * @author Andreas Prlic
  *

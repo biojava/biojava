@@ -28,7 +28,7 @@ public interface AAIndexProvider {
 
 	 /**
 	  * Gets a substitution matrix by its name. The matrices are defined in
-	    {@code}src/main/resources/matrices/AAINDEX.txt{@code}
+	  * {@code}src/main/resources/matrices/AAINDEX.txt{@code}
 	  * @param matrixName
 	  * @return The @{code}SubstitutionMatrix{@code} or null if not exists
 	  */

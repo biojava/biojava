@@ -36,7 +36,7 @@ import java.util.List;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class GeneIDXMLReader {
 

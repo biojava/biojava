@@ -179,7 +179,8 @@ public class ResidueNumber implements Serializable, Comparable<ResidueNumber>
 	}
 
 
-	/** Convert a string representation of a residue number to a residue number object.
+	/**
+	 * Convert a string representation of a residue number to a residue number object.
 	 * The string representation can be a integer followed by a character.
 	 *
 	 * @param pdb_code

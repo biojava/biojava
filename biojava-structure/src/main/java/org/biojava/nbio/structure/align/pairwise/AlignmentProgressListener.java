@@ -30,7 +30,8 @@ import java.awt.event.WindowEvent;
 import java.util.List;
 
 
-/** A class to listen to progress of the structure alignment calculations
+/**
+ * A class to listen to progress of the structure alignment calculations
  *
  * @author andreas
  *

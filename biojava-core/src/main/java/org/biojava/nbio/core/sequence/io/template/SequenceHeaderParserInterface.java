@@ -27,7 +27,7 @@ import org.biojava.nbio.core.sequence.template.Sequence;
 
 /**
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  * @param <C> the compound type
  * @param <S> the sequence type
  */

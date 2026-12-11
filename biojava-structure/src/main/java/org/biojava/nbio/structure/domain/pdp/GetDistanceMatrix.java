@@ -26,7 +26,8 @@ import org.biojava.nbio.structure.*;
 public class GetDistanceMatrix {
 
 
-	/** A set of Calpha atoms that are representing the protein
+	/**
+	 * A set of Calpha atoms that are representing the protein
 	 *
 	 * @param protein
 	 */

@@ -33,7 +33,8 @@ import org.biojava.nbio.structure.jama.Matrix;
 public class AFPChainFlipper {
 
 
-	/** Flip the position of name1 and name2 (as well as all underlying data) in an AFPChain.
+	/**
+	 * Flip the position of name1 and name2 (as well as all underlying data) in an AFPChain.
 	 * This is a utility function for AFPChainXMLParser.
 	 * You will have to call AFPCHainXMLParser.rebuildAFPChain in order to get twisted groups...
 	 *

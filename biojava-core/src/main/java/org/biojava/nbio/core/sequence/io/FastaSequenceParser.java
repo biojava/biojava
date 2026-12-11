@@ -28,7 +28,7 @@ import java.io.IOException;
 
 /**
  * Used to parse a stream of a fasta file to get the sequence
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class FastaSequenceParser implements SequenceParserInterface {
 

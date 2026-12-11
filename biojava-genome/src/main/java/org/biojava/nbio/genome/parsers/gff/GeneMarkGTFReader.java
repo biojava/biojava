@@ -30,7 +30,7 @@ import java.io.IOException;
 /**
  * http://www.bioperl.org/wiki/GTF
  * Read and write FeatureLists as GFF/GTF formatted files.
- *<br><br>
+ * <br><br>
  * The GFF moniker is applied to a variety of tab-delimited formats
  * that mock the notion of a standard. This class should parse most files
  * bearing at least a passing resemblance to any of the formats. You will, however, need

@@ -37,7 +37,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 
-/** A container to persist config to the file system
+/**
+ * A container to persist config to the file system
  *
  * @author Andreas Prlic
  *
@@ -288,7 +289,8 @@ public class UserConfiguration
 		this.obsoleteBehavior = obsoleteBehavior;
 	}
 
-	/** convert Configuration to an XML file so it can be serialized
+	/**
+	 * convert Configuration to an XML file so it can be serialized
 	 *
 	 * @param pw
 	 * @return XMLWriter
@@ -305,7 +307,8 @@ public class UserConfiguration
 			}
 
 
-	/** convert Configuration to an XML file so it can be serialized
+	/**
+	 * convert Configuration to an XML file so it can be serialized
 	 * add to an already existing xml file.
 	 *
 	 * @param xw the XML writer to use

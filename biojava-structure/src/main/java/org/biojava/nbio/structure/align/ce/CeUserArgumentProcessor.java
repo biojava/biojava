@@ -88,7 +88,8 @@ public class CeUserArgumentProcessor extends AbstractUserArgumentProcessor {
 			this.gapExtension = gapExtension;
 		}
 
-		/** CE specific parameter: set the Max gap size parameter G (during AFP extension). Default: 30
+		/**
+		 * CE specific parameter: set the Max gap size parameter G (during AFP extension). Default: 30
 		 *
 		 * @return the maximum gap size G parameter.
 		 */
@@ -96,7 +97,8 @@ public class CeUserArgumentProcessor extends AbstractUserArgumentProcessor {
 			return maxGapSize;
 		}
 
-		/** CE specific parameter: set the Max gap size parameter G (during AFP extension). Default: 30
+		/**
+		 * CE specific parameter: set the Max gap size parameter G (during AFP extension). Default: 30
 		 *
 		 * @param maxGapSize
 		 */
@@ -115,7 +117,8 @@ public class CeUserArgumentProcessor extends AbstractUserArgumentProcessor {
 		}
 
 
-		/**(jCE specific): maximum RMSD that shall be calculated for the alignment.
+		/**
+		 * (jCE specific): maximum RMSD that shall be calculated for the alignment.
 		 *
 		 * @return maxOptRMSD parameter
 		 */
@@ -123,7 +126,8 @@ public class CeUserArgumentProcessor extends AbstractUserArgumentProcessor {
 			return maxOptRMSD;
 		}
 
-		/** (jCE specific): maximum RMSD that shall be calculated for the alignment.
+		/**
+		 * (jCE specific): maximum RMSD that shall be calculated for the alignment.
 		 *
 		 * @param maxOptRMSD max RMSD to calculate
 		 */

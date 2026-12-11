@@ -39,16 +39,16 @@ import org.biojava.nbio.core.sequence.views.ReversedSequenceView;
 
 /**
  * RNASequence where RNACompoundSet are the allowed values
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 
 public class RNASequence extends AbstractSequence<NucleotideCompound> {
 
-		/**
-		 * Create a RNA sequence from a String
-		 * @param seqString
-		 * @throws CompoundNotFoundException
-		 */
+	/**
+	 * Create a RNA sequence from a String
+	 * @param seqString
+	 * @throws CompoundNotFoundException
+	 */
 	public RNASequence(String seqString) throws CompoundNotFoundException {
 		super(seqString, RNACompoundSet.getRNACompoundSet());
 	}

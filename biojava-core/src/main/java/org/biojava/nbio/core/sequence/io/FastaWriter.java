@@ -35,7 +35,7 @@ import java.util.Collection;
  * and that is used when writing to the stream. This behavior can be overwritten by implementing
  * a custom FastaHeaderFormatInterface.
  *
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class FastaWriter<S extends Sequence<?>, C extends Compound> {
 
@@ -45,12 +45,12 @@ public class FastaWriter<S extends Sequence<?>, C extends Compound> {
 	FastaHeaderFormatInterface<S, C> headerFormat;
 	private int lineLength = 60;
 	byte[] lineSep = System.getProperty("line.separator").getBytes();
-/**
- * Use default line length of 60
- * @param os
- * @param sequences
- * @param headerFormat
- */
+	/**
+	 * Use default line length of 60
+	 * @param os
+	 * @param sequences
+	 * @param headerFormat
+	 */
 	public FastaWriter(OutputStream os, Collection<S> sequences, FastaHeaderFormatInterface<S, C> headerFormat) {
 
 		this.os = os;
@@ -58,13 +58,13 @@ public class FastaWriter<S extends Sequence<?>, C extends Compound> {
 		this.headerFormat = headerFormat;
 	}
 
-/**
- * Set custom lineLength
- * @param os
- * @param sequences
- * @param headerFormat
- * @param lineLength
- */
+	/**
+	 * Set custom lineLength
+	 * @param os
+	 * @param sequences
+	 * @param headerFormat
+	 * @param lineLength
+	 */
 
 	public FastaWriter(OutputStream os, Collection<S> sequences, FastaHeaderFormatInterface<S, C> headerFormat, int lineLength) {
 		this.os = os;

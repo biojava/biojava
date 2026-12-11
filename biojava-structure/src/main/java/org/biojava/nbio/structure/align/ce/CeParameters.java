@@ -131,7 +131,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 		optimizeAlignment = true;
 	}
 
-	/** The window size to look at
+	/**
+	 * The window size to look at
 	 *
 	 * @return window size
 	 */
@@ -142,7 +143,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 		this.winSize = winSize;
 	}
 
-	/** RMSD Threshold
+	/**
+	 * RMSD Threshold
 	 *
 	 * @return RMSD threshold
 	 */
@@ -153,7 +155,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 		this.rmsdThr = rmsdThr;
 	}
 
-	/** RMSD threshold for joining of AFPs
+	/**
+	 * RMSD threshold for joining of AFPs
 	 *
 	 * @return rmsd threshold
 	 */
@@ -170,7 +173,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 	}
 
 
-	/** Set the scoring strategy to use. 0 is default CE scoring scheme. 1 uses
+	/**
+	 * Set the scoring strategy to use. 0 is default CE scoring scheme. 1 uses
 	 * Side chain orientation.
 	 *
 	 * @param scoringStrategy
@@ -182,7 +186,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 
 
 
-	/** Set the Max gap size parameter. Default 30. For unlimited gaps set to -1
+	/**
+	 * Set the Max gap size parameter. Default 30. For unlimited gaps set to -1
 	 *
 	 * @param maxGapSize
 	 */
@@ -190,7 +195,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 		this.maxGapSize = maxGapSize;
 	}
 
-	/** the Max gap size parameter G . default is 30, which was
+	/**
+	 * the Max gap size parameter G . default is 30, which was
 	 * described to obtained empirically in the CE paper.
 	 * the larger the max gap size, the longer the compute time,
 	 * but in same cases drastically improved results. Set to -1 for unlimited gap size.
@@ -275,7 +281,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 
 
 
-	/** set the maximum RMSD cutoff to be applied during alignment optimization. (default: 99 = unlimited)
+	/**
+	 * set the maximum RMSD cutoff to be applied during alignment optimization. (default: 99 = unlimited)
 	 *
 	 * @param param maxOptRMSD
 	 */
@@ -285,7 +292,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 		maxOptRMSD = param;
 	}
 
-	/** Returns the maximum RMSD cutoff to be applied during alignment optimization (default: 99 = unlimited)
+	/**
+	 * Returns the maximum RMSD cutoff to be applied during alignment optimization (default: 99 = unlimited)
 	 *
 	 * @return maxOptRMSD
 	 */
@@ -403,7 +411,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 	}
 
 
-	/** Sets the  substitution matrix to be used for influencing the alignment with sequence conservation information.
+	/**
+	 * Sets the  substitution matrix to be used for influencing the alignment with sequence conservation information.
 	 * Default: SDM matrix (Prlic et al 2000)
 	 * @return substitutionMatrix
 	 */
@@ -416,7 +425,8 @@ public class CeParameters implements ConfigStrucAligParams  {
 	}
 
 
-	/** Sets the  substitution matrix to be used for influencing the alignment with sequence conservation information.
+	/**
+	 * Sets the  substitution matrix to be used for influencing the alignment with sequence conservation information.
 	 * Default: SDM matrix (Prlic et al 2000)
 	 * @param substitutionMatrix
 	 */

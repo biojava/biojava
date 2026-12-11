@@ -34,7 +34,7 @@ import java.util.Map;
 
 /**
  * Utility to write each Fasta entry to a unique file
- * @author Scooter Willis 
+ * @author Scooter Willis
  */
 public class SplitFasta {
 

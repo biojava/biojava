@@ -57,7 +57,7 @@ public class FlatFileCache {
 
 	/**
 	 * The file is read and the bytes stored immediately.
-	 * <p> 
+	 * <p>
 	 * Once added, {@code fileToCache} can be modified or deleted and the cached values will not change.
 	 * @param key
 	 * @param fileToCache A readable file, of Integer.MAX bytes length or less.
@@ -108,7 +108,7 @@ public class FlatFileCache {
 	 * Gets the cached file as an InputStream.
 	 * Clients should check for null as the item might have expired in the  cache.
 	 * @param key
-	 * @return An {@code InputStream} or null. 
+	 * @return An {@code InputStream} or null.
 	 */
 	public  static InputStream getInputStream(String key){
 		//logger.debug("returning " + key + " from file cache (cache size: " + cache.size() + ")");

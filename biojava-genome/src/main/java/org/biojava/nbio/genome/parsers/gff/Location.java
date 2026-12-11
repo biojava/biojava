@@ -48,22 +48,22 @@ package org.biojava.nbio.genome.parsers.gff;
  * to convert a location from one strand to the other.
  * <br><br>
  * Additional points regarding the use of locations on opposite strands:
- *<br>
+ * <br>
  * (1) Opposite strand locations cannot be compared, eg isBefore() will
  * throw an exception.<br>
  * (2) Containment queries ( eg overlaps(), contains() ) also throw exceptions.
- *<br>
+ * <br>
  * (3) The plus() method will map a location to its positive strand equivalent; use it on both args
  * before calling, for example the intersection() method,
  * if your code needs to be indifferent to strand.
- *<br><br>
+ * <br><br>
  * Exceptions and how they are (typically) used:
- *<br>
+ * <br>
  * IllegalArgumentException - the location given as a parameter is not on the same strand as the location.
- *<br>
+ * <br>
  * IndexOutOfBoundsException - often means the operation caused the location to span the origin, ie
  * be partially on positive and partially on negative strand.
- *<br>
+ * <br>
  * @author Hanno Hinsch
  */
 public class Location implements Iterable<Location>
@@ -250,14 +250,14 @@ public class Location implements Iterable<Location>
 
 
 	/**
-	*  Return the union.
-	* <br>
-	*
+	 *  Return the union.
+	 * <br>
+	 *
 	 * @param other The location to join.
 	 * @return The union is a range that starts at the lesser of the two starting indices and ends at the
 	 * greater of the two ends.
 	 * @throws IllegalArgumentException Locations are on opposite strands.
-	*/
+	 */
 	public Location union( Location other )
 	{
 
@@ -350,14 +350,14 @@ public class Location implements Iterable<Location>
 	 * by an underlying LocIterator.
 	 * <br><br>
 	 * For example, given a location variable "loc":
-	 *<br>
-<pre>
-	//use window size of 3 and increment of +3
-	for( Location temp: loc.window( 3, 3 ))
-	{
-	//at each iteration, temp will be the location of the next 3 symbols
-	}
-</pre>
+	 * <br>
+	 * <pre>
+	 * //use window size of 3 and increment of +3
+	 * for( Location temp: loc.window( 3, 3 ))
+	 * {
+	 * //at each iteration, temp will be the location of the next 3 symbols
+	 * }
+	 * </pre>
 	 *
 	 * @param windowSize The number of symbols to get on each iteration.
 	 * @param increment The direction and number of symbols to advance at each iteration.
@@ -598,9 +598,9 @@ public class Location implements Iterable<Location>
 
 
 	/**
-	*   Return distance between this location and the other location.
-	*
-	*	Distance is defined only if both locations are on same strand.
+	 *   Return distance between this location and the other location.
+	 *
+	 *	Distance is defined only if both locations are on same strand.
 	 *
 	 * @param other The location to compare.
 	 * @return The integer distance. Returns -1 if they overlap; 0 if directly adjacent.

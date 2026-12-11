@@ -100,7 +100,8 @@ public class GroupIterator implements Iterator<Group> {
 		return hasSubGroup(current_model_pos,current_chain_pos , current_group_pos +1) ;
 	}
 
-	/** recursive method to determine if there is a next group. Helper
+	/**
+	 * recursive method to determine if there is a next group. Helper
 	 * method for hasNext().
 	 * @see #hasNext
 	 */
@@ -125,7 +126,8 @@ public class GroupIterator implements Iterator<Group> {
 
 	}
 
-	/** Get the model number of the current model.
+	/**
+	 * Get the model number of the current model.
 	 *
 	 * @return the number of the model
 	 */
@@ -134,7 +136,8 @@ public class GroupIterator implements Iterator<Group> {
 		return current_model_pos;
 	}
 
-	/** Get the current Chain. Returns null if we are at the end of the iteration.
+	/**
+	 * Get the current Chain. Returns null if we are at the end of the iteration.
 	 *
 	 * @return the Chain of the current position
 	 */
@@ -153,7 +156,8 @@ public class GroupIterator implements Iterator<Group> {
 
 	}
 
-	/** get next Group.
+	/**
+	 * get next Group.
 	 * @return next Group
 	 * @throws NoSuchElementException ...
 	 */
@@ -165,7 +169,8 @@ public class GroupIterator implements Iterator<Group> {
 		return getNextGroup(current_model_pos,current_chain_pos,current_group_pos+1);
 	}
 
-	/** recursive method to retrieve the next group. Helper
+	/**
+	 * recursive method to retrieve the next group. Helper
 	 * method for gext().
 	 * @see #next
 	 */
@@ -199,7 +204,8 @@ public class GroupIterator implements Iterator<Group> {
 
 	}
 
-	/** does nothing .
+	/**
+	 * does nothing .
 	 */
 	@Override
 	public void remove() {

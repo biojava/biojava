@@ -198,7 +198,8 @@ public class AtomImpl implements Atom {
 		return tempfactor;
 	}
 
-	/** returns and identical copy of this  object .
+	/**
+	 * returns and identical copy of this  object .
 	 * @return  and identical copy of this  object
 	 */
 	@Override

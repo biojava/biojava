@@ -123,7 +123,7 @@ public class ScaledSubstitutionMatrix implements
 		return comment;
 	}
 
-	  /**
+	/**
 	 * Returns in a format similar to the standard NCBI files.
 	 */
 	@Override

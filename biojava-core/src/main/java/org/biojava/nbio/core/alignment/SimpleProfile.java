@@ -156,7 +156,7 @@ public class SimpleProfile<S extends Sequence<C>, C extends Compound> implements
 		length = sx.size();
 	}
 
-	 /**
+	/**
 	 * Creates a profile for the already aligned sequences.
 	 * @param alignedSequences the already aligned sequences
 	 * @throws IllegalArgumentException if aligned sequences differ in length or

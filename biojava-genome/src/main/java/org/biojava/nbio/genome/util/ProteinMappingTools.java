@@ -27,7 +27,8 @@ import org.biojava.nbio.core.sequence.RNASequence;
 
 public class ProteinMappingTools {
 
-	/** Converts the DNA sequence to protein sequence.
+	/**
+	 * Converts the DNA sequence to protein sequence.
 	 *
 	 * @param dnaSequence the DNA sequence
 	 *
@@ -38,7 +39,8 @@ public class ProteinMappingTools {
 		return convertDNAtoProteinSequence(dna);
 	}
 
-	/** Converts the DNA sequence to protein sequence.
+	/**
+	 * Converts the DNA sequence to protein sequence.
 	 *
 	 * @param dnaSequence the DNA sequence
 	 *

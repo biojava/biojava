@@ -70,7 +70,7 @@ import org.slf4j.LoggerFactory;
  *      pdb_00003iek.A_17-28,A_56-294,A_320-377 #substructure of 3 disjoint parts
  * </pre>
  * More options may be added to the specification at a future time.
-
+ *
  * @author dmyersturnbull
  * @author Spencer Bliven
  */

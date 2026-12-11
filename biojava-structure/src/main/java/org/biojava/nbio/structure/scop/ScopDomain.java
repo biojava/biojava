@@ -39,7 +39,8 @@ import org.biojava.nbio.structure.SubstructureIdentifier;
 import org.biojava.nbio.structure.align.util.AtomCache;
 
 
-/** Container for the information for a domain. Contains a line in the file
+/**
+ * Container for the information for a domain. Contains a line in the file
  * dir.cla.scop.txt_1.75
  *
  * e.g d1dlwa_	1dlw	A:	a.1.1.1	14982	cl=46456,cf=46457,sf=46458,fa=46459,dm=46460,sp=46461,px=14982
@@ -120,7 +121,7 @@ public class ScopDomain implements Serializable, Cloneable, StructureIdentifier 
 		this.scopId = scopId;
 	}
 
-	/** 
+	/**
 	 * Gets the PDB identifier for this protein structure.
 	 * Before BioJava 6.0.0, this method used to return a {@link String}.
 	 *

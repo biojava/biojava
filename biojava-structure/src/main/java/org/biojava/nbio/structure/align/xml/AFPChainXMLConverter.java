@@ -37,7 +37,8 @@ import java.util.Locale;
 public class AFPChainXMLConverter {
 
 
-	/** Convert an afpChain to a simple XML representation
+	/**
+	 * Convert an afpChain to a simple XML representation
 	 *
 	 * @param afpChain
 	 * @return XML representation of the AFPCHain
@@ -48,7 +49,8 @@ public class AFPChainXMLConverter {
 		return result.toString();
 	}
 
-	/** Write the XML representation to a StringWriter
+	/**
+	 * Write the XML representation to a StringWriter
 	 *
 	 * @param afpChain
 	 * @param swriter

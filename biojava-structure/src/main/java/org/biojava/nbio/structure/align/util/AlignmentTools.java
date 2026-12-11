@@ -1208,7 +1208,8 @@ public class AlignmentTools {
 
 
 
-	/** get an artificial List of chains containing the Atoms and groups.
+	/**
+	 * get an artificial List of chains containing the Atoms and groups.
 	 * Does NOT rotate anything.
 	 * @param ca
 	 * @return a list of Chains that is built up from the Atoms in the ca array
@@ -1245,7 +1246,8 @@ public class AlignmentTools {
 	}
 
 
-	/** Get an artifical Structure containing both chains.
+	/**
+	 * Get an artifical Structure containing both chains.
 	 * Does NOT rotate anything
 	 * @param ca1
 	 * @param ca2
@@ -1264,7 +1266,8 @@ public class AlignmentTools {
 		return s;
 	}
 
-	/** Rotate the Atoms/Groups so they are aligned for the 3D visualisation
+	/**
+	 * Rotate the Atoms/Groups so they are aligned for the 3D visualisation
 	 *
 	 * @param afpChain
 	 * @param ca1
@@ -1332,7 +1335,8 @@ public class AlignmentTools {
 		return twistedGroups;
 	}
 
-	/** only shift CA positions.
+	/**
+	 * only shift CA positions.
 	 *
 	 */
 	public static void shiftCA2(AFPChain afpChain, Atom[] ca2,  Matrix m, Atom shift, Group[] twistedGroups) {
