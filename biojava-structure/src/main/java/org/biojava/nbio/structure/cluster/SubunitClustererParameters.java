@@ -20,7 +20,7 @@
  */
 package org.biojava.nbio.structure.cluster;
 
-import org.biojava.nbio.structure.align.ce.CeMain;
+import org.biojava.nbio.structure.align.tmalign.TmAlign;
 
 import java.io.Serializable;
 
@@ -46,7 +46,7 @@ public class SubunitClustererParameters implements Serializable {
 	private double sequenceCoverageThreshold = 0.75;
 
 	private boolean useEntityIdForSeqIdentityDetermination = false;
-	private boolean useEntityIdForStructureComparison = false;
+	private boolean useEntityIdForStructureComparison = true;
 
 	private double rmsdThreshold = 3.0;
 	private double structureCoverageThreshold = 0.75;
@@ -54,8 +54,8 @@ public class SubunitClustererParameters implements Serializable {
 
 	private SubunitClustererMethod clustererMethod = SubunitClustererMethod.SEQUENCE_STRUCTURE;
 
-	private String superpositionAlgorithm = CeMain.algorithmName;
-	private boolean optimizeAlignment = true;
+	private String superpositionAlgorithm = TmAlign.algorithmName;
+	private boolean optimizeAlignment = false;
 
 	private boolean useSequenceCoverage;
 	private boolean useRMSD;
@@ -362,6 +362,7 @@ public class SubunitClustererParameters implements Serializable {
 
 	/**
 	 * Method to superpose subunits (i.e., structural aligner).
+	 * Default is {@value TmAlign#algorithmName}.
 	 *
 	 * @return superpositionAlgorithm
 	 */
@@ -370,7 +371,10 @@ public class SubunitClustererParameters implements Serializable {
 	}
 
 	/**
-	 * Method to cluster subunits.
+	 * Method to superpose subunits (i.e., structural aligner): the name of a
+	 * {@link org.biojava.nbio.structure.align.StructureAlignmentFactory} algorithm.
+	 * Default is {@value TmAlign#algorithmName}, which is several times faster than CE
+	 * (before 7.5.0 the default was CE).
 	 *
 	 * @param superpositionAlgorithm
 	 */
@@ -380,10 +384,10 @@ public class SubunitClustererParameters implements Serializable {
 
 	/**
 	 * Whether the alignment algorithm should try its best to optimize the alignment,
-	 * or we are happy with a quick and dirty result. Effect depends on implementation
-	 * of the specific algorithm's method.	 *
+	 * or we are happy with a quick and dirty result. Default is false.
 	 *
 	 * @return optimizeAlignment
+	 * @see #setOptimizeAlignment(boolean)
 	 */
 	public boolean isOptimizeAlignment() {
 		return optimizeAlignment;
@@ -392,7 +396,13 @@ public class SubunitClustererParameters implements Serializable {
 	/**
 	 * Whether the alignment algorithm should try its best to optimize the alignment,
 	 * or we are happy with a quick and dirty result. Effect depends on implementation
-	 * of the specific algorithm's method.	 *
+	 * of the specific algorithm's method: TM-align runs its fast search (fTM-align)
+	 * when false, CE skips its optimization step when false.
+	 * <p>
+	 * Default is false (before 7.5.0 the default was true). Fast TM-align gives the
+	 * same clusters as optimized CE in our tests at a fraction of the cost, but CE
+	 * without optimization can miss similar subunits: set this to true if you choose
+	 * CE as the {@link #setSuperpositionAlgorithm(String) superposition algorithm}.
 	 *
 	 * @param optimizeAlignment
 	 */
@@ -561,7 +571,10 @@ public class SubunitClustererParameters implements Serializable {
 	 * <p>
 	 * Only applies if the {@link SubunitClustererMethod} is a structure based one.
 	 * Note this requires {@link org.biojava.nbio.structure.io.FileParsingParameters#setAlignSeqRes(boolean)} to be
-	 * set to true.
+	 * set to true: otherwise too few residues are matched by entity and the subunits are
+	 * compared with the structure alignment algorithm.
+	 * <p>
+	 * Default is true.
 	 * @param useEntityIdForStructureComparison the flag to be set
 	 * @since 7.5.0
 	 */
