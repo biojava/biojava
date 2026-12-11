@@ -50,6 +50,7 @@ import org.biojava.nbio.structure.align.multiple.MultipleAlignmentEnsembleImpl;
 import org.biojava.nbio.structure.align.multiple.MultipleAlignmentImpl;
 import org.biojava.nbio.structure.align.multiple.util.MultipleAlignmentScorer;
 import org.biojava.nbio.structure.align.multiple.util.ReferenceSuperimposer;
+import org.biojava.nbio.structure.align.tmalign.TmAlignParameters;
 import org.biojava.nbio.structure.geometry.SuperPositions;
 import org.biojava.nbio.structure.symmetry.core.QuatSymmetrySubunits;
 import org.biojava.nbio.structure.symmetry.internal.CESymmParameters;
@@ -519,6 +520,9 @@ public class SubunitCluster {
 			} catch (IllegalAccessException|InvocationTargetException e) {
 				logger.warn("Could not set alignment optimisation switch");
 			}
+		}
+		if (aligner_params instanceof TmAlignParameters) {
+			((TmAlignParameters) aligner_params).setFast(!params.isOptimizeAlignment());
 		}
 
 		AFPChain afp = aligner.align(this.subunits.get(this.representative).getRepresentativeAtoms(),
