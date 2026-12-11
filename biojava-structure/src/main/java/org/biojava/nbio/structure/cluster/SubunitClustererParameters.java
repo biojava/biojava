@@ -46,6 +46,7 @@ public class SubunitClustererParameters implements Serializable {
 	private double sequenceCoverageThreshold = 0.75;
 
 	private boolean useEntityIdForSeqIdentityDetermination = false;
+	private boolean useEntityIdForStructureComparison = false;
 
 	private double rmsdThreshold = 3.0;
 	private double structureCoverageThreshold = 0.75;
@@ -528,5 +529,43 @@ public class SubunitClustererParameters implements Serializable {
 	 */
 	public void setUseEntityIdForSeqIdentityDetermination(boolean useEntityIdForSeqIdentityDetermination) {
 		this.useEntityIdForSeqIdentityDetermination = useEntityIdForSeqIdentityDetermination;
+	}
+	/**
+	 * Whether structure-based clustering compares subunits of the same entity by
+	 * superposing the residues their entity sequence matches, instead of running
+	 * the structure alignment algorithm.
+	 * @return the flag
+	 * @see #setUseEntityIdForStructureComparison(boolean)
+	 * @since 7.5.0
+	 */
+	public boolean isUseEntityIdForStructureComparison() {
+		return useEntityIdForStructureComparison;
+	}
+
+	/**
+	 * Whether structure-based clustering compares subunits of the same entity by
+	 * superposing the residues their entity sequence matches, instead of running
+	 * the structure alignment algorithm.
+	 * <p>
+	 * Subunits of the same entity have identical sequences, so the residue
+	 * correspondence is known. A single optimal (Kabsch) superposition of the
+	 * residues observed in both subunits gives the RMSD, TM-score and coverage that
+	 * are tested against the thresholds in these parameters. The TM-score is
+	 * normalized by the longer subunit, so subunits with very different numbers of
+	 * observed residues score low. Subunits of different entities are still
+	 * compared with the structure alignment algorithm.
+	 * <p>
+	 * This saves almost all of the time spent in structure alignments for large
+	 * homo-oligomers. A single superposition can score lower than an alignment
+	 * would for subunits with flexible termini or hinges.
+	 * <p>
+	 * Only applies if the {@link SubunitClustererMethod} is a structure based one.
+	 * Note this requires {@link org.biojava.nbio.structure.io.FileParsingParameters#setAlignSeqRes(boolean)} to be
+	 * set to true.
+	 * @param useEntityIdForStructureComparison the flag to be set
+	 * @since 7.5.0
+	 */
+	public void setUseEntityIdForStructureComparison(boolean useEntityIdForStructureComparison) {
+		this.useEntityIdForStructureComparison = useEntityIdForStructureComparison;
 	}
 }

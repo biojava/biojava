@@ -31,6 +31,7 @@ import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 import org.biojava.nbio.core.sequence.ProteinSequence;
 import org.biojava.nbio.core.sequence.compound.AminoAcidCompound;
 import org.biojava.nbio.structure.Atom;
+import org.biojava.nbio.structure.Calc;
 import org.biojava.nbio.structure.Chain;
 import org.biojava.nbio.structure.EntityInfo;
 import org.biojava.nbio.structure.Group;
@@ -49,6 +50,7 @@ import org.biojava.nbio.structure.align.multiple.MultipleAlignmentEnsembleImpl;
 import org.biojava.nbio.structure.align.multiple.MultipleAlignmentImpl;
 import org.biojava.nbio.structure.align.multiple.util.MultipleAlignmentScorer;
 import org.biojava.nbio.structure.align.multiple.util.ReferenceSuperimposer;
+import org.biojava.nbio.structure.geometry.SuperPositions;
 import org.biojava.nbio.structure.symmetry.core.QuatSymmetrySubunits;
 import org.biojava.nbio.structure.symmetry.internal.CESymmParameters;
 import org.biojava.nbio.structure.symmetry.internal.CeSymm;
@@ -60,6 +62,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import javax.vecmath.Point3d;
 
 /**
  * A SubunitCluster contains a set of equivalent {@link QuatSymmetrySubunits},
@@ -489,6 +493,17 @@ public class SubunitCluster {
 
 	public boolean mergeStructure(SubunitCluster other, SubunitClustererParameters params) throws StructureException {
 
+		if (params.isUseEntityIdForStructureComparison() && isIdenticalByEntityIdTo(other)) {
+			List<Integer> thisMatched = new ArrayList<>();
+			List<Integer> otherMatched = new ArrayList<>();
+			matchByEntity(other, thisMatched, otherMatched);
+			if (thisMatched.size() >= 3)
+				return mergeSuperposed(other, params, thisMatched, otherMatched);
+			logger.info("Too few residues matched via entity SEQRES between SubunitClusters {}-{}. Falling back to structure alignment",
+					this.subunits.get(this.representative).getName(),
+					other.subunits.get(other.representative).getName());
+		}
+
 		StructureAlignment aligner = StructureAlignmentFactory.getAlgorithm(params.getSuperpositionAlgorithm());
 		ConfigStrucAligParams aligner_params = aligner.getParameters();
 
@@ -573,6 +588,98 @@ public class SubunitCluster {
         }
 
 		updateEquivResidues(other, thisAligned, otherAligned);
+
+		this.method = SubunitClustererMethod.STRUCTURE;
+		pseudoStoichiometric = true;
+
+		return true;
+	}
+
+	/**
+	 * Finds the residues of the representatives of this and the other cluster
+	 * that are at the same position of their common entity sequence, and that
+	 * are part of the clusters.
+	 */
+	private void matchByEntity(SubunitCluster other, List<Integer> thisMatched, List<Integer> otherMatched) {
+		Subunit thisSub = this.subunits.get(this.representative);
+		Subunit otherSub = other.subunits.get(other.representative);
+		Chain thisChain = thisSub.getStructure().getChain(thisSub.getName());
+		Chain otherChain = otherSub.getStructure().getChain(otherSub.getName());
+		EntityInfo entityInfo = thisChain.getEntityInfo();
+
+		Map<Group, Integer> otherIndices = new HashMap<>();
+		Atom[] otherAtoms = otherSub.getRepresentativeAtoms();
+		for (int i = 0; i < otherAtoms.length; i++)
+			otherIndices.put(otherAtoms[i].getGroup(), i);
+
+		Set<Integer> thisEQR = new HashSet<>(this.subunitEQR.get(this.representative));
+		Set<Integer> otherEQR = new HashSet<>(other.subunitEQR.get(other.representative));
+		List<Group> otherSeqRes = otherChain.getSeqResGroups();
+
+		Atom[] thisAtoms = thisSub.getRepresentativeAtoms();
+		for (int thisIndex = 0; thisIndex < thisAtoms.length; thisIndex++) {
+			// 1-based, -1 if the SEQRES were not aligned to the observed residues when parsing
+			int seqresIndex = entityInfo.getAlignedResIndex(thisAtoms[thisIndex].getGroup(), thisChain);
+			if (seqresIndex < 1 || seqresIndex > otherSeqRes.size())
+				continue;
+			Integer otherIndex = otherIndices.get(otherSeqRes.get(seqresIndex - 1));
+			if (otherIndex == null)
+				continue;
+			if (thisEQR.contains(thisIndex) && otherEQR.contains(otherIndex)) {
+				thisMatched.add(thisIndex);
+				otherMatched.add(otherIndex);
+			}
+		}
+	}
+
+	/**
+	 * Merges the other SubunitCluster into this one if the optimal superposition
+	 * of the matched residues of their representatives passes the RMSD, TM-score
+	 * and coverage thresholds in params. The TM-score is normalized by the longer
+	 * representative.
+	 */
+	private boolean mergeSuperposed(SubunitCluster other, SubunitClustererParameters params,
+			List<Integer> thisMatched, List<Integer> otherMatched) {
+		Atom[] thisAtoms = this.subunits.get(this.representative).getRepresentativeAtoms();
+		Atom[] otherAtoms = other.subunits.get(other.representative).getRepresentativeAtoms();
+		String pairName = this.subunits.get(this.representative).getName() + "-"
+				+ other.subunits.get(other.representative).getName();
+
+		int n = thisMatched.size();
+		Point3d[] fixed = new Point3d[n];
+		Point3d[] moved = new Point3d[n];
+		for (int i = 0; i < n; i++) {
+			// copies: the superposition transforms moved in place
+			fixed[i] = new Point3d(thisAtoms[thisMatched.get(i)].getCoordsAsPoint3d());
+			moved[i] = new Point3d(otherAtoms[otherMatched.get(i)].getCoordsAsPoint3d());
+		}
+		SuperPositions.superposeAndTransform(fixed, moved);
+
+		int lnorm = Math.max(thisAtoms.length, otherAtoms.length);
+		double d0 = Calc.getTMScoreD0(lnorm);
+		double d0sq = d0 * d0;
+		double sumTm = 0;
+		double sumSq = 0;
+		for (int i = 0; i < n; i++) {
+			double dsq = fixed[i].distanceSquared(moved[i]);
+			sumTm += 1 / (1 + dsq / d0sq);
+			sumSq += dsq;
+		}
+		double tmScore = sumTm / lnorm;
+		double rmsd = Math.sqrt(sumSq / n);
+		double structureCoverage = (double) n / lnorm;
+
+		if (params.isUseStructureCoverage() && structureCoverage < params.getStructureCoverageThreshold())
+			return false;
+		if (params.isUseRMSD() && rmsd > params.getRMSDThreshold())
+			return false;
+		if (params.isUseTMScore() && tmScore < params.getTMThreshold())
+			return false;
+
+		logger.info("SubunitClusters {} of the same entity are structurally similar with [ {} ] RMSD, [ {} ] TM-score and [ {} ] coverage",
+				pairName, String.format("%.2f", rmsd), String.format("%.2f", tmScore), String.format("%.2f", structureCoverage));
+
+		updateEquivResidues(other, thisMatched, otherMatched);
 
 		this.method = SubunitClustererMethod.STRUCTURE;
 		pseudoStoichiometric = true;
