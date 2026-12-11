@@ -1,6 +1,101 @@
 BioJava Changelog
 -----------------
 
+BioJava 7.5.0
+==============================
+### Added
+* TM-align structure alignment: a Java port of TMalign.cpp (version 20220412), registered in
+  `StructureAlignmentFactory` as "TM-align". It gives the same alignments, RMSDs and TM-scores as
+  the C++ program, including its `-fast` search and the extra scores of `-a`, `-u` and `-d`.
+  `TmAlign.alignAndGetResult` returns the full output, with the TM-scores normalized by either
+  chain #1182
+* `SubunitClustererParameters.setUseEntityIdForStructureComparison`: structure clustering
+  compares subunits of the same entity with a single superposition of the residues their entity
+  sequence matches, instead of a structure alignment, and merges each entity's subunits before
+  aligning different entities. 6NHJ (3300 chains) takes 10 s instead of not finishing in
+  15 minutes #1184
+* `SuperPositionQCP.getRmsd(double[][], double[][], int)` and `superpose(double[][], double[][],
+  int)`, which need no `Point3d` objects #1169
+* `Calc.getTMScoreD0(int)` #1167
+* `MultipleAlignmentTools.getStructureIdentifiers` and `getStructureNames` #1173
+* `XMLHelper.newSecureDocumentBuilderFactory()`, a `DocumentBuilderFactory` protected against XML
+  external entity (XXE) attacks #1176
+
+### Performance
+* Subunit clustering, and so quaternary symmetry detection, uses fast TM-align and the entity
+  comparison above by default (see Changed). On 11 test assemblies the default clustering takes
+  1.2 s instead of 11.6 s, with the same stoichiometries and symmetries #1189
+* `SuperPositionQCP` is faster per call, e.g. 114 ns instead of 175 ns for 4 points #1169
+* Space groups load from the bundled text file in about 90 ms instead of 355 ms on first use
+  #1181
+
+### Fixed
+* Quaternary symmetry detection missed the symmetry of long twisted assemblies such as 6CL5,
+  6GAO and 5JXC (C1 instead of C3): the rotation was fitted on subunit centers only #1171 #795
+* CE-Symm joined all models of multi-model entries that are not NMR, such as X-ray ensemble
+  refinements. Models are now joined only for multi-model biological assemblies #1172 #808
+* Affine-gap pairwise alignment could not switch directly from a gap in one sequence to a gap in
+  the other, giving worse alignments or forced mismatches #1175 #213
+* The taxonomy ID of GenBank records was taken from the wrong `db_xref` (the first one for proxy
+  readers, the last one in the file for `GenbankReader`). It now comes from the source's
+  `taxon:` reference #1174 #617
+* `EmblReader` kept only the last feature-table line of a record #923
+* `GeneSequence.getSequence5PrimeTo3Prime()` returned the reverse instead of the reverse
+  complement for the negative strand #1177
+* `SuperPositionQCP` returned wrong or NaN superpositions for one point, two points (or any
+  collinear points), identical collinear points and exact 2-folds superposed both ways, ignored
+  its `centered` flag, and reused stale weights in unweighted calls after weighted ones #1169
+  #1167 #914
+* `Calc.getTMScore` used a negative or too small d0 for chains of up to 21 residues. It now uses
+  0.5, as TM-score and TM-align do #1167
+* `AlignmentTools.updateSuperposition` stored the global superposition as every block's, and threw
+  a `NullPointerException` for alignments whose length was out of date #1167
+* `SuperPositions` static methods could give wrong results when called from several threads
+  #1167
+* XML external entity (XXE) vulnerabilities in the structure XML parsers (`AFPChainXMLParser`,
+  `MultipleAlignmentXMLParser`, `PdbPairXMLConverter`, `SiftsXMLParser`,
+  `BiologicalAssemblyTransformation`) and in `XMLHelper` and the BLAST XML parser #1176 #1177
+* `DSSPParser` read the fourth H-bond column into the wrong donor #1176
+* `OptimalCECPMain.align` ignored the parameters set with `setParameters` #1176
+* `QsAlignResult.setSubunitMap` had an off-by-one bounds check and failed on an empty map #1176
+* `SearchIO` shared one parser across readers, so a file could report the previous file's BLAST
+  program; the BLAST tabular program name kept its `# ` prefix #1177
+* `InputStreamProvider` leaked a file descriptor for each `.zip`/`.jar` read #1177
+* `PeptideProperties.getEnrichment(String, char)` recursed forever, and the aa-prop command line
+  closed `System.out` when run without `-o` #1180
+* The command-line `-file1`/`-file2` options of the structure aligners did not read mmCIF and
+  BinaryCIF files #1173 #443
+* `AlignmentTools.toConciseAlignmentString` depended on the map's iteration order #1173 #907
+* `MultipleAlignmentWriter` and `MultipleAlignmentImpl.toString` threw when the ensemble had no
+  structure identifiers #1173 #613
+* Space group P n -3 n (222) could not be found by name, and centred groups parsed from a
+  `symop.lib` file had no cell translations #1181
+* `ProteinSequence` could not be built when fetching its parent nucleotide sequence from NCBI
+  failed; the failure is now logged #1170
+* Malformed CATH, SCOP, BLAST tabular, ABI and AAindex input gives a clear exception instead of
+  `ArrayIndexOutOfBoundsException`, and many streams are now closed on all paths #1176 #1177
+  #1180
+
+### Changed
+* `SubunitClustererParameters` defaults: TM-align instead of CE, `optimizeAlignment` false (so
+  TM-align runs its fast search) and `useEntityIdForStructureComparison` true. With the default
+  thresholds the 11 test assemblies keep their stoichiometries and symmetries, but structure-only
+  clustering on TM-score can change, e.g. 1AON is A14B7 instead of A7B7C7. To use CE, also set
+  `optimizeAlignment` to true #1189
+* Affine-gap alignments and scores can change with the gap transition fix above. Ties keep their
+  previous alignment #1175
+* Space groups are loaded from CCP4's current `symop.lib` instead of `spacegroups.xml`. This
+  adds the settings `P 1 21/n 1` and `P 1 21/a 1`; the other 265 groups are unchanged #1181
+* `biojava-aa-prop` no longer depends on `biojava-structure`, and `biojava-core` no longer
+  depends on JAXB. Projects that got these through them must declare them directly
+* Less noisy logging of R-free and R-work when reading mmCIF files
+* Javadoc cleanup across the modules that stay in BioJava 8: formatting, typos and lint warnings
+
+### Deprecated
+* The space group XML (JAXB) API, for removal in 8.0: the `org.biojava.nbio.structure.xtal.io`
+  package, `SpaceGroup.toXML()` and `SymoplibParser.parseSpaceGroupsXML(InputStream)` #1181
+* `StringManipulationHelper.equalsToXml`, which was never implemented #1177
+
 BioJava 7.4.0
 ==============================
 ### Added
