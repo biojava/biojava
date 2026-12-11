@@ -26,8 +26,10 @@ package org.biojava.nbio.core.sequence.template;
 import java.util.List;
 
 /**
- * Defines a minimal data structure for reading and writing a sequence alignment.  The full {@code Profile} data
- * structure in the alignment module provides additional functionality.
+ * Defines a minimal data structure for reading and writing a sequence alignment. The rows are supplied
+ * as {@link Sequence} instances and are expected to contain any alignment gaps.
+ * {@link org.biojava.nbio.core.alignment.template.Profile Profile} additionally exposes a mapping
+ * between each aligned row and its original sequence.
  *
  * @author Mark Chapman
  * @param <S> each element of the alignment profile is of type S
@@ -36,14 +38,21 @@ import java.util.List;
 public interface LightweightProfile<S extends Sequence<C>, C extends Compound> {
 
 	/**
-	 * List of output formats.
+	 * List of output formats. In {@link org.biojava.nbio.core.sequence.MultipleSequenceAlignment},
+ * pairwise conservation markers and PDBWEB formatting are used only for two rows.
 	 */
 	enum StringFormat {
+		/** Alias for {@link #CLUSTALW}. */
 		ALN,
+		/** Clustal W header and blocks of aligned sequence rows. */
 		CLUSTALW,
+		/** FASTA headers followed by the aligned sequences, wrapped to 60 columns. */
 		FASTA,
+		/** GCG multiple sequence format header and aligned sequence rows. */
 		GCG,
+		/** Alias for {@link #GCG}. */
 		MSF,
+		/** Aligned sequence rows with structure-viewer markup for two-row profiles. */
 		PDBWEB
 	}
 
@@ -114,10 +123,11 @@ public interface LightweightProfile<S extends Sequence<C>, C extends Compound> {
 	String toString(int width);
 
 	/**
-	 * Returns a formatted view of the alignment profile.  Details depend on the format given.
-	 *
+	 * Returns the alignment in the requested {@link StringFormat}, using the gap characters in
+	 * the supplied sequences. Formatting and labels may differ from
+	 * {@link org.biojava.nbio.core.alignment.SimpleProfile}.
 	 * @param format output format
-	 * @return a formatted view of the alignment profile
+	 * @return the formatted alignment
 	 */
 	String toString(StringFormat format);
 

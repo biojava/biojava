@@ -43,7 +43,8 @@ import java.util.*;
 
 
 /**
- * Implements a data structure for the results of sequence alignment.  Every {@link List} returned is unmodifiable.
+ * Implements a data structure for the results of sequence alignment. The collection constructor accepts
+ * any nonempty collection of equally long aligned sequences. Every {@link List} returned is unmodifiable.
  *
  * @author Mark Chapman
  * @author Paolo Pavan
