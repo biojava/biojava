@@ -44,6 +44,8 @@ import org.biojava.nbio.structure.StructureTools;
 import org.biojava.nbio.structure.align.StructureAlignmentFactory;
 import org.biojava.nbio.structure.align.ce.CeMain;
 import org.biojava.nbio.structure.align.model.AFPChain;
+import org.biojava.nbio.structure.align.tmalign.TmAlign;
+import org.biojava.nbio.structure.align.tmalign.TmAlignParameters;
 import org.junit.Test;
 
 /**
@@ -467,6 +469,45 @@ public class TestSubunitCluster {
 		assertEquals(3, clusters.get(0).size());
 		assertEquals(3, clusters.get(1).size());
 		assertEquals(1, CountingCe.calls);
+	}
+
+	/**
+	 * TM-align runs its fast search unless the parameters ask to optimize the
+	 * alignment.
+	 */
+	@Test
+	public void testMergeStructureRunsFastTmAlignUnlessOptimizing() throws StructureException {
+		Structure structure = mockStructureWithCoordinates();
+		StructureAlignmentFactory.addAlgorithm(new RecordingTmAlign());
+		SubunitClustererParameters params = entityComparisonParameters();
+		params.setSuperpositionAlgorithm(RecordingTmAlign.NAME);
+
+		for (boolean optimize : new boolean[] { false, true }) {
+			params.setOptimizeAlignment(optimize);
+			RecordingTmAlign.fast = null;
+			SubunitCluster sc1 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("A")), "A", null, structure));
+			SubunitCluster sc4 = new SubunitCluster(new Subunit(getAtomArray(structure.getChain("D")), "D", null, structure));
+
+			assertTrue(sc1.mergeStructure(sc4, params));
+			assertEquals(!optimize, RecordingTmAlign.fast);
+		}
+	}
+
+	/** TM-align that records whether it was asked for the fast search. */
+	public static class RecordingTmAlign extends TmAlign {
+		static final String NAME = "RecordingTM-align";
+		static Boolean fast;
+
+		@Override
+		public AFPChain align(Atom[] ca1, Atom[] ca2, Object param) throws StructureException {
+			fast = ((TmAlignParameters) param).getFast();
+			return super.align(ca1, ca2, param);
+		}
+
+		@Override
+		public String getAlgorithmName() {
+			return NAME;
+		}
 	}
 
 	/** CE that counts its alignments. */
