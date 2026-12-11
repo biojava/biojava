@@ -41,15 +41,17 @@ import org.biojava.nbio.core.sequence.template.AbstractSequence;
 import org.biojava.nbio.core.exceptions.CompoundNotFoundException;
 
 /**
- * Title: ABITrace<p><p>
+ * Title: ABITrace
+ * <p>
  * ABITrace is a class for managing ABI file information,
  * it is capable of opening an ABI file and storing
  * the most important fields, which can be recalled as simple java types. It can also return
  * an image corresponding to the trace.
- * It has three constructors with input types <code>File, URL, and byte[]</code>.<p><p>
+ * It has three constructors with input types <code>File, URL, and byte[]</code>.
+ * <p>
  * ABI files contain two sets of basecall and sequence data, one that was originally
  * created programmatically and the other, which is an editable copy. This version of this object
- * only references the original unedited data.<p>
+ * only references the original unedited data.
  */
 public class ABITrace {
 

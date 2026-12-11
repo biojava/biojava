@@ -178,7 +178,6 @@ public class SymmOptimizer {
 	/**
 	 * Optimization method based in a Monte-Carlo approach. Starting from the
 	 * refined alignment uses 4 types of moves:
-	 * <p>
 	 * <ul>
 	 * <li>1- Shift Row: if there are enough freePool residues available.
 	 * <li>2- Expand Block: add another alignment column.

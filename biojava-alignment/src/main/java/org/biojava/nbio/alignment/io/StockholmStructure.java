@@ -39,7 +39,7 @@ import java.util.Map;
  * <br>
  *
  * <table>
- * <caption></caption>
+ * <caption>Sections of a Stockholm file</caption>
  * <tr>
  * <td><b>Header Section</b></td>
  * </tr>
@@ -58,7 +58,7 @@ import java.util.Map;
  * Mark-up lines may include any characters except whitespace. Use underscore ("_") instead of space.<br>
  *
  * <table>
- * <caption></caption>
+ * <caption>Mark-up lines and their preferred location</caption>
  * <tr>
  * <th>section field</th>
  * <th>preferred location</th>

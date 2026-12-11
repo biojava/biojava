@@ -481,7 +481,6 @@ public class SubunitCluster {
 	/**
 	 * Merges the other SubunitCluster into this one if their representative
 	 * Atoms are structurally similar (according to the criteria in params).
-	 * <p>
 	 *
 	 * @param other
 	 *            SubunitCluster

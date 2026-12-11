@@ -58,7 +58,7 @@ public class AFPChainXMLParser
 	 *
 	 * @param xml
 	 * @param name1
-	 * @param name1
+	 * @param name2
 	 * @param ca1
 	 * @param ca2
 	 * @return

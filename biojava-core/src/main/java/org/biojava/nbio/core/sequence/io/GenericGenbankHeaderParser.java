@@ -158,8 +158,9 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	}
 
 	/**
-	 * {@inheritDoc}
-	 * The last accession passed to this routine will always be the one used.
+	 * Sets the version.
+	 *
+	 * @throws ParserException if a version was already set
 	 */
 	public void setVersion(int version) {
 		if (this.versionSeen) throw new ParserException("Current BioEntry already has a version");
@@ -175,8 +176,10 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 
 
 	/**
-	 * {@inheritDoc}
-	 * The last accession passed to this routine will always be the one used.
+	 * Sets the accession. The last accession passed to this routine will always
+	 * be the one used.
+	 *
+	 * @throws ParserException if the accession is null
 	 */
 	public void setAccession(String accession) {
 		if (accession==null) throw new ParserException("Accession cannot be null");
@@ -184,7 +187,9 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Sets the description.
+	 *
+	 * @throws ParserException if a description was already set
 	 */
 	public void setDescription(String description) {
 		if (this.description!=null) throw new ParserException("Current BioEntry already has a description");
@@ -192,7 +197,10 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Sets the identifier.
+	 *
+	 * @throws ParserException if the identifier is null or an identifier was
+	 *         already set
 	 */
 	public void setIdentifier(String identifier) {
 		if (identifier==null) throw new ParserException("Identifier cannot be null");
@@ -201,7 +209,9 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Sets the name.
+	 *
+	 * @throws ParserException if the name is null or a name was already set
 	 */
 	public void setName(String name) {
 		if (name==null) throw new ParserException("Name cannot be null");
@@ -210,7 +220,9 @@ public class GenericGenbankHeaderParser<S extends AbstractSequence<C>, C extends
 	}
 
 	/**
-	 * {@inheritDoc}
+	 * Adds a comment.
+	 *
+	 * @throws ParserException if the comment is null
 	 */
 	public void setComment(String comment) {
 		if (comment==null) throw new ParserException("Comment cannot be null");
