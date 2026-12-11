@@ -72,7 +72,7 @@ public class XMLHelper {
 	 * XML that may come from outside the program.
 	 * @return a hardened, namespace-unaware factory
 	 * @throws ParserConfigurationException if the underlying parser does not support these settings
-	 * @since 7.4.1
+	 * @since 7.5.0
 	 */
 	public static DocumentBuilderFactory newSecureDocumentBuilderFactory() throws ParserConfigurationException {
 		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();

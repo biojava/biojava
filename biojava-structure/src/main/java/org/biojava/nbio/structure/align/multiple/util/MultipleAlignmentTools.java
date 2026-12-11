@@ -91,6 +91,7 @@ public class MultipleAlignmentTools {
 	/**
 	 * Name used for a structure whose identifier is not known.
 	 * @see #getStructureNames(MultipleAlignment)
+	 * @since 7.5.0
 	 */
 	public static final String UNKNOWN_STRUCTURE_NAME = "unknown";
 

@@ -94,13 +94,13 @@ public class SymoplibParser {
 	}
 
 	/**
-	 * Load SpaceGroup information from a spacegroups.xml file, the format BioJava bundled before 7.4.1.
+	 * Load SpaceGroup information from a spacegroups.xml file, the format BioJava bundled before 7.5.0.
 	 *
 	 * @return a map providing information for all spacegroups
 	 * @deprecated BioJava now bundles CCP4's symop.lib: use {@link #getAllSpaceGroups()},
 	 * or {@link #parseSymopLib(InputStream)} for another symop.lib file.
 	 */
-	@Deprecated(since = "7.4.1", forRemoval = true)
+	@Deprecated(since = "7.5.0", forRemoval = true)
 	public static TreeMap<Integer, SpaceGroup> parseSpaceGroupsXML(
 			InputStream spaceGroupIS) throws IOException, JAXBException {
 

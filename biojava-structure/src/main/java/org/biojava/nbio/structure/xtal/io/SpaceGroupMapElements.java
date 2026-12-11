@@ -30,7 +30,7 @@ import jakarta.xml.bind.annotation.XmlElement;
 /**
  * @deprecated BioJava no longer stores space groups as XML (it bundles CCP4's symop.lib); to be removed in BioJava 8.
  */
-@Deprecated(since = "7.4.1", forRemoval = true)
+@Deprecated(since = "7.5.0", forRemoval = true)
 public class SpaceGroupMapElements {
 
 	@XmlElement

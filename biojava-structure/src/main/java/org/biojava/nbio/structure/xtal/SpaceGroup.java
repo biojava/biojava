@@ -606,7 +606,7 @@ public class SpaceGroup implements Serializable {
 	/**
 	 * @deprecated BioJava no longer stores space groups as XML; to be removed in BioJava 8.
 	 */
-	@Deprecated(since = "7.4.1", forRemoval = true)
+	@Deprecated(since = "7.5.0", forRemoval = true)
 	public String toXML(){
 
 
