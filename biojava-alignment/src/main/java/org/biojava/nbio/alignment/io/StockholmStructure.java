@@ -216,7 +216,7 @@ public class StockholmStructure {
 	}
 
 	/**
-	 * used to retrieve sequences from the structure
+	 * Used to retrieve sequences from the structure
 	 *
 	 * @return Biosequences (case sensitive)
 	 * @see #getBioSequences(boolean)

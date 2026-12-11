@@ -48,7 +48,7 @@ public interface ScopDatabase {
 	public abstract List<ScopDescription> filterByClassificationId(String query);
 
 	/**
-	 * get the SCOP sub-tree for a particular domain.
+	 * Get the SCOP sub-tree for a particular domain.
 	 *
 	 * @param domain
 	 * @return list of ScopNodes providing the path to this domain
@@ -57,7 +57,7 @@ public interface ScopDatabase {
 
 
 	/**
-	 * search through SCOP and filter based on domain name
+	 * Search through SCOP and filter based on domain name
 	 *
 	 * @param query a (part) of a name
 	 * @return list of matchin ScopDomains
@@ -89,7 +89,7 @@ public interface ScopDatabase {
 	public abstract List<ScopDomain> getDomainsForPDB(String pdbId);
 
 	/**
-	 * get a ScopDomain by its SCOP ID (warning, they are not stable between releases!)
+	 * Get a ScopDomain by its SCOP ID (warning, they are not stable between releases!)
 	 *
 	 *
 	 * @param scopId e.g. d2bq6a1

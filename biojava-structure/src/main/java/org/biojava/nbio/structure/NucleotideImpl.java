@@ -34,7 +34,7 @@ package org.biojava.nbio.structure;
 public class NucleotideImpl extends HetatomImpl {
 
 	private static final long serialVersionUID = -7467726932980288712L;
-	/** this is a "nucleotide", a special occurrence of a Hetatom. */
+	/** This is a "nucleotide", a special occurrence of a Hetatom. */
 	public static final GroupType type = GroupType.NUCLEOTIDE;
 
 	/*

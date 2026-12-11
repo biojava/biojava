@@ -63,7 +63,7 @@ public class HetatomImpl implements Group {
 
 	private long id;
 
-	/** stores if 3d coordinates are available. */
+	/** Stores if 3d coordinates are available. */
 	protected boolean pdb_flag ;
 
 	/** 3 letter name of amino acid in pdb file. */
@@ -83,7 +83,7 @@ public class HetatomImpl implements Group {
 	 */
 	public enum PerformanceBehavior {
 
-		/** use a built-in HashMap for faster access to memory, at the price of more memory consumption */
+		/** Use a built-in HashMap for faster access to memory, at the price of more memory consumption */
 		BETTER_PERFORMANCE_MORE_MEMORY,
 
 		/** Try to minimize memory consumption, at the price of slower speed when accessing atoms by name */
@@ -393,7 +393,7 @@ public class HetatomImpl implements Group {
 	}
 
 	/**
-	 * returns and identical copy of this Group object .
+	 * Returns and identical copy of this Group object .
 	 * @return  and identical copy of this Group object
 	 */
 	@Override
@@ -447,7 +447,7 @@ public class HetatomImpl implements Group {
 	}
 
 	/**
-	 * the Hibernate database ID
+	 * The Hibernate database ID
 	 *
 	 * @return the id
 	 */
@@ -456,7 +456,7 @@ public class HetatomImpl implements Group {
 	}
 
 	/**
-	 * the Hibernate database ID
+	 * The Hibernate database ID
 	 *
 	 * @param id the hibernate id
 	 */

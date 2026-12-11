@@ -95,7 +95,7 @@ public class FileConvert {
 	}
 
 	/**
-	 * enable/disable printing of connections
+	 * Enable/disable printing of connections
 	 * connections are sometimes buggy in PDB files
 	 * so there are some cases where one might turn this off.
 	 * @param printConnections
@@ -457,7 +457,7 @@ public class FileConvert {
 	}
 
 
-	/** test if pdbserial has an insertion code */
+	/** Test if pdbserial has an insertion code */
 	private static boolean hasInsertionCode(String pdbserial) {
 		try {
 			Integer.parseInt(pdbserial) ;

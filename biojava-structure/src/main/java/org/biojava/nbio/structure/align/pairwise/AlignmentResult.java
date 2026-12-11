@@ -89,7 +89,7 @@ public String toString(){
 	}
 
 	/**
-	 * we only keep the first alternative...
+	 * We only keep the first alternative...
 	 *
 	 * @param alignments
 	 */

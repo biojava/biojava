@@ -428,7 +428,7 @@ public class CrystalTransform implements Serializable {
 		return str.toString();
 	}
 	/**
-	 * helper function to format simple fractions into rationals
+	 * Helper function to format simple fractions into rationals
 	 * @param coef
 	 * @return
 	 */

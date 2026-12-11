@@ -43,7 +43,7 @@ public abstract class Hit implements Iterable<Hsp>{
 	private final String hitDef;
 	private final String hitAccession;
 	/**
-	 * the length of the hit sequence
+	 * The length of the hit sequence
 	 */
 	private final int hitLen;
 	private final List<Hsp> hsps;
@@ -112,7 +112,7 @@ public abstract class Hit implements Iterable<Hsp>{
 	}
 
 	/**
-	 * returns the reference to the original and whole sequence hit in the database.
+	 * Returns the reference to the original and whole sequence hit in the database.
 	 * Available only if the ResultFactory implements setHitReferences and
 	 * it was used before the parsing with SearchIO
 	 * @return Sequence object

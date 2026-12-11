@@ -119,7 +119,7 @@ public class StartupParameters {
 		return pdb1;
 	}
 	/**
-	 * mandatory argument to set the first PDB (and optionally chain ID) to be aligned.
+	 * Mandatory argument to set the first PDB (and optionally chain ID) to be aligned.
 	 *
 	 * @param pdb1
 	 */
@@ -131,7 +131,7 @@ public class StartupParameters {
 	}
 
 	/**
-	 * mandatory argument to set the second PDB (and optionally chain ID) to be aligned.
+	 * Mandatory argument to set the second PDB (and optionally chain ID) to be aligned.
 	 *  @param pdb2
 	 */
 	public void setPdb2(String pdb2) {
@@ -156,7 +156,7 @@ public class StartupParameters {
 	}
 
 	/**
-	 * mandatory argument to set the location of PDB files.
+	 * Mandatory argument to set the location of PDB files.
 	 *
 	 * @param pdbFilePath
 	 */

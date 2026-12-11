@@ -45,7 +45,7 @@ public class AFPTwister {
 			.getLogger(AFPTwister.class);
 
 	/**
-	 * calculate the total rmsd of the blocks output a merged pdb file for both
+	 * Calculate the total rmsd of the blocks output a merged pdb file for both
 	 * proteins protein 1, in chain A protein 2 is twisted according to the
 	 * twists detected, in chain B
 	 *
@@ -155,7 +155,7 @@ public class AFPTwister {
 	}
 
 	/**
-	 * superimposing according to the optimized alignment
+	 * Superimposing according to the optimized alignment
 	 *
 	 * @param afpChain
 	 * @param ca1
@@ -241,7 +241,7 @@ public class AFPTwister {
 	}
 
 	/**
-	 * transform the coordinates in the ca2 according to the superimposing of
+	 * Transform the coordinates in the ca2 according to the superimposing of
 	 * the given position pairs. No Cloning, transforms input atoms.
 	 */
 	// orig name: transPdb

@@ -150,7 +150,7 @@ public abstract class Result implements Iterable<Hit>{
 		return programSpecificParameters.get(key);
 	}
 	/**
-	 * returns the reference to the original and whole sequence used to query the database.
+	 * Returns the reference to the original and whole sequence used to query the database.
 	 * Available only if the ResultFactory implements setQueryReferences and
 	 * it was used before the parsing with SearchIO
 	 * @return Sequence object

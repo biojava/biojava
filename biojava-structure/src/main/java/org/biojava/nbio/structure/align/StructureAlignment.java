@@ -39,7 +39,7 @@ public interface StructureAlignment {
 	public AFPChain align(Atom[] ca1, Atom[] ca2) throws StructureException;
 
 	/**
-	 * run an alignment and also send a bean containing the parameters.
+	 * Run an alignment and also send a bean containing the parameters.
 	 *
 	 * @param ca1
 	 * @param ca2

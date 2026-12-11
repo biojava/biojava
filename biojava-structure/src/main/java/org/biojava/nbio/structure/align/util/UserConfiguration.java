@@ -290,7 +290,7 @@ public class UserConfiguration
 	}
 
 	/**
-	 * convert Configuration to an XML file so it can be serialized
+	 * Convert Configuration to an XML file so it can be serialized
 	 *
 	 * @param pw
 	 * @return XMLWriter
@@ -308,7 +308,7 @@ public class UserConfiguration
 
 
 	/**
-	 * convert Configuration to an XML file so it can be serialized
+	 * Convert Configuration to an XML file so it can be serialized
 	 * add to an already existing xml file.
 	 *
 	 * @param xw the XML writer to use

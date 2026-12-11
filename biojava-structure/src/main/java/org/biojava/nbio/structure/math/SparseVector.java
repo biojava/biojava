@@ -71,7 +71,7 @@ public class SparseVector implements Serializable{
 	}
 
 	/**
-	 * get a value
+	 * Get a value
 	 *
 	 * @param i
 	 * @return  return symbolTable[i]

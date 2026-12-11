@@ -58,7 +58,7 @@ public enum PolymerType implements Serializable {
      */
     peptideNucleicAcid("peptide nucleic acid"),
     /**
-     * if all else fails...
+     * If all else fails...
      */
     unknown(null);
 

@@ -162,7 +162,7 @@ public class EmblReference {
 	}
 
 	/**
-	 * return copy of EmblReference
+	 * Return copy of EmblReference
 	 *
 	 * @param emblReference
 	 * @return EmblReference

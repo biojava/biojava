@@ -78,7 +78,7 @@ public class DownloadChemCompProvider implements ChemCompProvider {
     private static final ChemCompProvider fallback = new ReducedChemCompProvider(); // Fallback provider if the download fails
 
     /**
-     * by default we will download only some of the files. User has to request that all files should be downloaded...
+     * By default we will download only some of the files. User has to request that all files should be downloaded...
      */
     boolean downloadAll = false;
 

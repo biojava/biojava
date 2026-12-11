@@ -441,7 +441,7 @@ public class AFPAlignmentDisplay
 	}
 
 	/**
-	 * get the block number for an aligned position
+	 * Get the block number for an aligned position
 	 *
 	 * @param afpChain
 	 * @param aligPos

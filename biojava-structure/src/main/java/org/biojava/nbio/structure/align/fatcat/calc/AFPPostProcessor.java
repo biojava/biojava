@@ -33,7 +33,7 @@ import org.biojava.nbio.structure.align.model.AFPChain;
 import java.util.List;
 
 /**
- * does post processing after alignment chaining
+ * Does post processing after alignment chaining
  *
  * @author Andreas Prlic
  *
@@ -71,7 +71,7 @@ public class AFPPostProcessor
 	}
 
 	/**
-	 * in some special cases, there is no magnificent twists in the
+	 * In some special cases, there is no magnificent twists in the
 	 * final chaining result; however, their rmsd (original and after
 	 * optimizing) are very large. Therefore, a post-process is taken
 	 * to split the blocks further at the relative bad connections (
@@ -160,7 +160,7 @@ public class AFPPostProcessor
 	}
 
 	/**
-	 * remove the artifical small rigid-body superimpose in the middle
+	 * Remove the artifical small rigid-body superimpose in the middle
 	 * clust the similar superimpositions (caused by the small flexible
 	 * region, which is detected as a separate rigid superimposing region by adding
 	 * two twists before and after it(artifically!)
@@ -322,7 +322,7 @@ public class AFPPostProcessor
 
 
 	/**
-	 * return the rmsd of two blocks
+	 * Return the rmsd of two blocks
 	 */
 	private static double combineRmsd(int b1, int b2, AFPChain afpChain,Atom[] ca1,Atom[] ca2)
 	{

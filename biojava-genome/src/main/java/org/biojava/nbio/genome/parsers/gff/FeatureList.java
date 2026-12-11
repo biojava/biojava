@@ -466,7 +466,7 @@ public class FeatureList extends ArrayList<FeatureI> {
 	}
 
 	/**
-	 * used by sort routine
+	 * Used by sort routine
 	 */
 	private class FeatureComparator implements Comparator<FeatureI>, Serializable {
 	private static final long serialVersionUID = 1;

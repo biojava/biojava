@@ -69,7 +69,7 @@ public interface Ontology  {
 	public String getDescription();
 
 	/**
-	 * set the description of this ontology
+	 * Set the description of this ontology
 	 *
 	 * @param description
 	 */

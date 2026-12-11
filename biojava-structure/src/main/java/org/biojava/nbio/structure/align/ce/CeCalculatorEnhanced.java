@@ -327,7 +327,7 @@ public class CeCalculatorEnhanced {
 	}
 
 	/**
-	 * build up intramolecular distance matrix dist1 & dist2
+	 * Build up intramolecular distance matrix dist1 & dist2
 	 *
 	 * @param ca
 	 * @param nse
@@ -1117,7 +1117,7 @@ public class CeCalculatorEnhanced {
 	}
 
 	/**
-	 * set the Atoms for a particular residue position.
+	 * Set the Atoms for a particular residue position.
 	 * Requires that atom.getParent returns the correct group!
 	 * take care during cloning of atoms. Best to use StructureTools.cloneCaAtoms();
 	 *
@@ -1172,7 +1172,7 @@ public class CeCalculatorEnhanced {
 
 
 	/**
-	 * calc initial RMSD for bestTrace1 in debug only
+	 * Calc initial RMSD for bestTrace1 in debug only
 	 *
 	 */
 	private void checkPrintRmsdNew(int traceMaxSize, int winSize, Atom[] ca1, Atom[] ca2) throws StructureException{
@@ -1762,7 +1762,7 @@ public class CeCalculatorEnhanced {
 
 
 	/**
-	 * superimpose and get rmsd
+	 * Superimpose and get rmsd
 	 *
 	 * @param pro1
 	 * @param pro2
@@ -2007,7 +2007,7 @@ public class CeCalculatorEnhanced {
 		14.46,14.51,14.57,14.62,14.67,14.72,14.77,14.83,14.88,14.93};
 
 	/**
-	 * copy data from this class into AFPChain container object.
+	 * Copy data from this class into AFPChain container object.
 	 *
 	 * @param afpChain
 	 * @param ca1

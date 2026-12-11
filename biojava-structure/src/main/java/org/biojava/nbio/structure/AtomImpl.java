@@ -199,7 +199,7 @@ public class AtomImpl implements Atom {
 	}
 
 	/**
-	 * returns and identical copy of this  object .
+	 * Returns and identical copy of this  object .
 	 * @return  and identical copy of this  object
 	 */
 	@Override

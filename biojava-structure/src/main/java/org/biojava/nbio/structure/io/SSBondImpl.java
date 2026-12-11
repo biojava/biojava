@@ -116,7 +116,7 @@ public class SSBondImpl implements PDBRecord, Cloneable {
 	}
 
 	/**
-	 * get serial number of this SSBOND in PDB file
+	 * Get serial number of this SSBOND in PDB file
 	 *
 	 * @param serNum
 	 */

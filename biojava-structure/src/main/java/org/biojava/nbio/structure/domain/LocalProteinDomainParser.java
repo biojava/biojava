@@ -51,7 +51,7 @@ public class LocalProteinDomainParser {
 
 
 	/**
-	 * make sure this class can only get accessed via the static method calls
+	 * Make sure this class can only get accessed via the static method calls
 	 *
 	 */
 	private LocalProteinDomainParser(){

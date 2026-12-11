@@ -68,23 +68,23 @@ public class SecStrucCalc {
 	private static final Logger logger =
 			LoggerFactory.getLogger(SecStrucCalc.class);
 
-	/** min distance between two residues */
+	/** Min distance between two residues */
 	public static final double MINDIST = 0.5;
 
-	/** min distance of two CA atoms if H-bonds are allowed to form */
+	/** Min distance of two CA atoms if H-bonds are allowed to form */
 	public static final double CA_MIN_DIST = 9.0;
 
-	/** max distance CA atoms in peptide bond (backbone discontinuity) */
+	/** Max distance CA atoms in peptide bond (backbone discontinuity) */
 	public static final double MAX_PEPTIDE_BOND_LENGTH = 2.5;
 
 	/** Minimal H-bond energy in cal/mol */
 	public static final int HBONDLOWENERGY  = -9900;
 
-	/** higher limit for H-bond energy */
+	/** Higher limit for H-bond energy */
 	public static final double HBONDHIGHENERGY = -500.0;
 
 	/**
-	 * constant for electrostatic energy
+	 * Constant for electrostatic energy
 	 * <pre>
 	 *      f  *  q1 *   q2  *  scale
 	 * Q = -332 * 0.42 * 0.20 * 1000.0

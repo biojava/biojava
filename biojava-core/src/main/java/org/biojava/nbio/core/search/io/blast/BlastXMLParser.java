@@ -211,7 +211,7 @@ public class BlastXMLParser implements ResultFactory {
 	}
 
 	/**
-	 * fill the map association between sequences an a unique id
+	 * Fill the map association between sequences an a unique id
 	 */
 	private void mapIds() {
 		if (queryReferences != null) {

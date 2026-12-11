@@ -29,7 +29,7 @@ public class CeSideChainMain  extends CeMain implements StructureAlignment {
 	public static final String algorithmName = "jCE-sidechain";
 
 	/**
-	 *  version history:
+	 *  Version history:
 	 *  2.4 - Added more parameters to the command line, including -maxOptRMSD
 	 *  2.3 - Initial version
 	 */

@@ -39,7 +39,7 @@ public class AFPOptimizer
 	public static final boolean debug = FatCatAligner.debug;
 
 	/**
-	 * optimize the alignment by dynamic programming
+	 * Optimize the alignment by dynamic programming
 	 */
 	public static void optimizeAln(FatCatParameters params, AFPChain afpChain,Atom[] ca1, Atom[] ca2) throws StructureException
 	{
@@ -160,7 +160,7 @@ public class AFPOptimizer
 	}
 
 	/**
-	 * get the afp list and residue list for each block
+	 * Get the afp list and residue list for each block
 	 */
 
 	public static void blockInfo(AFPChain afpChain)
@@ -199,7 +199,7 @@ public class AFPOptimizer
 	}
 
 	/**
-	 * to update the chaining score after block delete and merge processed
+	 * To update the chaining score after block delete and merge processed
 	 * the blockScore value is important for significance evaluation
 	 */
 	public static void updateScore(FatCatParameters params, AFPChain afpChain)

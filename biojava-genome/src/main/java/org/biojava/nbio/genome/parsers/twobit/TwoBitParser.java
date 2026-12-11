@@ -31,7 +31,7 @@ import java.io.RandomAccessFile;
 import java.util.HashMap;
 
 /**
- * downloaded from http://storage.bioinf.fbb.msu.ru/~roman/TwoBitParser.java
+ * Downloaded from http://storage.bioinf.fbb.msu.ru/~roman/TwoBitParser.java
  *
  * Class is a parser of UCSC Genome Browser file format .2bit used to store
  * nucleotide sequence information. This class extends InputStream and can

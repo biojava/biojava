@@ -101,7 +101,7 @@ public class EcodFactory {
 	}
 
 	/**
-	 * removes SoftReferences which have already been garbage collected
+	 * Removes SoftReferences which have already been garbage collected
 	 */
 	private static void releaseReferences() {
 		synchronized(versionedEcodDBs) {

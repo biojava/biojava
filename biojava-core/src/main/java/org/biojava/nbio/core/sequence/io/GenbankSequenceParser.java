@@ -67,7 +67,7 @@ public class GenbankSequenceParser<S extends AbstractSequence<C>, C extends Comp
 	private boolean isCircularSequence;
 	private Map<String, List<DBReferenceInfo>> mapDB;
 	/**
-	 * this data structure collects list of features extracted from the
+	 * This data structure collects list of features extracted from the
 	 * FEATURE_TAG section They are organized by list of the same type (i.e.
 	 * same genbank Feature) and are provided with location
 	 */
@@ -123,7 +123,7 @@ public class GenbankSequenceParser<S extends AbstractSequence<C>, C extends Comp
 
 	protected static final InsdcParser locationParser = new InsdcParser(DataSource.GENBANK);
 	/**
-	 * sections start at a line and continue till the first line afterwards with a
+	 * Sections start at a line and continue till the first line afterwards with a
 	 * 	non-whitespace first character
 	 * 	we want to match any of the following as a new section within a section
 	 * 	  \s{0,8} word \s{0,7} value

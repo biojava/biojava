@@ -70,7 +70,7 @@ public class SmithWaterman3Daligner extends AbstractStructureAlignment implement
 	private static final Logger logger = LoggerFactory.getLogger(SmithWaterman3Daligner.class);
 
 	/**
-	 *  version history:
+	 *  Version history:
 	 *  1.1 - Added a maxRMSD and minLen parameters
 	 *  1.0 - Initial version
 	 */

@@ -51,7 +51,7 @@ public class CeMain extends AbstractStructureAlignment implements StructureAlign
 	public static final String algorithmName = "jCE";
 
 	/**
-	 *  version history:
+	 *  Version history:
 	 *  1.2 - Added more parameters to the command line, including -maxOptRMSD
 	 *  1.1 - Additional parameters
 	 *  1.0 - Initial port from C code

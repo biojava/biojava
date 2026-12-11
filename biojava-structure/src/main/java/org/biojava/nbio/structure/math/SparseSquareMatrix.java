@@ -53,7 +53,7 @@ public class SparseSquareMatrix implements Serializable {
 	private SparseVector[] rows;   // the rows, each row is a sparse vector
 
 	/**
-	 * initialize an N-by-N matrix of all 0s
+	 * Initialize an N-by-N matrix of all 0s
 	 *
 	 * @param N - size
 	 */
@@ -66,7 +66,7 @@ public class SparseSquareMatrix implements Serializable {
 	}
 
 	/**
-	 * set A[i][j] = value
+	 * Set A[i][j] = value
 	 *
 	 * @param i
 	 * @param j
@@ -81,7 +81,7 @@ public class SparseSquareMatrix implements Serializable {
 	}
 
 	/**
-	 * access a value at i,j
+	 * Access a value at i,j
 	 *
 	 * @param i
 	 * @param j
@@ -96,7 +96,7 @@ public class SparseSquareMatrix implements Serializable {
 	}
 
 	/**
-	 * return the number of nonzero entries (not the most efficient implementation)
+	 * Return the number of nonzero entries (not the most efficient implementation)
 	 *
 	 * @return
 	 */
@@ -130,7 +130,7 @@ public class SparseSquareMatrix implements Serializable {
 	}
 
 	/**
-	 * return C = A + B
+	 * Return C = A + B
 	 *
 	 * @param B
 	 * @return

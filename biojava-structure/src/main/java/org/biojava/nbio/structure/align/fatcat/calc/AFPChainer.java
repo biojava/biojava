@@ -356,7 +356,7 @@ public class AFPChainer
 	}
 
 	/**
-	 * return the gaps between this and afp
+	 * Return the gaps between this and afp
 	 * requiring afp1 >  afp2
 	 * ( operator % in C)
 	 */
@@ -369,7 +369,7 @@ public class AFPChainer
 	}
 
 	/**
-	 * return the mis-matched between this and afp
+	 * Return the mis-matched between this and afp
 	 *     requiring  AFP1 > afp2
 	 *     (operator / in C)
 	 * @param afp1
@@ -434,7 +434,7 @@ public class AFPChainer
 
 
 	/**
-	 * derive the optimal chaining of AFPs by trace-back
+	 * Derive the optimal chaining of AFPs by trace-back
 	 */
 	private static void traceBack(int[] pre, int currafp0, int twist, FatCatParameters params, AFPChain afpChain,Atom[] ca1, Atom[]ca2)
 	{
@@ -641,7 +641,7 @@ public class AFPChainer
 
 
 	/**
-	 * the the RMSD for the residues defined in the two arrays
+	 * The the RMSD for the residues defined in the two arrays
 	 *
 	 * @param focusResn
 	 * @param focusRes1

@@ -92,7 +92,7 @@ public class InputStreamProvider {
 
 
 	/**
-	 * open the file and read the magic number from the beginning
+	 * Open the file and read the magic number from the beginning
 	 * this is used to determine the compression type
 	 *
 	 * @param in an input stream to read from

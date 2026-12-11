@@ -217,7 +217,7 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 	}
 
 	/**
-	 * define supported file extensions
+	 * Define supported file extensions
 	 * compressed extensions .Z,.gz do not need to be specified
 	 * they are dealt with automatically.
 	 */
@@ -232,7 +232,7 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 	}
 
 	/**
-	 * clear the supported file extensions
+	 * Clear the supported file extensions
 	 *
 	 */
 	public void clearExtensions(){

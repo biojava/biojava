@@ -36,7 +36,7 @@ public class Comparison {
 	private static final int caseShift = 'a' - 'A';
 
 	/**
-	 * this is a gapped PID calculation
+	 * This is a gapped PID calculation
 	 *
 	 * @param seq1
 	 *            SequenceI

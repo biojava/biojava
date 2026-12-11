@@ -63,12 +63,12 @@ public class SearchIO implements Iterable<Result>{
 	final private File file;
 
 	/**
-	 * this threshold applies in retrieving hsp. Those having e-value below this
+	 * This threshold applies in retrieving hsp. Those having e-value below this
 	 * will not be loaded.
 	 */
 	private double evalueThreshold = Double.MAX_VALUE;
 	/**
-	 * contains one object per query sequence describing search results.
+	 * Contains one object per query sequence describing search results.
 	 * Sometime also referred as Iterations.
 	 */
 	private List<Result> results;
@@ -134,7 +134,7 @@ public class SearchIO implements Iterable<Result>{
 	}
 
 	/**
-	 * used to write a search report using the guessed or specified factory
+	 * Used to write a search report using the guessed or specified factory
 	 *
 	 * @throws java.io.IOException for file access related issues
 	 * @throws java.text.ParseException for file format related issues

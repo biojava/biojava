@@ -48,7 +48,7 @@ public class SerializableCache <K,V>{
 
 
 	/**
-	 * set cacheFileName to null to disable caching
+	 * Set cacheFileName to null to disable caching
 	 *
 	 * @param cacheFileName
 	 */

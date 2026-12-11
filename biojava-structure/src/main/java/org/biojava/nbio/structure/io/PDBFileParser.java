@@ -250,7 +250,7 @@ public class PDBFileParser  {
 
 	private boolean atomOverflow;
 
-	/** flag to tell parser to only read Calpha coordinates **/
+	/** Flag to tell parser to only read Calpha coordinates **/
 	private boolean parseCAonly;
 
 
@@ -299,7 +299,7 @@ public class PDBFileParser  {
 
 	}
 
-	/** initiate new resNum, either Hetatom, Nucleotide, or AminoAcid */
+	/** Initiate new resNum, either Hetatom, Nucleotide, or AminoAcid */
 	private Group getNewGroup(String recordName,Character aminoCode1, String aminoCode3) {
 
 		Group g = ChemCompGroupFactory.getGroupFromChemCompDictionary(aminoCode3);
@@ -1971,7 +1971,7 @@ public class PDBFileParser  {
 	}
 
 
-	/** safes repeating a few lines ... */
+	/** Safes repeating a few lines ... */
 	private Integer conect_helper (String line,int start,int end) {
 		if (line.length() < end) return null;
 

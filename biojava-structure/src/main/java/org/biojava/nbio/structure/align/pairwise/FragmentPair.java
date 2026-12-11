@@ -29,7 +29,7 @@ import org.biojava.nbio.structure.jama.Matrix;
 
 
 /**
- * a pair of fragments of two protein structures
+ * A pair of fragments of two protein structures
  *
  * @author Andreas Prlic
  * @since 1.5

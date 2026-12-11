@@ -25,7 +25,7 @@ import java.util.List;
 
 
 /**
- * this class contains the parsed data of embl file
+ * This class contains the parsed data of embl file
  *
  * @author Noor Aldeen Al Mbaidin
  * @since 5.0.0

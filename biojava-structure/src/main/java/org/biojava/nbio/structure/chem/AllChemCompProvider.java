@@ -51,7 +51,7 @@ public class AllChemCompProvider implements ChemCompProvider, Runnable {
     }
 
     /**
-     * make sure all paths are initialized correctly
+     * Make sure all paths are initialized correctly
      */
     private static void initPath() {
         if (path == null) {

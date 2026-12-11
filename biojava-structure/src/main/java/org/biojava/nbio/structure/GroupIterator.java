@@ -71,7 +71,7 @@ public class GroupIterator implements Iterator<Group> {
 	}
 
 
-	/** needed to do a copy of iterator ... */
+	/** Needed to do a copy of iterator ... */
 	private Structure getStructure() { return structure         ;}
 	private int  getModelPos()       { return current_model_pos ;}
 	private void setModelPos(int pos){ current_model_pos = pos  ;}
@@ -94,14 +94,14 @@ public class GroupIterator implements Iterator<Group> {
 	}
 
 
-	/** is there a group after the current one in the structure? */
+	/** Is there a group after the current one in the structure? */
 	@Override
 	public boolean hasNext() {
 		return hasSubGroup(current_model_pos,current_chain_pos , current_group_pos +1) ;
 	}
 
 	/**
-	 * recursive method to determine if there is a next group. Helper
+	 * Recursive method to determine if there is a next group. Helper
 	 * method for hasNext().
 	 * @see #hasNext
 	 */
@@ -157,7 +157,7 @@ public class GroupIterator implements Iterator<Group> {
 	}
 
 	/**
-	 * get next Group.
+	 * Get next Group.
 	 * @return next Group
 	 * @throws NoSuchElementException ...
 	 */
@@ -170,7 +170,7 @@ public class GroupIterator implements Iterator<Group> {
 	}
 
 	/**
-	 * recursive method to retrieve the next group. Helper
+	 * Recursive method to retrieve the next group. Helper
 	 * method for gext().
 	 * @see #next
 	 */
@@ -205,7 +205,7 @@ public class GroupIterator implements Iterator<Group> {
 	}
 
 	/**
-	 * does nothing .
+	 * Does nothing .
 	 */
 	@Override
 	public void remove() {

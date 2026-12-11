@@ -60,7 +60,7 @@ public class SynchronizedOutFile {
 	}
 
 	/**
-	 * create a thread safe wrapper for working with this file
+	 * Create a thread safe wrapper for working with this file
 	 *
 	 * @param f
 	 */

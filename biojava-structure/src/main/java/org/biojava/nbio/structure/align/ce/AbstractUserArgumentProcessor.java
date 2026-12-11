@@ -434,7 +434,7 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
     }
 
 	/**
-	 * check if the result should be written to the local file system
+	 * Check if the result should be written to the local file system
 	 *
 	 * @param afpChain
 	 * @param ca1
@@ -585,7 +585,7 @@ public abstract class AbstractUserArgumentProcessor implements UserArgumentProce
 	}
 
 	/**
-	 * apply a number of rules to fix the name of the structure if it did not get set during loading.
+	 * Apply a number of rules to fix the name of the structure if it did not get set during loading.
 	 *
 	 * @param s
 	 * @param file

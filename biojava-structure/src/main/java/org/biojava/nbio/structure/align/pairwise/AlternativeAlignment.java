@@ -110,7 +110,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * print the idx positions of this alignment
+	 * Print the idx positions of this alignment
 	 *
 	 * @return a String representation
 	 */
@@ -135,7 +135,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * get the number of the cluster this alignment belongs to
+	 * Get the number of the cluster this alignment belongs to
 	 *
 	 * @return an int giving the number of the cluster
 	 */
@@ -146,7 +146,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * set the number of the cluster this alignment belongs to.
+	 * Set the number of the cluster this alignment belongs to.
 	 * All alignments in a cluster are quite similar.
 	 *
 	 * @param cluster the number of the cluster
@@ -163,7 +163,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * the rms in the structurally equivalent regions
+	 * The rms in the structurally equivalent regions
 	 *
 	 * @param rms
 	 */
@@ -172,7 +172,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * the alignment score
+	 * The alignment score
 	 *
 	 * @return the score of this alignment
 	 */
@@ -186,7 +186,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * return the number of gaps in this alignment
+	 * Return the number of gaps in this alignment
 	 *
 	 * @return the number of Gaps
 	 */
@@ -195,7 +195,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * returns the number of equivalent residues in this alignment
+	 * Returns the number of equivalent residues in this alignment
 	 *
 	 * @return the number of equivalent residues
 	 */
@@ -204,7 +204,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * the positions of the structure equivalent positions in atom set 1
+	 * The positions of the structure equivalent positions in atom set 1
 	 *
 	 * @return the array of the positions
 	 */
@@ -213,7 +213,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * the positions of the structure equivalent atoms in atom set 2
+	 * The positions of the structure equivalent atoms in atom set 2
 	 *
 	 * @return the array of the positions
 	 */
@@ -272,7 +272,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * returns the sequential number of this alternative alignment
+	 * Returns the sequential number of this alternative alignment
 	 *
 	 * @return the sequential number of this alternative alignment
 	 */
@@ -285,7 +285,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * rotate and shift atoms with currentRotMatrix and current Tranmatrix
+	 * Rotate and shift atoms with currentRotMatrix and current Tranmatrix
 	 *
 	 * @param ca
 	 */
@@ -715,7 +715,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * returns the rotation matrix that needs to be applied to structure 2 to rotate on structure 1
+	 * Returns the rotation matrix that needs to be applied to structure 2 to rotate on structure 1
 	 *
 	 * @return the rotation Matrix
 	 */
@@ -724,7 +724,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * returns the shift vector that has to be applied on structure to to shift on structure one
+	 * Returns the shift vector that has to be applied on structure to to shift on structure one
 	 *
 	 * @return the shift vector
 	 */
@@ -735,7 +735,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * calculates  scores for this alignment ( %id )
+	 * Calculates  scores for this alignment ( %id )
 	 * @param ca1 set of Atoms for molecule 1
 	 * @param ca2 set of Atoms for molecule 2
 	 *
@@ -762,7 +762,7 @@ public class AlternativeAlignment implements Serializable{
 
 
 	/**
-	 * create an artifical Structure object that contains the two
+	 * Create an artifical Structure object that contains the two
 	 * structures superimposed onto each other. Each structure is in a separate model.
 	 * Model 1 is structure 1 and Model 2 is structure 2.
 	 *
@@ -792,7 +792,7 @@ public class AlternativeAlignment implements Serializable{
 	}
 
 	/**
-	 * converts the alignment to a PDB file
+	 * Converts the alignment to a PDB file
 	 * each of the structures will be represented as a model.
 	 *
 	 *

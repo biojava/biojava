@@ -1209,7 +1209,7 @@ public class AlignmentTools {
 
 
 	/**
-	 * get an artificial List of chains containing the Atoms and groups.
+	 * Get an artificial List of chains containing the Atoms and groups.
 	 * Does NOT rotate anything.
 	 * @param ca
 	 * @return a list of Chains that is built up from the Atoms in the ca array
@@ -1336,7 +1336,7 @@ public class AlignmentTools {
 	}
 
 	/**
-	 * only shift CA positions.
+	 * Only shift CA positions.
 	 *
 	 */
 	public static void shiftCA2(AFPChain afpChain, Atom[] ca2,  Matrix m, Atom shift, Group[] twistedGroups) {

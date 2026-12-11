@@ -57,7 +57,7 @@ public class StringManipulationHelper  {
 	private final static Logger logger = LoggerFactory.getLogger(StringManipulationHelper.class);
 
 	/**
-	 * we are using Unix endline here, since this is used for testing XML and it
+	 * We are using Unix endline here, since this is used for testing XML and it
 	 * is part of the XML recommendations: <a href
 	 * ="http://www.w3.org/TR/REC-xml/#sec-line-ends"
 	 * >http://www.w3.org/TR/REC-xml/#sec-line-ends</a>

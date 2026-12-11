@@ -39,7 +39,7 @@ public class FatCat
 {
 
 	/**
-	 *  version history:
+	 *  Version history:
 	 *  1.1 - Added more parameters to the command line
 	 *  1.0 - Initial version
 	 */

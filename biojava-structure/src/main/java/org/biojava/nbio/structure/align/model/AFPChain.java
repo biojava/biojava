@@ -472,7 +472,7 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 	/**
-	 * used temporarily during XML serialization to track the PDB positions of the alignment
+	 * Used temporarily during XML serialization to track the PDB positions of the alignment
 	 *
 	 * @return String array
 	 */
@@ -511,7 +511,7 @@ public class AFPChain implements Serializable, Cloneable {
 
 
 	/**
-	 * get the maximum nr of Twists that are allowed...
+	 * Get the maximum nr of Twists that are allowed...
 	 *
 	 * @return maxTra, the max nr of twists
 	 */
@@ -857,7 +857,7 @@ public class AFPChain implements Serializable, Cloneable {
 
 
 	/**
-	 * tracks the residues of the initial blocks (before optimization)
+	 * Tracks the residues of the initial blocks (before optimization)
 	 *
 	 *
 	 * @return list of block residues
@@ -1089,7 +1089,7 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 	/**
-	 * this is the init-RMSD, not the final RMSD after refinement.
+	 * This is the init-RMSD, not the final RMSD after refinement.
 	 *
 	 * @return totalRmsdIni
 	 */
@@ -1099,7 +1099,7 @@ public class AFPChain implements Serializable, Cloneable {
 	}
 
 	/**
-	 * this is the init-RMSD, not the final RMSD after refinement.
+	 * This is the init-RMSD, not the final RMSD after refinement.
 	 *
 	 * @param totalRmsdIni
 	 */

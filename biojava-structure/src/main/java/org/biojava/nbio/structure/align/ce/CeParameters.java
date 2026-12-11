@@ -196,7 +196,7 @@ public class CeParameters implements ConfigStrucAligParams  {
 	}
 
 	/**
-	 * the Max gap size parameter G . default is 30, which was
+	 * The Max gap size parameter G . default is 30, which was
 	 * described to obtained empirically in the CE paper.
 	 * the larger the max gap size, the longer the compute time,
 	 * but in same cases drastically improved results. Set to -1 for unlimited gap size.
@@ -282,7 +282,7 @@ public class CeParameters implements ConfigStrucAligParams  {
 
 
 	/**
-	 * set the maximum RMSD cutoff to be applied during alignment optimization. (default: 99 = unlimited)
+	 * Set the maximum RMSD cutoff to be applied during alignment optimization. (default: 99 = unlimited)
 	 *
 	 * @param param maxOptRMSD
 	 */

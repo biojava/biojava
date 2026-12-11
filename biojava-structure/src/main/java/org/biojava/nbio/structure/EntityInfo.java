@@ -258,7 +258,7 @@ public class EntityInfo implements Serializable {
 	}
 
 	/**
-	 * get the ID used by Hibernate
+	 * Get the ID used by Hibernate
 	 *
 	 * @return the ID used by Hibernate
 	 */
@@ -267,7 +267,7 @@ public class EntityInfo implements Serializable {
 	}
 
 	/**
-	 * set the ID used by Hibernate
+	 * Set the ID used by Hibernate
 	 *
 	 * @param id
 	 */

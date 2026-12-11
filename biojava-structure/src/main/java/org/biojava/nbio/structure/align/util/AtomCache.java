@@ -638,7 +638,7 @@ public class AtomCache {
 	}
 
 	/**
-	 * set the location at which utility data should be cached.
+	 * Set the location at which utility data should be cached.
 	 *
 	 * @param cachePath
 	 */

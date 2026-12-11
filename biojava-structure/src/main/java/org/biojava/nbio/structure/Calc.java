@@ -57,7 +57,7 @@ public class Calc {
 	private final static Logger logger = LoggerFactory.getLogger(Calc.class);
 
 	/**
-	 * calculate distance between two atoms.
+	 * Calculate distance between two atoms.
 	 *
 	 * @param a
 	 *            an Atom object
@@ -103,7 +103,7 @@ public class Calc {
 	}
 
 	/**
-	 * add two atoms ( a + b).
+	 * Add two atoms ( a + b).
 	 *
 	 * @param a
 	 *            an Atom object
@@ -122,7 +122,7 @@ public class Calc {
 	}
 
 	/**
-	 * subtract two atoms ( a - b).
+	 * Subtract two atoms ( a - b).
 	 *
 	 * @param a
 	 *            an Atom object
@@ -639,7 +639,7 @@ public class Calc {
 	}
 
 	/**
-	 * calculate structure + Matrix coordinates ...
+	 * Calculate structure + Matrix coordinates ...
 	 *
 	 * @param s
 	 *            the structure to operate on
@@ -689,7 +689,7 @@ public class Calc {
 	}
 
 	/**
-	 * shift a structure with a vector.
+	 * Shift a structure with a vector.
 	 *
 	 * @param structure
 	 *            a Structure object
@@ -964,7 +964,7 @@ public class Calc {
 	}
 
 	/**
-	 * creates a virtual C-beta atom. this might be needed when working with GLY
+	 * Creates a virtual C-beta atom. this might be needed when working with GLY
 	 *
 	 * thanks to Peter Lackner for a python template of this method.
 	 *

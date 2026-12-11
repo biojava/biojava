@@ -36,7 +36,7 @@ import org.biojava.nbio.core.sequence.template.Sequence;
  */
 public interface ResultFactory {
 	/**
-	 * returns a list of file extensions associated to this ResultFactory
+	 * Returns a list of file extensions associated to this ResultFactory
 	 *
 	 * @return
 	 */

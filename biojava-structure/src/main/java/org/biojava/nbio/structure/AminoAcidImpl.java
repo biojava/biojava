@@ -36,7 +36,7 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 
 	private static final long serialVersionUID = -6018854413829044230L;
 
-	/** this is an Amino acid. type is "amino". */
+	/** This is an Amino acid. type is "amino". */
 	public static final GroupType type = GroupType.AMINOACID;
 
 	/**
@@ -47,7 +47,7 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 	private String recordType; // allows to distinguish between AAs that have been created from SEQRES records and ATOM records
 
 	/**
-	 * inherits most from Hetero and has just a few extensions.
+	 * Inherits most from Hetero and has just a few extensions.
 	 */
 	public AminoAcidImpl() {
 		super();
@@ -125,7 +125,7 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 		return recordType;
 	}
 
-	/** string representation. */
+	/** String representation. */
 	@Override
 	public String toString(){
 
@@ -141,7 +141,7 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 
 	}
 	/**
-	 * set three character name of AminoAcid.
+	 * Set three character name of AminoAcid.
 	 *
 	 * @param s  a String specifying the PDBName value
 	 * @see #getPDBName()
@@ -155,7 +155,7 @@ public class AminoAcidImpl extends HetatomImpl implements AminoAcid {
 
 
 	/**
-	 * returns and identical copy of this Group object .
+	 * Returns and identical copy of this Group object .
 	 * @return  and identical copy of this Group object
 	 */
 	@Override

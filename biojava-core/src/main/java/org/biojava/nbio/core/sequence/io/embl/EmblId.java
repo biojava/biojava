@@ -64,7 +64,7 @@ public class EmblId {
 	}
 
 	/**
-	 * return the sequence version
+	 * Return the sequence version
 	 *
 	 * @return String
 	 */

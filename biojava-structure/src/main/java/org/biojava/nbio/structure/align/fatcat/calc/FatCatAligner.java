@@ -120,7 +120,7 @@ public class FatCatAligner
 
 
 	/**
-	 * runs rigid chaining process
+	 * Runs rigid chaining process
 	 *
 	 */
 	private static Group[] rChainAfp(FatCatParameters params, AFPChain afpChain, Atom[] ca1, Atom[] ca2) throws StructureException{
@@ -130,7 +130,7 @@ public class FatCatAligner
 	}
 
 	/**
-	 * run AFP chaining allowing up to maxTra flexible regions.
+	 * Run AFP chaining allowing up to maxTra flexible regions.
 	 * Input is original coordinates.
 	 *
 	 */

@@ -74,14 +74,14 @@ public class Hashcoder {
 	}
 
 	/**
-	 * long support done by shifting by 32 (using unsigned shift)
+	 * Long support done by shifting by 32 (using unsigned shift)
 	 */
 	public static int hash(int seed, long l) {
 		return (PRIME * seed) + (int) (l ^ (l >>> 32));
 	}
 
 	/**
-	 * float support done via {@link Float#floatToIntBits(float)} which allows
+	 * Float support done via {@link Float#floatToIntBits(float)} which allows
 	 * the encoding of a float as an int. We can then hash as normal.
 	 */
 	public static int hash(int seed, float f) {
@@ -89,7 +89,7 @@ public class Hashcoder {
 	}
 
 	/**
-	 * double support which is done using the same technique as float hashing
+	 * Double support which is done using the same technique as float hashing
 	 * except we convert to a long not to an int.
 	 */
 	public static int hash(int seed, double d) {

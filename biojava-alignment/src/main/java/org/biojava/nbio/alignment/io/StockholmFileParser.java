@@ -96,7 +96,7 @@ public class StockholmFileParser {
 
 	private final static Logger logger = LoggerFactory.getLogger(StockholmFileParser.class);
 
-	/** indicates reading as much as possible, without limits */
+	/** Indicates reading as much as possible, without limits */
 	public static final int INFINITY = -1;
 	/** #=GF &lt;feature&gt; &lt;Generic per-File annotation, free text&gt; */
 	private static final String GENERIC_PER_FILE_ANNOTATION = "GF";
@@ -310,7 +310,7 @@ public class StockholmFileParser {
 	}
 
 	/**
-	 * parses {@link InputStream} and returns a the first contained alignment in a {@link StockholmStructure} object.
+	 * Parses {@link InputStream} and returns a the first contained alignment in a {@link StockholmStructure} object.
 	 * Used mainly for multiple files within the same input stream, (e.g. when reading from Pfam flat files. <br>
 	 * This method leaves the stream open for further calls of {@link #parseNext(int)}.
 	 *
@@ -326,7 +326,7 @@ public class StockholmFileParser {
 	}
 
 	/**
-	 * parses an {@link InputStream} and returns at maximum <code>max</code> objects contained in that file.<br>
+	 * Parses an {@link InputStream} and returns at maximum <code>max</code> objects contained in that file.<br>
 	 * This method leaves the stream open for further calls of {@link #parse(InputStream, int)} (same function) or
 	 * {@link #parseNext(int)}.
 	 *
@@ -605,7 +605,7 @@ public class StockholmFileParser {
 	}
 
 	/**
-	 * usually a single line of:<br>
+	 * Usually a single line of:<br>
 	 * #=GC &lt;feature&gt; &lt;Generic per-Column annotation, exactly 1 char per column&gt;
 	 *
 	 * @param featureName

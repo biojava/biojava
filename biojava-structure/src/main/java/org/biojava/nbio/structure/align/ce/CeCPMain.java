@@ -59,7 +59,7 @@ public class CeCPMain extends CeMain {
 	public static final String algorithmName = "jCE Circular Permutation";
 
 	/**
-	 *  version history:
+	 *  Version history:
 	 *  1.5 - Added more parameters to the command line, including -maxOptRMSD
 	 *  1.4 - Added DuplicationHint parameter and default to duplicating the shorter chain
 	 *  1.3 - Short CPs are now discarded
@@ -600,15 +600,15 @@ public class CeCPMain extends CeMain {
 	 */
 	protected static class CPRange {
 		/**
-		 * last allowed n-term
+		 * Last allowed n-term
 		 */
 		public int n;
 		/**
-		 * midpoint of the alignment
+		 * Midpoint of the alignment
 		 */
 		public int mid;
 		/**
-		 * first allowed c-term
+		 * First allowed c-term
 		 */
 		public int c;
 	}

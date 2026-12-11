@@ -138,7 +138,7 @@ public class AFPCalculator
 	}
 
 	/**
-	 * filter 1 for AFP extraction: the distance of end-to-end
+	 * Filter 1 for AFP extraction: the distance of end-to-end
 	 * @param p1b
 	 * @param p1e
 	 * @param p2b
@@ -157,7 +157,7 @@ public class AFPCalculator
 	}
 
 	/**
-	 * filter 2 for AFP extraction: the context
+	 * Filter 2 for AFP extraction: the context
 	 * @param p1b
 	 * @param p1e
 	 * @param p2b
@@ -202,7 +202,7 @@ public class AFPCalculator
 	}
 
 	/**
-	 * get a continue subset of Atoms based by the starting position and the length
+	 * Get a continue subset of Atoms based by the starting position and the length
 	 *
 	 * @param caall
 	 * @param pos ... the start position

@@ -50,7 +50,7 @@ public class InsdcParser {
 	private final DataSource dataSource;
 
 	/**
-	 * parse a location. if group(1) is null than the feature is on the positive
+	 * Parse a location. if group(1) is null than the feature is on the positive
 	 * strand, group(2) start position, group(3) end position.
 	 */
 	protected static final Pattern singleLocationPattern = Pattern.compile("(?:([A-Za-z\\.0-9_]*?):)?(<?)(\\d+)(\\.{2}|\\^)?(>?)(\\d+)?(>?)?");
@@ -76,14 +76,14 @@ public class InsdcParser {
 	 */
 	protected static final Pattern genbankSplitPattern = Pattern.compile("^\\s?(join|order|bond|complement|)\\(?([\\s\\S]+)\\)?");
 	/**
-	 * designed to recursively split a location string in tokens. Valid tokens
+	 * Designed to recursively split a location string in tokens. Valid tokens
 	 * are those divided by coma that are not inside a bracket. I. e. split on
 	 * the comma only if that comma has zero, or an even number of quotes ahead
 	 * of it.
 	 */
 	protected static final String locationSplitPattern = ",(?=([^\\(|\\)]+\\([^\\(|\\)]+\\))[^\\(|\\)]+)";
 	/**
-	 * these variables are used to compute the global start and end of complex
+	 * These variables are used to compute the global start and end of complex
 	 * features
 	 */
 	protected Integer featureGlobalStart, featureGlobalEnd;
@@ -93,7 +93,7 @@ public class InsdcParser {
 		FLATTEN, HIERARCHICAL;
 	}
 	/**
-	 * define the mode in which complex features should be appended in FLATTEN
+	 * Define the mode in which complex features should be appended in FLATTEN
 	 * mode their will be appended to a single feature in HIERARCHICAL mode, the
 	 * single mother feature will have a tree of features that will reflect the
 	 * construction in genbank file

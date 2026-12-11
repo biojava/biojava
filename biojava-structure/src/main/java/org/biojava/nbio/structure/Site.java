@@ -187,7 +187,7 @@ public class Site implements PDBRecord, Comparable<Site> {
 
 
 	/**
-	 * gets the REMARK 800 description of the site
+	 * Gets the REMARK 800 description of the site
 	 * @return description
 	 */
 	public String getDescription() {
@@ -195,14 +195,14 @@ public class Site implements PDBRecord, Comparable<Site> {
 	}
 
 	/**
-	 * sets the REMARK 800 description of the site
+	 * Sets the REMARK 800 description of the site
 	 */
 	public void setDescription(String description) {
 		this.description = description;
 	}
 
 	/**
-	 * gets the REMARK 800 EVIDENCE CODE for the site.
+	 * Gets the REMARK 800 EVIDENCE CODE for the site.
 	 * @return evidence code
 	 */
 	public String getEvCode() {
@@ -210,7 +210,7 @@ public class Site implements PDBRecord, Comparable<Site> {
 	}
 
 	/**
-	 * sets the REMARK 800 EVIDENCE CODE for the site.
+	 * Sets the REMARK 800 EVIDENCE CODE for the site.
 	 */
 	public void setEvCode(String evCode) {
 		this.evCode = evCode;

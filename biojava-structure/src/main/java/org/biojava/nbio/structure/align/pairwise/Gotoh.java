@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * a class to perform Gotoh algorithm
+ * A class to perform Gotoh algorithm
  *
  * @author Andreas Prlic (Java), Peter Lackner (original C code)
  * @since 10:56:53 AM

@@ -205,7 +205,7 @@ public final class TmAlignCalculator {
 	// ---------------------------------------------------------------------
 	// parameters
 
-	/** d0 and related values; the outputs of the parameter_set4* functions */
+	/** D0 and related values; the outputs of the parameter_set4* functions */
 	private static final class Params {
 		double d0Min, lnorm, scoreD8, d0, d0Search, dcu0;
 	}

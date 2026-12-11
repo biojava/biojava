@@ -27,7 +27,7 @@ public interface ConfigStrucAligParams {
 
 
 	/**
-	 * get the list of parameters that the user can change through the user interface.
+	 * Get the list of parameters that the user can change through the user interface.
 	 *  Parameter names are the same names as the corresponding Get/Set methods.
 	 *
 	 * @return list of parameters

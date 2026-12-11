@@ -32,7 +32,7 @@ import java.util.NoSuchElementException;
 
 
 /**
- * an iterator over all atoms of a structure / group.
+ * An iterator over all atoms of a structure / group.
  * @author Andreas Prlic
  * @since 1.4
  * @version %I% %G%
@@ -182,7 +182,7 @@ public class AtomIterator implements Iterator<Atom> {
 
 	}
 
-	/** does nothing. */
+	/** Does nothing. */
 	@Override
 	public void remove() {
 	}

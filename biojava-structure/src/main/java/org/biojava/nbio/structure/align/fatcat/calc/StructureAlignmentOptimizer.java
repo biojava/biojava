@@ -66,7 +66,7 @@ public class StructureAlignmentOptimizer
 	private static final boolean debug = FatCatAligner.debug;
 
 	/**
-	 * optimize the structural alignment by update the equivalent residues
+	 * Optimize the structural alignment by update the equivalent residues
 	 * and then run dynamic programming
 	 * input: len1 the length of structure 1; c1: the structure information of 1
 	 *        len2 the length of structure 2; c2: the structure information of 2
@@ -177,7 +177,7 @@ public class StructureAlignmentOptimizer
 
 
 	/**
-	 * run the optimization
+	 * Run the optimization
 	 *
 	 * @param maxi maximum nr. of iterations
 	 * @throws StructureException
@@ -194,7 +194,7 @@ public class StructureAlignmentOptimizer
 	}
 
 	/**
-	 * refer CE, similarity = Dc - dij, Dc is increased by 0.5 each cycle,
+	 * Refer CE, similarity = Dc - dij, Dc is increased by 0.5 each cycle,
 	 * optimization continues until either
 	 * i)alignment length is less than 95% of alignment length before optimization
 	 * ii)rmsd is less than 110% of rmsd at the cycle when condition i) was first satisfied
@@ -213,7 +213,7 @@ public class StructureAlignmentOptimizer
 
 
 	/**
-	 * superimpose two structures according to the equivalent residues
+	 * Superimpose two structures according to the equivalent residues
 	 */
 	private void superimposeBySet ()
 	throws StructureException
@@ -311,7 +311,7 @@ public class StructureAlignmentOptimizer
 	}
 
 	/**
-	 * the equivalent residues: residues where Dij &lt;= Dc and i,j is an aligned pair
+	 * The equivalent residues: residues where Dij &lt;= Dc and i,j is an aligned pair
 	 * use the previous superimposing
 	 */
 	private boolean defineEquPos(int alnLen, int[][] alnList)

@@ -34,7 +34,7 @@ import java.util.List;
 @XmlAccessorType(XmlAccessType.PUBLIC_MEMBER)
 
 /**
- * represents a Domain
+ * Represents a Domain
  * @since 3.0.2
  */
 public class Domain implements Comparable<Domain>, Serializable{

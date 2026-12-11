@@ -162,7 +162,7 @@ public class StructurePairAligner {
 	}
 
 	/**
-	 * example usage of this class
+	 * Example usage of this class
 	 *
 	 * @param args
 	 */
@@ -243,7 +243,7 @@ public class StructurePairAligner {
 	}
 
 	/**
-	 * get the results of step 1 - the FragmentPairs used for seeding the
+	 * Get the results of step 1 - the FragmentPairs used for seeding the
 	 * alignment
 	 *
 	 * @return a FragmentPair[] array
@@ -258,7 +258,7 @@ public class StructurePairAligner {
 	}
 
 	/**
-	 * return the alternative alignments that can be found for the two
+	 * Return the alternative alignments that can be found for the two
 	 * structures
 	 *
 	 * @return AlternativeAlignment[] array
@@ -268,7 +268,7 @@ public class StructurePairAligner {
 	}
 
 	/**
-	 * return the difference of distance matrix between the two structures
+	 * Return the difference of distance matrix between the two structures
 	 *
 	 * @return a Matrix
 	 */
@@ -277,7 +277,7 @@ public class StructurePairAligner {
 	}
 
 	/**
-	 * get the parameters.
+	 * Get the parameters.
 	 *
 	 * @return the Parameters.
 	 */
@@ -286,7 +286,7 @@ public class StructurePairAligner {
 	}
 
 	/**
-	 * set the parameters to be used for the algorithm
+	 * Set the parameters to be used for the algorithm
 	 *
 	 * @param params
 	 *            the Parameter object

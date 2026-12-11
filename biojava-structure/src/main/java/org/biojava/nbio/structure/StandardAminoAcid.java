@@ -99,7 +99,7 @@ public final class StandardAminoAcid {
 	}
 
 	/**
-	 * get a standard amino acid.
+	 * Get a standard amino acid.
 	 *
 	 * @param name the 3- or 1-letter representation of the amino acid.
 	 * @return the amino acids, or null if the name can not be matched

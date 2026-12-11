@@ -253,7 +253,7 @@ public class FatCatParameters implements ConfigStrucAligParams
 
 
 	/**
-	 * get the maximum number of Twists that are allowed...
+	 * Get the maximum number of Twists that are allowed...
 	 *
 	 * @return max nr of allowed twists
 	 */
@@ -263,7 +263,7 @@ public class FatCatParameters implements ConfigStrucAligParams
 	}
 
 	/**
-	 * set the maximum number of Twists that are allowed...
+	 * Set the maximum number of Twists that are allowed...
 	 *
 	 * @param maxTra
 	 */

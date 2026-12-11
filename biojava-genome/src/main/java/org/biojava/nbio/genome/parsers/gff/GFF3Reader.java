@@ -121,7 +121,7 @@ public class GFF3Reader {
 
 
 	/**
-	 * create Feature from line of GFF file
+	 * Create Feature from line of GFF file
 	 */
 	private static Feature parseLine(String s) {
 		//FIXME update to use regex split on tabs

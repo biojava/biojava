@@ -67,7 +67,7 @@ public final class SequenceUtil {
 		Pattern.CASE_INSENSITIVE);
 
 	/**
-	 * inversion of AA pattern
+	 * Inversion of AA pattern
 	 */
 	public static final Pattern NON_AA = Pattern.compile(
 		"[^ARNDCQEGHILKMFPSTWYVXUO]+", Pattern.CASE_INSENSITIVE);

@@ -184,7 +184,7 @@ public class DBRef implements PDBRecord {
 
 
 	/**
-	 * get the idCode for this entry
+	 * Get the idCode for this entry
 	 *
 	 * @return the idCode
 	 * @see #setIdCode(String)

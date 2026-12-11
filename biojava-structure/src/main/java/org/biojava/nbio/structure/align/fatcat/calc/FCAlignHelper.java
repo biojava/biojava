@@ -53,7 +53,7 @@ public class FCAlignHelper
 	private char[]    mark;
 
 	/**
-	 * do an alignment given the provided matrix sij0
+	 * Do an alignment given the provided matrix sij0
 	 *
 	 * @param sij0 - the matrix to perform the calculations on.
 	 * @param M0
@@ -178,7 +178,7 @@ public class FCAlignHelper
 
 
 	/**
-	 * trace-back, recorded in sapp, wrong method!
+	 * Trace-back, recorded in sapp, wrong method!
 	 */
 
 	private void trace(char mod, int i, int j)
@@ -283,7 +283,7 @@ public class FCAlignHelper
 	}
 
 	/**
-	 * record the aligned pairs in alignList[][0], alignList[][1];
+	 * Record the aligned pairs in alignList[][0], alignList[][1];
 	 * return the number of aligned pairs
 	 * @param alignList
 	 * @return the number of aligned pairs

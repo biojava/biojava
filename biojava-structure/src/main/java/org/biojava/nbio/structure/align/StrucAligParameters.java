@@ -306,7 +306,7 @@ public class StrucAligParameters {
 	}
 
 	/**
-	 * if this is set to false, the time spent to joint the initial fragments (step 2)
+	 * If this is set to false, the time spent to joint the initial fragments (step 2)
 	 * is increased. - particular for large structures this increases calc. time a lot.
 	 * advantage: more combinations of fragments are used.
 	 *
