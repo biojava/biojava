@@ -12,7 +12,7 @@
 	<groupId>org.biojava</groupId>
 	<artifactId>biojava</artifactId>
 	<packaging>pom</packaging>
-	<version>7.4.1-SNAPSHOT</version>
+	<version>7.5.0</version>
 	<name>biojava</name>
 	<description>BioJava is an open-source project dedicated to providing a Java framework for processing biological
         data. It provides analytical and statistical routines, parsers for common file formats and allows the
@@ -48,14 +48,14 @@
 		<jacoco.version>0.8.13</jacoco.version>
 		<!-- Set by jacoco:prepare-agent to attach the coverage agent to surefire's JVM.
 		     Defined empty here so that surefire's @{argLine} still resolves when JaCoCo is skipped. -->
-		<argLine></argLine>
+		<argLine />
 	</properties>
 	<scm>
 		<connection>scm:git:git://github.com/biojava/biojava.git</connection>
 		<developerConnection>scm:git:git@github.com:biojava/biojava.git</developerConnection>
 		<url>https://github.com/biojava/biojava</url>
 
-		<tag>HEAD</tag>
+		<tag>biojava-7.5.0</tag>
 	</scm>
 
 	<!-- This section required for release at Maven Central. For a full list
