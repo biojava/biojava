@@ -57,6 +57,7 @@ final class SangerFastqReaderTest
 		return new SangerFastqWriter();
 	}
 
+	@Test
 	public void testValidateDescription() throws Exception
 	{
 		SangerFastqReader reader = new SangerFastqReader();
