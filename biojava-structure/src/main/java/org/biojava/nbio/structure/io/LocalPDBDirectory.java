@@ -24,7 +24,9 @@ package org.biojava.nbio.structure.io;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLConnection;
 import java.nio.file.Files;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -618,10 +620,12 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 	 */
 	public static Date getLastModifiedTime(URL url) {
 
-		// see http://stackoverflow.com/questions/2416872/how-do-you-obtain-modified-date-from-a-remote-file-java
 		Date date = null;
+		URLConnection connection = null;
 		try {
-			String lastModified = url.openConnection().getHeaderField("Last-Modified");
+			connection = FileDownloadUtils.openConnectionFollowingRedirects(url, 60000);
+			FileDownloadUtils.checkHttpStatus(connection);
+			String lastModified = connection.getHeaderField("Last-Modified");
 			logger.debug("Last modified date of server file ({}) is {}",url.toString(),lastModified);
 
 
@@ -638,6 +642,10 @@ public abstract class LocalPDBDirectory implements StructureIOFile {
 			}
 		} catch (IOException e) {
 			logger.warn("Problems while retrieving last modified time for file {}", url.toString());
+		} finally {
+			if (connection instanceof HttpURLConnection) {
+				((HttpURLConnection) connection).disconnect();
+			}
 		}
 		return date;
 
