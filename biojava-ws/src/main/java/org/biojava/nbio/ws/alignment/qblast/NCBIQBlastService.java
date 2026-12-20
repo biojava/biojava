@@ -220,7 +220,9 @@ public class NCBIQBlastService implements RemotePairwiseAlignmentService {
 
 					// Only the error message is on the right side of this...
 					String[] moreTmp = tmp[0].split("<p class=\"error\">");
-					throw new Exception("NCBI QBlast refused this request because: " + moreTmp[1].trim());
+					// The page layout varies; without the error paragraph, report the whole line
+					String message = moreTmp.length > 1 ? moreTmp[1] : line;
+					throw new Exception("NCBI QBlast refused this request because: " + message.trim());
 				}
 
 			}
