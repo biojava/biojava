@@ -88,6 +88,29 @@ public class HspTest {
 	}
 
 	/**
+	 * The identity and the alignment length are separate values, and the percentage of identity and
+	 * the mismatches are calculated from them when the report does not give them.
+	 */
+	@Test
+	public void testIdentityAndAlignmentLength() {
+		assertEquals(213, hspImpl.getHspIdentity());
+		assertEquals(227, hspImpl.getHspAlignLen());
+		assertEquals(213.0 / 227, hspImpl.getPercentageIdentity(), 1e-12);
+		// 227 positions, of which 213 are identical and 5 are gaps
+		assertEquals(Integer.valueOf(9), hspImpl.getMismatchCount());
+	}
+
+	/**
+	 * The percentage of identity and the mismatches given by the report are kept.
+	 */
+	@Test
+	public void testReportedIdentityAndMismatches() {
+		assertEquals(48, uncompleteHsp.getHspAlignLen());
+		assertEquals(1.0, uncompleteHsp.getPercentageIdentity(), 1e-12);
+		assertEquals(Integer.valueOf(0), uncompleteHsp.getMismatchCount());
+	}
+
+	/**
 	 * Test of hashCode method, of class Hsp.
 	 */
 	@Test
