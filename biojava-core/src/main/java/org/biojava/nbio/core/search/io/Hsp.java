@@ -229,15 +229,24 @@ public abstract class Hsp <S extends Sequence<C>, C extends Compound> {
 		return hspIdentityString;
 	}
 
+	/**
+	 * Identical residues divided by the alignment length, gaps included.
+	 * @return the identity as a fraction between 0 and 1
+	 */
 	public Double getPercentageIdentity() {
 		if (percentageIdentity != null) return percentageIdentity;
 		if (hspIdentity!= null && hspAlignLen != null) return (double)hspIdentity/hspAlignLen;
 		return null;
 	}
 
+	/**
+	 * Number of aligned residue pairs that are not identical. As in the BLAST reports, gap positions
+	 * are not mismatches.
+	 * @return the number of mismatches
+	 */
 	public Integer getMismatchCount() {
 		if (mismatchCount != null) return mismatchCount;
-		if (hspIdentity!= null && hspAlignLen != null) return hspIdentity-hspAlignLen;
+		if (hspIdentity!= null && hspGaps != null && hspAlignLen != null) return hspAlignLen-hspIdentity-hspGaps;
 		return null;
 	}
 
@@ -255,7 +264,7 @@ public abstract class Hsp <S extends Sequence<C>, C extends Compound> {
 		this.hspIdentity = hspIdentity;
 		this.hspPositive = hspPositive;
 		this.hspGaps = hspGaps;
-		this.hspIdentity = hspAlignLen;
+		this.hspAlignLen = hspAlignLen;
 		this.hspQseq = hspQseq;
 		this.hspHseq = hspHseq;
 		this.hspIdentityString = hspIdentityString;
