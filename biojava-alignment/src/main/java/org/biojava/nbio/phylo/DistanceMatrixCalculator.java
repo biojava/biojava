@@ -131,7 +131,7 @@ public class DistanceMatrixCalculator {
 
 		Msa fMsa = ForesterWrapper.convert(msa);
 		DistanceMatrix DM = PairwiseDistanceCalculator
-				.calcPoissonDistances(fMsa);
+				.calcKimuraDistances(fMsa);
 
 		return DM;
 	}
