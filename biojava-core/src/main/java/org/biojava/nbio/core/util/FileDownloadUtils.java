@@ -297,13 +297,13 @@ public class FileDownloadUtils {
 			if (!(connection instanceof HttpURLConnection)) {
 				return connection;
 			}
-			URL next = redirectTarget((HttpURLConnection) connection, current);
+			URL next = redirectTarget((HttpURLConnection) connection);
 			if (next == null) {
 				// either not a redirect, or one we decline to follow; the caller's
 				// checkHttpStatus decides what a non-2xx status means
 				return connection;
 			}
-			logger.info("{} redirects to {}; following.", current, next);
+			logger.info("{} redirects to {}; following.", connection.getURL(), next);
 			((HttpURLConnection) connection).disconnect();
 			current = next;
 		}
@@ -315,18 +315,19 @@ public class FileDownloadUtils {
 	 * Works out where a response redirects to, for the redirects the JDK leaves to us.
 	 *
 	 * @param http a connected connection whose status has not yet been acted on
-	 * @param current the URL that was requested, used to resolve a relative location
 	 * @return the redirect target, or null if this is not a redirect we should follow
 	 * @throws IOException if the status could not be read
 	 * @since 7.3.0
 	 */
-	private static URL redirectTarget(HttpURLConnection http, URL current) throws IOException {
-		return redirectTargetFor(http.getResponseCode(), http.getHeaderField("Location"), current);
+	private static URL redirectTarget(HttpURLConnection http) throws IOException {
+		// Reading the status may follow redirects, changing the base for Location.
+		int code = http.getResponseCode();
+		return redirectTargetFor(code, http.getHeaderField("Location"), http.getURL());
 	}
 
 	/**
 	 * Decides where a response redirects to, given only its status and location. Split
-	 * out from {@link #redirectTarget(HttpURLConnection, URL)} so that the rules can be
+	 * out from {@link #redirectTarget(HttpURLConnection)} so that the rules can be
 	 * tested without standing up a server.
 	 *
 	 * @param code the HTTP status
